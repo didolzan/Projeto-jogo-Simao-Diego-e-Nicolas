@@ -1,17 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <iostream>
-#include "Gerenciador_Grafico.h"
+using namespace std;
+
+class Gerenciador_Grafico;
 
 class Ente
 {
-private:
+protected:
 	int id;
-	Gerenciador_Grafico* pG
+	Gerenciador_Grafico* pGG;
 public:
-	Ente();
+	Ente(int identificacao = -1); //id padrao -1, para entes que nao pertencem as classes filhas (ente, menu, fase, etc)
 	~Ente();
 	virtual void executar() = 0;
-	void setId(int id_recebido);
 	void desenhar();
 };
