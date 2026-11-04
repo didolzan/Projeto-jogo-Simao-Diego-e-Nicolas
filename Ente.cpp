@@ -12,3 +12,8 @@ void Ente::desenhar()
 {
 	//FAZER
 }
+
+const int Ente::getId() const
+{
+	return id;
+}

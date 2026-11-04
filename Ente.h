@@ -15,4 +15,5 @@ public:
 	~Ente();
 	virtual void executar() = 0;
 	void desenhar();
+	const int getId() const;
 };
