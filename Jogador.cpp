@@ -25,7 +25,7 @@ const int Jogador::getPontos() const
 {
 	return pontos;
 }
-const int Personagem::getPoder() const
+const int Jogador::getPoder() const
 {
 	return poder;
 }
