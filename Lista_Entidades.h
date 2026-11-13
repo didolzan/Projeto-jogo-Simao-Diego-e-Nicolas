@@ -3,13 +3,13 @@
 #include "Lista_Template.h"
 #include "Entidade.h"
 
-class ListaEntidades {
+class Lista_Entidades {
 private:
     Lista<Entidade> LE;
 
 public:
-    ListaEntidades();
-    ~ListaEntidades();
+    Lista_Entidades();
+    ~Lista_Entidades();
 
     void incluir(Entidade* pE);
     void percorrer();

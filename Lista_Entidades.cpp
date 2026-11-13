@@ -1,36 +1,39 @@
 #include "Lista_Entidades.h"   
 
-ListaEntidades::ListaEntidades() :
+Lista_Entidades::Lista_Entidades() :
 	LE()
 {}
 
-ListaEntidades::~ListaEntidades() 
+Lista_Entidades::~Lista_Entidades() 
 {
     limpar();
 }
 
-void ListaEntidades::incluir(Entidade* pE) 
+void Lista_Entidades::incluir(Entidade* pE) 
 {
-    if (pE) {
+    if (pE) 
+    {
         LE.incluir(pE);
     }
 }
 
-void ListaEntidades::percorrer() 
+void Lista_Entidades::percorrer() 
 {
     Lista<Entidade>::Elemento<Entidade>* pAux = LE.getPrimeiro();
     Entidade* pEnt = NULL;
 
-    while (pAux) {
+    while (pAux) 
+    {
         pEnt = pAux->getInfo();
-        if (pEnt) {
+        if (pEnt) 
+        {
             pEnt->executar();
         }
         pAux = pAux->getProximo();
     }
 }
 
-void ListaEntidades::limpar() 
+void Lista_Entidades::limpar() 
 {
     LE.limpar();
 }
