@@ -1,6 +1,6 @@
 #include "Inim_Medio.h"
 
-Inim_Medio::Inim_Medio(int identificacao = -1, int pos_x = 0, int pos_y = 0, int hp = 0, int nMal = 0, int tam = 0, bool v = false) :
+Inim_Medio::Inim_Medio(int identificacao, int pos_x, int pos_y, int hp, int nMal, int tam, bool v) :
 	Inimigo(identificacao, pos_x, pos_y, hp, nMal, v), tamanho(tam)
 {
 }

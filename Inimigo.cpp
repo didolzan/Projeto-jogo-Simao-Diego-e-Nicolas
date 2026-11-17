@@ -1,6 +1,6 @@
 #include "Inimigo.h"
 
-Inimigo::Inimigo(int identificacao = -1, int pos_x = 0, int pos_y = 0, int hp = 0, int nMal = 0, bool v = false) :
+Inimigo::Inimigo(int identificacao, int pos_x, int pos_y, int hp, int nMal, bool v) :
 	Personagem(identificacao, pos_x, pos_y, hp, v), nivel_maldade(nMal)
 {
 }

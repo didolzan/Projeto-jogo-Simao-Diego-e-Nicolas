@@ -11,7 +11,7 @@ public:
 	~Personagem();
 	virtual void executar() = 0;
 	virtual void salvar() = 0;
-	virtual void mover(int deslocamento_x, int deslocamento_y) = 0;
+	virtual void mover() = 0;
 	void salvarDataBuffer();
 	void receberDano(int dano);
 	const int getHP() const;

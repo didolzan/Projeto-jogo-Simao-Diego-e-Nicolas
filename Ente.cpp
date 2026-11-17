@@ -1,7 +1,9 @@
 #include "Ente.h"
 
+Gerenciador_Grafico* Ente::pGG = NULL; // Definição do atributo estático
+
 Ente::Ente(int identificacao) :
-	id(identificacao), pGG(NULL)
+	id(identificacao)
 { }
 Ente::~Ente()
 {
@@ -16,4 +18,9 @@ void Ente::desenhar()
 const int Ente::getId() const
 {
 	return id;
+}
+
+void Ente::setGG(Gerenciador_Grafico* pG)
+{
+	Ente::pGG = pG;
 }

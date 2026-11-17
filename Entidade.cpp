@@ -1,22 +1,34 @@
 #include "Entidade.h"
 
-Entidade::Entidade(int identificacao, int pos_x, int pos_y):
-	Ente(identificacao), x(pos_x), y(pos_y)
-{ }
+Entidade::Entidade(int identificacao, float pos_x, float pos_y):
+	Ente(identificacao), posicao(pos_x, pos_y)
+{ 
+}
 Entidade::~Entidade()
 {
-	x = 0;
-	y = 0;
+	posicao = sf::Vector2f(0, 0);
 }
 void Entidade::salvarDataBuffer()
 {
 	//FAZER
 }
-const int Entidade::getX() const
+const sf::Vector2f& Entidade::getPosicao() const
 {
-	return x;
+	return posicao;
 }
-const int Entidade::getY() const
+void Entidade::setPosicao(sf::Vector2f pos)
 {
-	return y;
+	posicao = pos;
+}
+const sf::RectangleShape Entidade::getCorpo() const
+{
+	return corpo;
+}
+const float Entidade::getX() const
+{
+	return posicao.x;
+}
+const float Entidade::getY() const
+{
+	return posicao.y;
 }
