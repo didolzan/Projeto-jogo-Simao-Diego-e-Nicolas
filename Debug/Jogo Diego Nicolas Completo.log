@@ -1,0 +1,96 @@
+﻿  Bloco.cpp
+  Chefao.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,37): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 1
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,52): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 2
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,67): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 3
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,79): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 4
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,93): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 5
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,106): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 6
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,125): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 7
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.cpp(3,137): error C2572: 'Chefao::Chefao': redefinição do argumento padrão: parâmetro 8
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Chefao.h(10): message : consulte a declaração de 'Chefao::Chefao'
+  Ente.cpp
+  Entidade.cpp
+  Espinho.cpp
+  Fase.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(9,1): error C2011: 'Ente': redefinição do tipo 'class'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(8): message : consulte a declaração de 'Ente'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Entidade.h(5,1): error C2504: 'Ente': classe base indefinida
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Fase.h(6,1): error C2504: 'Ente': classe base indefinida
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Fase.cpp(4,16): error C2614: 'Fase': inicialização de membro inválida: 'Ente' não é uma base ou membro
+  Fase_1.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(9,1): error C2011: 'Ente': redefinição do tipo 'class'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(8): message : consulte a declaração de 'Ente'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Entidade.h(5,1): error C2504: 'Ente': classe base indefinida
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Fase.h(6,1): error C2504: 'Ente': classe base indefinida
+  Fase_2.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(9,1): error C2011: 'Ente': redefinição do tipo 'class'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Ente.h(8): message : consulte a declaração de 'Ente'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Entidade.h(5,1): error C2504: 'Ente': classe base indefinida
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Fase.h(6,1): error C2504: 'Ente': classe base indefinida
+  Gerenciador_Colisoes.cpp
+  Gerenciador_Grafico.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Gerenciador_Grafico.h(3,10): fatal error C1083: Não é possível abrir arquivo incluir: 'SFML/Graphics.hpp': No such file or directory
+  Inimigo.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,39): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 1
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,54): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 2
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,69): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 3
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,81): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 4
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,95): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 5
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.cpp(3,107): error C2572: 'Inimigo::Inimigo': redefinição do argumento padrão: parâmetro 6
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inimigo.h(9): message : consulte a declaração de 'Inimigo::Inimigo'
+  Inim_Fraco.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,45): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 1
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,60): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 2
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,75): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 3
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,87): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 4
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,101): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 5
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,114): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 6
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.cpp(3,126): error C2572: 'Inim_Fraco::Inim_Fraco': redefinição do argumento padrão: parâmetro 7
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Fraco.h(9): message : consulte a declaração de 'Inim_Fraco::Inim_Fraco'
+  Inim_Medio.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,45): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 1
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,60): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 2
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,75): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 3
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,87): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 4
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,101): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 5
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,114): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 6
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.cpp(3,126): error C2572: 'Inim_Medio::Inim_Medio': redefinição do argumento padrão: parâmetro 7
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\Inim_Medio.h(9): message : consulte a declaração de 'Inim_Medio::Inim_Medio'
+  Jogador.cpp
+  Lista_Entidades.cpp
+  Lista_Template.cpp
+  main.cpp
+C:\Users\T-GAMER\source\repos\Projeto-jogo-Sim-o---Diego-e-Nicolas\main.cpp(2,10): fatal error C1083: Não é possível abrir arquivo incluir: 'SFML/Graphics.hpp': No such file or directory
+  Menu.cpp
+  Obstaculo.cpp
+  Personagem.cpp
+  Gerando Código...
+  Compilando...
+  Plataforma.cpp
+  Projetil.cpp
+  Gerando Código...
