@@ -1,4 +1,4 @@
-#include "Lista_Template.h"
+/*#include "Lista_Template.h"
 
 // Elemento
 template <class TL>
@@ -108,3 +108,4 @@ Lista<TL>::Elemento<TL>* Lista<TL>::getUltimo()
     return pUltimo;
 }
 
+*/

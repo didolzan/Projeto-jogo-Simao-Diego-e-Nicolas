@@ -8,12 +8,14 @@
 #include "Jogador.h"
 #include "Entidade.h"
 
+using namespace std;
+
 class Gerenciador_Colisoes
 {
 private:
-	std::vector<Inimigo*> LIs;
-	std::list<Obstaculo*> LOs;
-	std::set<Projetil*> LPs;
+	vector<Inimigo*> LIs;
+	list<Obstaculo*> LOs;
+	set<Projetil*> LPs;
 	Jogador* pJog1;
 
 	const bool verificarColisao(Entidade* pe1, Entidade* pe2) const;

@@ -1,19 +1,31 @@
 #pragma once
+
 #include "Entidade.h"
 
-class Personagem : public Entidade
+namespace Entidades 
 {
-protected:
-	int hit_points;
-	bool vivo;
-public:
-	Personagem(int identificacao = -1, int pos_x = 0, int pos_y = 0, int hp = 0, bool v = false);
-	~Personagem();
-	virtual void executar() = 0;
-	virtual void salvar() = 0;
-	virtual void mover() = 0;
-	void salvarDataBuffer();
-	void receberDano(int dano);
-	const int getHP() const;
-	const bool getVivo() const;
-};
+    namespace Personagens 
+    {
+        class Personagem : public Entidade 
+        {
+        protected:
+            int numVidas;
+            bool noChao;
+
+        public:
+            Personagem(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 1);
+            virtual ~Personagem();
+
+            void salvarDataBuffer();
+            virtual void executar() = 0;
+            virtual void salvar() = 0;
+            virtual void mover() = 0;
+
+            void setNoChao(bool grounded);
+            const bool getNoChao() const;
+            void operator-=(int dano);
+			void setVida(int vida);
+            const int getNumVidas() const;
+        };
+    }
+}

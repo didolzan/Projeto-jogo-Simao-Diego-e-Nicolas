@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Users\\nicbu\\source\\repos\\didolzan\\Projeto-jogo-Sim-o---Diego-e-Nicolas\\obj\\x64\\Debug\\Inim_Fraco.obj",
+            "outputs": [
+                "C:\\Users\\nicbu\\source\\repos\\didolzan\\Projeto-jogo-Sim-o---Diego-e-Nicolas\\obj\\x64\\Debug\\Inim_Fraco.cpp.obj.dt.module.json",
+                "C:\\Users\\nicbu\\source\\repos\\didolzan\\Projeto-jogo-Sim-o---Diego-e-Nicolas\\obj\\x64\\Debug\\Inim_Fraco.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

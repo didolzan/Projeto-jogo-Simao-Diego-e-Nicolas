@@ -1,4 +1,4 @@
-#include "Bloco.h"
+/*#include "Bloco.h"
 
 Bloco::Bloco(int identificacao, int pos_x, int pos_y, bool d, float l) :
 	Obstaculo(identificacao, pos_x, pos_y, d),
@@ -40,4 +40,4 @@ void Bloco::setLargura(float l)
 const float Bloco::getLargura() const
 {
 	return largura;
-}
+}*/

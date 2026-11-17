@@ -1,4 +1,4 @@
-#include "Plataforma.h"
+/*#include "Plataforma.h"
 
 Plataforma::Plataforma(int identificacao, int pos_x, int pos_y, bool d) :
 	Obstaculo(identificacao, pos_x, pos_y, d)
@@ -37,4 +37,4 @@ const int Plataforma::getComprimento()
 const int Plataforma::getAltura()
 {
 	return altura;
-}
+}*/

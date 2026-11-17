@@ -1,4 +1,4 @@
-#include "Gerenciador_Colisoes.h"
+/*#include "Gerenciador_Colisoes.h"
 
 Gerenciador_Colisoes::Gerenciador_Colisoes() :
 	pJog1(NULL)
@@ -61,4 +61,4 @@ void Gerenciador_Colisoes::incluirProjetil(Projetil* pj)
 void Gerenciador_Colisoes::executar()
 {
 	//FAZER
-}
+}*/

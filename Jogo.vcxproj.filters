@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Ente.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Entidade.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Personagem.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Jogador.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Obstaculo.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Plataforma.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Bloco.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Espinho.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Mago.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Caveira.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Lobo.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Inimigo.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Gerenciador_Grafico.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Lista_Template.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Lista_Entidades.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Fase.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Cidade_Abandonada.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Masmorra.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Menu.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Magia.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Gerenciador_Colisoes.cpp">
+      <Filter>Arquivos cpp</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Cabeçalhos">
+      <UniqueIdentifier>{55f2240d-73ef-4c89-b2df-355e3f570f67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Arquivos cpp">
+      <UniqueIdentifier>{33939535-af3d-4ad4-bde9-1f5a8b2910e5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Ente.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Entidade.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Personagem.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Gerenciador_Grafico.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Jogador.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Obstaculo.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Plataforma.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Bloco.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Espinho.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Mago.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Caveira.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Lobo.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Inimigo.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Lista_Template.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Lista_Entidades.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Fase.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Cidade_Abandonada.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Masmorra.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Menu.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Magia.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Gerenciador_Colisoes.h">
+      <Filter>Cabeçalhos</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

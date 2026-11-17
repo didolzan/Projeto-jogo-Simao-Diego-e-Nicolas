@@ -1,4 +1,4 @@
-#include "Fase.h"
+/*#include "Fase.h"
 
 Fase::Fase() :
 	lista_ents(), Ente()
@@ -30,4 +30,4 @@ void Fase::criarPlataformas()
 void Fase::criarCenario()
 {
 	//FAZER
-}
+}*/

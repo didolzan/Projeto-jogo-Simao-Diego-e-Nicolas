@@ -1,0 +1,73 @@
+#include "Caveira.h"
+#include "Jogador.h"
+#include <cmath>
+
+using namespace std;
+
+namespace Entidades
+{
+    namespace Personagens
+    {
+        Caveira::Caveira(int id_t, float pos_x, float pos_y, bool gravita, int vida, int mal, int val, float dist) :
+            Inimigo(id_t, pos_x, pos_y, gravita, vida, mal, val),
+            distPatrulha(dist),
+            distPercorrida(0.f)
+        {
+            velocidadesMaximas = sf::Vector2f(2.f, 15.f);
+            velocidade.x = velocidadesMaximas.x;
+        }
+
+        Caveira::~Caveira()
+        {
+        }
+
+        void Caveira::executar()
+        {
+            mover();
+            aplicarGravidade();
+
+            sprite.setPosition(x, y);
+            corpo.setPosition(x, y);
+        }
+
+        void Caveira::salvar()
+        {
+            //FAZER
+        }
+
+        void Caveira::danificar(Jogador* p)
+        {
+            //FAZER
+        }
+
+        void Caveira::mover()
+        {
+            x += velocidade.x;
+            y += velocidade.y;
+
+            distPercorrida += abs(velocidade.x);
+
+            if (distPercorrida >= distPatrulha) 
+            {
+                inverterDirecao();
+                distPercorrida = 0.f;
+            }
+        }
+
+        void Caveira::inverterDirecao()
+        {
+            velocidade.x = -velocidade.x;
+        }
+
+        void Caveira::setDistPatrulha(float dist)
+        {
+            distPatrulha = dist;
+            distPercorrida = 0.f;
+        }
+
+        const float Caveira::getDistPatrulha() const
+        {
+            return distPatrulha;
+        }
+    }
+}
