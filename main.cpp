@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "Gerenciador_Grafico.h"
+#include "Gerenciador_Colisoes.h"
 #include "Ente.h"
 #include "Jogador.h"
 #include "Caveira.h"
@@ -12,13 +13,17 @@ int main()
     Gerenciador_Grafico gg;
     Ente::setGG(&gg);
         
+	Gerenciador_Colisoes gc;
+
     Jogador jogador;
     jogador.setPosicao(200.f, 500.f);
 
-    
     Caveira caveira;
     caveira.setPosicao(700.f, 500.f);
     caveira.setDistPatrulha(200.f);
+    
+    gc.setJogador(&jogador);
+    gc.incluirInimigo(&caveira);
 
     while (gg.janelaAberta()) 
     {
@@ -43,6 +48,8 @@ int main()
             caveira.setPosicao(caveira.getX(), 500.f);
             caveira.setNoChao(true);
         }
+		gc.executar();
+
         gg.limparJanela();
 
         jogador.desenhar();

@@ -37,7 +37,7 @@ namespace Entidades
 
         void Caveira::danificar(Jogador* p)
         {
-            //FAZER
+			p->operator-=(nivelMaldade);
         }
 
         void Caveira::mover()

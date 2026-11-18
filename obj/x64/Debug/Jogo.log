@@ -1,14 +1,4 @@
-﻿  Ente.cpp
-  Entidade.cpp
-  Cidade_Abandonada.cpp
-  Masmorra.cpp
-  Gerenciador_Grafico.cpp
-  Inimigo.cpp
-  Caveira.cpp
-  Jogador.cpp
+﻿  Gerenciador_Colisoes.cpp
   main.cpp
-  Menu.cpp
-  Personagem.cpp
-  Magia.cpp
   Gerando Código...
   Jogo.vcxproj -> C:\Users\nicbu\source\repos\didolzan\Projeto-jogo-Sim-o---Diego-e-Nicolas\bin\x64\Debug\Jogo.exe
