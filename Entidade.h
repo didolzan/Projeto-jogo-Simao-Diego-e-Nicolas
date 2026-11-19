@@ -1,21 +1,40 @@
 #pragma once
 #include "Ente.h"
+#include <SFML/Graphics.hpp>
+#include <ostream>
+#include <sstream>
 
-class Entidade : public Ente
+using namespace std;
+
+namespace Entidades 
 {
-protected:
-	sf::Vector2f posicao;
-	sf::RectangleShape corpo;
-	//ostream buffer; (?)
-	void salvarDataBuffer();
-public:
-	Entidade(int identificacao = -1, float pos_x = 0, float pos_y = 0);
-	virtual ~Entidade();
-	virtual void executar() = 0;
-	virtual void salvar() = 0;
-	const sf::Vector2f& getPosicao() const;
-	void setPosicao(sf::Vector2f pos);
-	const sf::RectangleShape getCorpo() const;
-	const float getX() const;
-	const float getY() const;
-};
+    class Entidade : public Ente 
+    {
+    protected:
+        float x;
+        float y;
+        sf::RectangleShape corpo;
+        ostream buffer;
+        sf::Vector2f velocidade;
+        sf::Vector2f velocidadesMaximas;
+        static const float gravidade;
+        bool sofreGravidade;
+
+        void salvarDataBuffer();
+        void aplicarGravidade();
+
+    public:
+        Entidade(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true);
+        virtual ~Entidade();
+
+        virtual void executar() = 0;
+        virtual void salvar() = 0;
+
+        const float getX() const;
+        const float getY() const;
+        const sf::RectangleShape getCorpo() const;
+        void setPosicao(float x, float y);
+        const sf::Vector2f getVelocidades() const;
+    };
+
+} 

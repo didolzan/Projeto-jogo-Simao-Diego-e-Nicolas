@@ -1,13 +1,32 @@
 #pragma once
-#include "Ente.h"
 #include <SFML/Graphics.hpp>
+#include <map>
+#include <string>
+#include <iostream>
+#include <cstddef>
+using namespace std;
 
-class Gerenciador_Grafico
+class Ente;
+
+namespace Gerenciadores 
 {
-private:
-	sf::RenderWindow* pJanela;
-public:
-	Gerenciador_Grafico();
-	~Gerenciador_Grafico();
-	void desenharEnte(Ente* pE);
-};
+    class Gerenciador_Grafico 
+    {
+    private:
+        sf::RenderWindow* janela;
+        map<int, sf::Texture*> mapaTexturas;
+
+    public:
+        Gerenciador_Grafico();
+        ~Gerenciador_Grafico();
+
+        void desenharEnte(Ente* pE);
+        sf::Texture* carregarTextura(int caminho);
+        bool janelaAberta();
+        void limparJanela();
+        void mostrarFrame();
+
+        
+        sf::RenderWindow* getJanela();
+    };
+}
