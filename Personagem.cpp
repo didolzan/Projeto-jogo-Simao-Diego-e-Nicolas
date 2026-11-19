@@ -1,32 +1,51 @@
 #include "Personagem.h"
 
-Personagem::Personagem(int identificacao, int pos_x, int pos_y, int hp, bool v) :
-	Entidade(identificacao, pos_x, pos_y), hit_points(hp), vivo(v)
+namespace Entidades 
 {
-}
-Personagem::~Personagem()
-{
-	hit_points = 0;
-	vivo = false;
-}
-void Personagem::salvarDataBuffer()
-{
-	//FAZER
-}
-void Personagem::receberDano(int dano)
-{
-	hit_points -= dano;
-	if (hit_points <= 0)
-	{
-		hit_points = 0;
-		vivo = false;
-	}
-}
-const int Personagem::getHP() const
-{
-	return hit_points;
-}
-const bool Personagem::getVivo() const
-{
-	return vivo;
+    namespace Personagens 
+    {
+        Personagem::Personagem(int id_t, float pos_x, float pos_y, bool gravita, int vida) :
+            Entidade(id_t, pos_x, pos_y, gravita),
+            numVidas(vida),
+            noChao(false)
+        {
+        }
+
+        Personagem::~Personagem() 
+        {
+        }
+
+        void Personagem::salvarDataBuffer() 
+        {
+            //FAZER
+        }
+
+        void Personagem::setNoChao(bool grounded) 
+        {
+            noChao = grounded;
+        }
+
+        const bool Personagem::getNoChao() const 
+        {
+            return noChao;
+        }
+
+        void Personagem::operator-=(int dano) 
+        {
+            numVidas -= dano;
+            if (numVidas < 0)
+                numVidas = 0;
+        }
+
+		void Personagem::setVida(int vida)
+		{
+			numVidas = vida;
+		}
+
+        const int Personagem::getNumVidas() const 
+        {
+            return numVidas;
+        }
+
+    } 
 }

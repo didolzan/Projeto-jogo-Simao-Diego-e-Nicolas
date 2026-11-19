@@ -1,4 +1,4 @@
-#include "Inim_Medio.h"
+/*#include "Inim_Medio.h"
 
 Inim_Medio::Inim_Medio(int identificacao, int pos_x, int pos_y, int hp, int nMal, int tam, bool v) :
 	Inimigo(identificacao, pos_x, pos_y, hp, nMal, v), tamanho(tam)
@@ -24,4 +24,4 @@ void Inim_Medio::salvar()
 const int Inim_Medio::getTamanho() const
 {
 	return tamanho;
-}
+}*/

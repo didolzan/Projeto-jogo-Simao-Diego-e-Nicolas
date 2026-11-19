@@ -1,52 +1,102 @@
 #include "Gerenciador_Grafico.h"
-/*
-// prototipos de funções
+#include "Ente.h"
 
-
-
- bool Ente::loadTextura(const std::string& endTextura)
+namespace Gerenciadores 
 {
-	return pTexture.loadFromFile(endTextura);
+    Gerenciador_Grafico::Gerenciador_Grafico() :
+        janela(new sf::RenderWindow(sf::VideoMode(1280, 720), "Reinos e Espadas")),
+        mapaTexturas()
+    {
+        if (janela) 
+            janela->setFramerateLimit(60);
+    }
+
+    Gerenciador_Grafico::~Gerenciador_Grafico() 
+    {
+        for (auto& par : mapaTexturas)
+            delete par.second;
+
+        mapaTexturas.clear();
+
+        if (janela) 
+        {
+            if (janela->isOpen()) 
+                janela->close();
+            delete janela;
+            janela = NULL;
+        }
+    }
+
+    void Gerenciador_Grafico::desenharEnte(Ente* pE) 
+    {
+        if (janela)
+            if (pE)
+                if (pE->getSprite())
+                    janela->draw(*(pE->getSprite()));
+                else
+					cerr << "Erro: ponteiro para sprite nulo em desenharEnte()" << endl;
+            else
+				cerr << "Erro: ponteiro para Ente nulo em desenharEnte()" << endl;
+        else 
+            cerr << "Erro: ponteiro para janela nulo em desenharEnte()" << endl;
+    }
+
+    sf::Texture* Gerenciador_Grafico::carregarTextura(int caminho) 
+    {
+    // mapeia os id_tipo para os caminhos dos arquivos de imagem
+    string arquivoPath;
+        switch (caminho) 
+        {
+        case 1: arquivoPath = "assets/player.png"; break;
+        case 2: arquivoPath = "assets/chao.png"; break;
+        case 3: arquivoPath = "assets/plataforma.png"; break;
+        case 4: arquivoPath = "assets/bloco.png"; break;
+        case 5: arquivoPath = "assets/espinho.png"; break;
+        case 6: arquivoPath = "assets/caveira.png"; break;
+        case 7: arquivoPath = "assets/lobo.png"; break;
+        case 8: arquivoPath = "assets/mago.png"; break;
+        case 9 : arquivoPath = "assets/magia.png"; break;
+        default:
+            cerr << "Erro: ID de textura desconhecido: " << caminho << endl;
+            return NULL;
+        }
+
+        sf::Texture* novaTextura = new sf::Texture();
+        if (!novaTextura->loadFromFile(arquivoPath))
+        {
+            cerr << "Erro ao carregar textura do arquivo: " << arquivoPath << endl;
+            delete novaTextura;
+            return NULL;
+        }
+
+        mapaTexturas[caminho] = novaTextura;
+        return novaTextura;
+    }
+
+    bool Gerenciador_Grafico::janelaAberta() 
+    {
+        if (janela) 
+            return janela->isOpen();
+        return false;
+    }
+
+    void Gerenciador_Grafico::limparJanela() 
+    {
+        if (janela) 
+            janela->clear(sf::Color::Black);
+    }
+
+    void Gerenciador_Grafico::mostrarFrame() 
+    {
+        if (janela)
+            janela->display();
+    }
+
+    sf::RenderWindow* Gerenciador_Grafico::getJanela() 
+    {
+        return janela;
+    }
 }
-
-
- //Texturas player 
-
-sf::Texture playerTexture;
-sf::Sprite playerSprite;
-
-if (playerTexture.loadFromFile("Assets/player.png"))
-{
-    std::cout << "Carregou player" << std::endl;
-    playerSprite.setTexture(playerTexture);
-    int playersizeX = 0;
-    int Y = 0;
-    playerSprite.setPosition(sf::Vector2f(100, 284));
-}
-
-
-// Texturas Inimigo 
-
-sf::Texture enemyTexture;
-sf::Sprite enemySprite;
-
-if (enemyTexture.loadFromFile("Assets/caveira.png"))
-{
-    std::cout << "Carregou caveira" << std::endl;
-    enemySprite.setTexture(enemyTexture);
-    enemySprite.setPosition(sf::Vector2f(300, 284));
-}
-
- //Chão 
-sf::RectangleShape rectangle(sf::Vector2f(800, 100));
-rectangle.setPosition(sf::Vector2f(0, 300));
-rectangle.setFillColor(sf::Color::White);
-
-*/
-
-
-
-
 
 
 

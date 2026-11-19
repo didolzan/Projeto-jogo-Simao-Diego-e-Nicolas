@@ -1,4 +1,4 @@
-#include "Projetil.h"
+/*#include "Projetil.h"
 
 Projetil::Projetil() :
 	Entidade(),
@@ -18,4 +18,4 @@ void Projetil::executar()
 void Projetil::salvar()
 {
 	//FAZER
-}
+}*/

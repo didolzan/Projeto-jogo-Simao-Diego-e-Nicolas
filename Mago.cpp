@@ -1,4 +1,4 @@
-#include "Chefao.h"
+/*#include "Chefao.h"
 
 Chefao::Chefao(int identificacao, int pos_x, int pos_y, int hp, int nMal, int tam, short int frc, bool v) :
 	Inimigo(identificacao, pos_x, pos_y, hp, nMal, v), tamanho(tam), forca(frc)
@@ -29,4 +29,4 @@ const int Chefao::getTamanho() const
 const short int Chefao::getForca() const
 {
 	return forca;
-}
+}*/

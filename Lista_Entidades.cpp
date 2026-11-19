@@ -1,4 +1,4 @@
-#include "Lista_Entidades.h"   
+/*#include "Lista_Entidades.h"   
 
 Lista_Entidades::Lista_Entidades() :
 	LE()
@@ -36,4 +36,4 @@ void Lista_Entidades::percorrer()
 void Lista_Entidades::limpar() 
 {
     LE.limpar();
-}
+}*/

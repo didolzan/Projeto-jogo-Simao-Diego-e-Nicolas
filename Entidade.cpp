@@ -1,34 +1,78 @@
 #include "Entidade.h"
 
-Entidade::Entidade(int identificacao, float pos_x, float pos_y):
-	Ente(identificacao), posicao(pos_x, pos_y)
-{ 
-}
-Entidade::~Entidade()
-{
-	posicao = sf::Vector2f(0, 0);
-}
-void Entidade::salvarDataBuffer()
-{
-	//FAZER
-}
-const sf::Vector2f& Entidade::getPosicao() const
-{
-	return posicao;
-}
-void Entidade::setPosicao(sf::Vector2f pos)
-{
-	posicao = pos;
-}
-const sf::RectangleShape Entidade::getCorpo() const
-{
-	return corpo;
-}
-const float Entidade::getX() const
-{
-	return posicao.x;
-}
-const float Entidade::getY() const
-{
-	return posicao.y;
-}
+namespace Entidades 
+    { 
+
+    Entidade::Entidade(int id_t, float pos_x, float pos_y, bool gravita) :
+        Ente(id_t),
+        x(pos_x),
+        y(pos_y),
+        corpo(),
+        buffer(NULL),
+        velocidade(0.f, 0.f),
+        velocidadesMaximas(10.f, 15.f),
+        sofreGravidade(gravita)
+    {
+        if (pGG) 
+        {
+            sf::Texture* pTex = pGG->carregarTextura(id_tipo);
+            if (pTex) 
+            {
+                sprite.setTexture(*pTex);
+                sf::Vector2u tam = pTex->getSize();
+                corpo.setSize(sf::Vector2f(static_cast<float>(tam.x), static_cast<float>(tam.y)));
+            }
+        }
+    }
+
+	const float Entidade::gravidade = 1.0f;
+
+    Entidade::~Entidade() 
+    {
+    }
+
+    void Entidade::salvarDataBuffer() 
+    {
+    }
+
+    void Entidade::aplicarGravidade() 
+    {
+        if (sofreGravidade) 
+        {
+            velocidade.y += gravidade;
+            if (velocidade.y > velocidadesMaximas.y) 
+            {
+                velocidade.y = velocidadesMaximas.y;
+            }
+        }
+    }
+
+    const float Entidade::getX() const 
+    {
+        return x;
+    }
+
+    const float Entidade::getY() const 
+    {
+        return y;
+    }
+
+    const sf::RectangleShape Entidade::getCorpo() const 
+    {
+        return corpo;
+    }
+
+    void Entidade::setPosicao(float x, float y) 
+    {
+        this->x = x;
+        this->y = y;
+        sprite.setPosition(x, y);
+        corpo.setPosition(x, y);
+    }
+
+    const sf::Vector2f Entidade::getVelocidades() const
+    {
+        return velocidade;
+    }
+
+} 

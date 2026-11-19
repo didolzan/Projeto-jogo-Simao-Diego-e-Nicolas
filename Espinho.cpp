@@ -1,4 +1,4 @@
-#include "Espinho.h"
+/*#include "Espinho.h"
 
 Espinho::Espinho(int identificacao, int pos_x, int pos_y, bool d, short int dde) : 
 	Obstaculo(identificacao, pos_x, pos_y, d), danosidade(dde)
@@ -29,4 +29,4 @@ void Espinho::obstaculizar(Jogador* pJ)
 	{
 		cout << "pJ nulo em obstaculizar de Espinho de id: " << getId() << endl;
 	}
-}
+}*/

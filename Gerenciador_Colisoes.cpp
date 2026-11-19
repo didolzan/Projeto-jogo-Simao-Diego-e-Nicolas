@@ -1,64 +1,175 @@
 #include "Gerenciador_Colisoes.h"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
 
-Gerenciador_Colisoes::Gerenciador_Colisoes() :
-	pJog1(NULL)
+using namespace std;
+using namespace Entidades;
+using namespace Entidades::Personagens;
+using namespace Entidades::Obstaculos;
+
+namespace Gerenciadores
 {
-	LIs.clear();
-	LOs.clear();
-	LPs.clear();
+    Gerenciador_Colisoes::Gerenciador_Colisoes() :
+        pJog1(NULL)
+    {
+        limparListas();
+    }
+
+    Gerenciador_Colisoes::~Gerenciador_Colisoes()
+    {
+        limparListas();
+        pJog1 = NULL;
+    }
+
+    const bool Gerenciador_Colisoes::verificarColisao(Entidade* pe1, Entidade* pe2) const
+    {
+        if (!pe1 || !pe2)
+        {
+            cout << "ponteiro nulo em Gerenciador_Colisoes::verificarColisao()" << endl;
+            return false;
+        }
+
+        sf::Vector2f tam1 = pe1->getCorpo().getSize();
+        sf::Vector2f tam2 = pe2->getCorpo().getSize();
+
+        float centroX1 = pe1->getX() + tam1.x / 2.f;
+        float centroY1 = pe1->getY() + tam1.y / 2.f;
+        float centroX2 = pe2->getX() + tam2.x / 2.f;
+        float centroY2 = pe2->getY() + tam2.y / 2.f;
+
+        float distX = abs(centroX1 - centroX2);
+        float distY = abs(centroY1 - centroY2);
+
+        float somaMetadeX = (tam1.x + tam2.x) / 2.f;
+        float somaMetadeY = (tam1.y + tam2.y) / 2.f;
+
+        return (distX < somaMetadeX) && (distY < somaMetadeY);
+    }
+
+    void Gerenciador_Colisoes::tratarColisoesJogsObstacs()
+    {
+        //FAZER
+    }
+
+    void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
+    {
+        if (!pJog1 || pJog1->getNumVidas() <= 0)
+            return;
+
+        sf::Vector2f tamJog = pJog1->getCorpo().getSize();
+
+        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); it++)
+        {
+            Inimigo* pInim = *it;
+
+            if (!pInim || pInim->getNumVidas() <= 0)
+                removerInimigo(pInim);
+
+            else if (verificarColisao(pJog1, pInim))
+            {
+                sf::Vector2f tamInim = pInim->getCorpo().getSize();
+
+                float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pInim->getX() + tamInim.x / 2.f);
+                float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pInim->getY() + tamInim.y / 2.f);
+
+                float sobreposicaoX = ((tamJog.x + tamInim.x) / 2.f) - abs(dist_x);
+                float sobreposicaoY = ((tamJog.y + tamInim.y) / 2.f) - abs(dist_y);
+
+                // Colisão Horizontal
+                if (sobreposicaoX <= sobreposicaoY)
+                {
+                    if (dist_x < 0.f)
+                        pJog1->setPosicao(pJog1->getX() - (sobreposicaoX + 30.0f), pJog1->getY());
+                    else
+                        pJog1->setPosicao(pJog1->getX() + (sobreposicaoX + 30.0f), pJog1->getY());
+                    pInim->danificar(pJog1);
+                }
+                // Colisão Vertical 
+                else
+                {
+					if (dist_y < 0.f)
+						pJog1->setPosicao(pJog1->getX(), pJog1->getY() - (sobreposicaoY + 30.0f));
+					else
+						pJog1->setPosicao(pJog1->getX(), pJog1->getY() + (sobreposicaoY + 30.0f));
+                    pInim->danificar(pJog1);
+                }
+            }
+        }
+    }
+
+    void Gerenciador_Colisoes::tratarColisoesJogsProjeteis()
+    {
+        //FAZER
+    }
+
+    void Gerenciador_Colisoes::tratarColisoesInimigsObstacs()
+    {
+        // FAZER
+    }
+
+    void Gerenciador_Colisoes::incluirInimigo(Inimigo* pi)
+    {
+        if (!pi)
+            cout << "Gerenciador_Colisoes::incluirInimigo() - ponteiro nulo" << endl;
+        else
+            LIs.push_back(pi);
+    }
+
+    void Gerenciador_Colisoes::incluirObstaculo(Obstaculo* po)
+    {
+        if (!po)
+            cout << "Gerenciador_Colisoes::incluirObstaculo() - ponteiro nulo" << endl;
+        else
+            LOs.push_back(po);
+    }
+
+    void Gerenciador_Colisoes::incluirProjetil(Magia* pj)
+    {
+        if (!pj)
+            cout << "Gerenciador_Colisoes::incluirProjetil() - ponteiro nulo" << endl;
+
+        else
+            LPs.insert(pj);
+    }
+    void Gerenciador_Colisoes::removerInimigo(Inimigo* pi)
+    {
+        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end() && *it != pi; ++it)
+        {
+            if (*it == pi)
+                LIs.erase(it);
+        }
+    }
+
+    void Gerenciador_Colisoes::removerObstaculo(Obstaculo* po)
+    {
+        LOs.remove(po);
+    }
+
+    void Gerenciador_Colisoes::removerProjetil(Magia* pj)
+    {
+        LPs.erase(pj);
+    }
+
+    void Gerenciador_Colisoes::executar()
+    {
+        tratarColisoesJogsInimgs();
+        tratarColisoesJogsObstacs();
+        tratarColisoesJogsProjeteis();
+        tratarColisoesInimigsObstacs();
+    }
+
+    void Gerenciador_Colisoes::setJogador(Jogador* pJ)
+    {
+        pJog1 = pJ;
+    }
+
+    void Gerenciador_Colisoes::limparListas()
+    {
+        LIs.clear();
+        LOs.clear();
+        LPs.clear();
+    }
 }
 
-Gerenciador_Colisoes::~Gerenciador_Colisoes()
-{
-}
-
-const bool Gerenciador_Colisoes::verificarColisao(Entidade* pe1, Entidade* pe2) const
-{
-	//FAZER
-	return false;
-}
-
-void Gerenciador_Colisoes::tratarColisoesJogsObstacs()
-{
-	//FAZER
-}
-
-void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
-{
-	//FAZER
-}
-
-void Gerenciador_Colisoes::tratarColisoesJogsProjeteis()
-{
-	//FAZER
-}
-
-void Gerenciador_Colisoes::incluirInimigo(Inimigo* pi)
-{
-	if (!pi)
-		cout << "Gerenciador_Colisoes::incluirInimigo() - ponteiro nulo" << endl;
-	else
-		LIs.push_back(pi);
-}
-
-void Gerenciador_Colisoes::incluirObstaculo(Obstaculo* po)
-{
-	if (!po)
-		cout << "Gerenciador_Colisoes::incluirObstaculo() - ponteiro nulo" << endl;
-	else
-		LOs.push_back(po);
-}
-
-void Gerenciador_Colisoes::incluirProjetil(Projetil* pj)
-{
-	if (!pj)
-		cout << "Gerenciador_Colisoes::incluirProjetil() - ponteiro nulo" << endl;
-
-	else
-		LPs.insert(pj);
-}
-
-void Gerenciador_Colisoes::executar()
-{
-	//FAZER
-}
+    

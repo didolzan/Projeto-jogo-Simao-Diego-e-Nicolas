@@ -1,4 +1,4 @@
-#pragma once
+/*#pragma once
 
 #include "Lista_Template.h"
 #include "Entidade.h"
@@ -15,3 +15,4 @@ public:
     void percorrer();
     void limpar(); 
 };
+*/

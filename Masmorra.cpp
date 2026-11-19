@@ -1,4 +1,4 @@
-#include "Fase_2.h"
+/*#include "Fase_2.h"
 
 Fase_2::Fase_2() : 
 	Fase(),
@@ -36,4 +36,4 @@ void Fase_2::criarObstaculosMedios()
 void Fase_2::criarProjeteis()
 {
 	//FAZER
-}
+}*/
