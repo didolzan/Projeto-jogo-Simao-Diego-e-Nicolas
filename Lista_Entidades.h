@@ -1,18 +1,22 @@
-/*#pragma once
+#pragma once
 
 #include "Lista_Template.h"
 #include "Entidade.h"
+using namespace Entidades;
 
-class Lista_Entidades {
-private:
-    Lista<Entidade> LE;
+namespace Listas
+{
+    class Lista_Entidades
+    {
+    private:
+        Lista<Entidade> LE;
 
-public:
-    Lista_Entidades();
-    ~Lista_Entidades();
+    public:
+        Lista_Entidades();
+        ~Lista_Entidades();
 
-    void incluir(Entidade* pE);
-    void percorrer();
-    void limpar(); 
-};
-*/
+        void incluir(Entidade* pE);
+        void percorrer();
+        void limpar();
+    };
+}

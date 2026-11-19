@@ -47,15 +47,15 @@ namespace Gerenciadores
     string arquivoPath;
         switch (caminho) 
         {
-        case 1: arquivoPath = "assets/player.png"; break;
-        case 2: arquivoPath = "assets/chao.png"; break;
-        case 3: arquivoPath = "assets/plataforma.png"; break;
-        case 4: arquivoPath = "assets/bloco.png"; break;
-        case 5: arquivoPath = "assets/espinho.png"; break;
-        case 6: arquivoPath = "assets/caveira.png"; break;
-        case 7: arquivoPath = "assets/lobo.png"; break;
-        case 8: arquivoPath = "assets/mago.png"; break;
-        case 9 : arquivoPath = "assets/magia.png"; break;
+        case 1: arquivoPath = "Assets/player.png"; break;
+        case 2: arquivoPath = "Assets/chao.png"; break;
+        case 3: arquivoPath = "Assets/plataforma.png"; break;
+        case 4: arquivoPath = "Assets/bloco.png"; break;
+        case 5: arquivoPath = "Assets/espinho.png"; break;
+        case 6: arquivoPath = "Assets/caveira.png"; break;
+        case 7: arquivoPath = "Assets/lobo.png"; break;
+        case 8: arquivoPath = "Assets/mago.png"; break;
+        case 9 : arquivoPath = "Assets/magia.png"; break;
         default:
             cerr << "Erro: ID de textura desconhecido: " << caminho << endl;
             return NULL;

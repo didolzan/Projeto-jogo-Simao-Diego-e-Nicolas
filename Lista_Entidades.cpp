@@ -1,39 +1,43 @@
-/*#include "Lista_Entidades.h"   
+#include "Lista_Entidades.h"   
 
-Lista_Entidades::Lista_Entidades() :
-	LE()
-{}
-
-Lista_Entidades::~Lista_Entidades() 
+namespace Listas
 {
-    limpar();
-}
-
-void Lista_Entidades::incluir(Entidade* pE) 
-{
-    if (pE) 
+    Lista_Entidades::Lista_Entidades() :
+        LE()
     {
-        LE.incluir(pE);
+        limpar();
     }
-}
 
-void Lista_Entidades::percorrer() 
-{
-    Lista<Entidade>::Elemento<Entidade>* pAux = LE.getPrimeiro();
-    Entidade* pEnt = NULL;
-
-    while (pAux) 
+    Lista_Entidades::~Lista_Entidades()
     {
-        pEnt = pAux->getInfo();
-        if (pEnt) 
+        limpar();
+    }
+
+    void Lista_Entidades::incluir(Entidade* pE)
+    {
+        if (pE)
+            LE.incluir(pE);
+    }
+
+    void Lista_Entidades::percorrer()
+    {
+        Lista<Entidade>::Elemento<Entidade>* pAux = LE.getPrimeiro();
+        Entidade* pEnt = NULL;
+
+        while (pAux)
         {
-            pEnt->executar();
+            pEnt = pAux->getInfo();
+            if (pEnt)
+            {
+                pEnt->executar();
+                pEnt->desenhar();
+            }
+            pAux = pAux->getProximo();
         }
-        pAux = pAux->getProximo();
+    }
+
+    void Lista_Entidades::limpar()
+    {
+        LE.limpar();
     }
 }
-
-void Lista_Entidades::limpar() 
-{
-    LE.limpar();
-}*/

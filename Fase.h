@@ -7,13 +7,15 @@
 
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;
+using namespace Entidades::Obstaculos;
+using namespace Listas;
 
 namespace Fases
 {
 	class Fase : public Ente
 	{
 	protected:
-		//Lista_Entidades lista_ents;
+		Lista_Entidades lista_ents;
 		Gerenciador_Colisoes GC;
 		Caveira* pCaveira;
 		void criarCaveiras();
@@ -27,7 +29,5 @@ namespace Fases
 		Fase(Jogador* jogador);
 		~Fase();
 		virtual void executar();
-		Caveira* getPCaveira(); //solução momentânea
-		
 	};
 }

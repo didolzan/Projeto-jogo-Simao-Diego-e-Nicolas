@@ -1,6 +1,9 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "Jogador.h"
+using namespace Entidades;
+using namespace Personagens;
+
 class Principal 
 {
 	private:

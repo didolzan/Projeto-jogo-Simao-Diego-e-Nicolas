@@ -5,31 +5,30 @@ using namespace Entidades::Personagens;
 namespace Fases
 {
 	Fase::Fase() :
-		/*lista_ents() */ Ente(), GC(), pCaveira(NULL) 
+		lista_ents(), Ente(), GC()
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador) :
-		//lista_ents(),
-			Ente(), GC(), pCaveira (NULL)
+		lista_ents(), Ente(), GC()
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
+		lista_ents.incluir(jogador);
 		GC.setJogador(jogador);
 	}
 
 		Fase::~Fase()
 	{
-			delete pCaveira;
 	}
 
 	void Fase::executar()
 	{
 		// lista_ents.percorrer(); 
-		pCaveira->executar();
+		lista_ents.percorrer();
 		GC.executar();
 		if (pCaveira->getY() >= 500.f)
 		{
@@ -46,6 +45,7 @@ namespace Fases
 		pCaveira->setPosicao(700.f, 500.f);
 		pCaveira->setDistPatrulha(200.f);
 		GC.incluirInimigo(pCaveira);
+		lista_ents.incluir(pCaveira);
 	}
 
 	void Fase::criarPlataformas()
@@ -56,9 +56,5 @@ namespace Fases
 	void Fase::criarCenario()
 	{
 		//FAZER
-	}
-	Caveira* Fase::getPCaveira()
-	{
-		return pCaveira;
 	}
 }

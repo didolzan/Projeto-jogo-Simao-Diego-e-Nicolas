@@ -29,8 +29,7 @@ int main()
             if (evento.type == sf::Event::Closed)
                 gg.getJanela()->close();
 
-       
-        jogador.executar();
+        gg.limparJanela();
         fase.executar();
 
         if (jogador.getY() >= 500.f) 
@@ -38,10 +37,7 @@ int main()
             jogador.setPosicao(jogador.getX(), 500.f);
             jogador.setNoChao(true);
         }
-
-        gg.limparJanela();
-        jogador.desenhar();
-        fase.getPCaveira()->desenhar();
+        
         gg.mostrarFrame();
     }
 
