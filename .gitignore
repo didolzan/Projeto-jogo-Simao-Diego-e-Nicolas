@@ -12,3 +12,6 @@
 /Chefao.h
 /Inim_Fraco.h
 /Inim_Medio.h
+.vs/
+obj/
+bin/
