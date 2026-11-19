@@ -1,6 +1,8 @@
 #pragma once
 #include "Entidade.h"
 #include "Jogador.h"
+using namespace Entidades;
+using namespace Personagens;
 
 namespace Entidades
 {
@@ -12,10 +14,12 @@ namespace Entidades
             bool danoso;
         public:
             Obstaculo(int identificacao = -1, int pos_x = 0, int pos_y = 0, bool d = false);
-            ~Obstaculo();
+            virtual ~Obstaculo();
             virtual void executar() = 0;
             virtual void salvar() = 0;
-            virtual void obstaculizar(Personagens::Jogador* pJ) = 0;
+            virtual void obstaculizar(Jogador* pJ) = 0;
+			void salvarDataBuffer();
+            void danificar(Jogador* p, int dano);
             const bool getDanoso() const;
         };
     }

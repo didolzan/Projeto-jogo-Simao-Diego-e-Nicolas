@@ -33,6 +33,7 @@ namespace Entidades
 
     void Entidade::salvarDataBuffer() 
     {
+		//FAZER
     }
 
     void Entidade::aplicarGravidade() 

@@ -1,16 +1,40 @@
-/*#include "Obstaculo.h"
+#include "Obstaculo.h"
 
-Obstaculo::Obstaculo(int identificacao, int pos_x, int pos_y, bool d) :
-	Entidade(identificacao, pos_x, pos_y), danoso(d)
+namespace Entidades
 {
+	namespace Obstaculos
+	{
+		Obstaculo::Obstaculo(int identificacao, int pos_x, int pos_y, bool d) :
+			Entidade(identificacao, pos_x, pos_y), danoso(d)
+		{
+		}
+
+		Obstaculo::~Obstaculo()
+		{
+			danoso = false;
+		}
+
+		void Obstaculo::salvarDataBuffer()
+		{
+			//FAZER
+		}
+
+		void Obstaculo::danificar(Jogador* p, int dano)
+		{
+			if (p)
+			{
+				if (danoso)
+					p->operator-=(dano);
+				else
+					cout << "tentativa de dano com obstaculo não danoso." << endl;
+			}
+			else
+				cout << "ponteiro nulo em Obstaculo::danificar()" << endl;
+		}
+
+		const bool Obstaculo::getDanoso() const
+		{
+			return danoso;
+		}
+	}
 }
-
-Obstaculo::~Obstaculo()
-{
-	danoso = false;
-}
-
-const bool Obstaculo::getDanoso() const
-{
-	return danoso;
-}*/
