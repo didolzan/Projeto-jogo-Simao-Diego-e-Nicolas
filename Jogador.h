@@ -21,6 +21,7 @@ namespace Entidades
 
             void setPoder(int pod);
             const int getPoder() const;
+			const int getPontos() const;
             const bool getAtacando() const;
             const sf::RectangleShape& getAreaAtaque() const;
 

@@ -33,6 +33,7 @@ int main()
         fase.executar();
         gg.mostrarFrame();
     }
+    cout << "O jogador obteve " << jogador.getPontos() << " pontos." << endl;
 
     return 0;
 }

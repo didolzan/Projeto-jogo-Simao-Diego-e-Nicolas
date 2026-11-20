@@ -106,7 +106,7 @@ namespace Gerenciadores
 
                     if (pInim->getNumVidas() <= 0)
                     {
-                        *pJog1 += pInim->getValor();
+                        pJog1->operator+=(pInim->getValor());
 						pInim->setAtivo(false);
                         removerInimigo(pInim);
                         continue;

@@ -50,6 +50,11 @@ namespace Entidades
             return poder;
         }
 
+		const int Jogador::getPontos() const
+		{
+			return pontos;
+		}
+
         void Jogador::mover() 
         {
             velocidade.x = 0.f;
@@ -119,8 +124,7 @@ namespace Entidades
 
         void Jogador::salvar() 
         {
-            salvarDataBuffer();
-            buffer << pontos << " " << poder << "\n";
+            //FAZER
         }
 
         void Jogador::operator+=(int valor) 
