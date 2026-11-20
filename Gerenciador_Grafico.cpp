@@ -41,6 +41,15 @@ namespace Gerenciadores
             cerr << "Erro: ponteiro para janela nulo em desenharEnte()" << endl;
     }
 
+    void Gerenciador_Grafico::desenharElemento(const sf::Drawable& elemento)
+    {
+        if (janela)
+            janela->draw(elemento);
+        else
+            cerr << "Erro: ponteiro para janela nulo em desenharElemento()" << endl;
+        
+    }
+
     sf::Texture* Gerenciador_Grafico::carregarTextura(int caminho) 
     {
     // mapeia os id_tipo para os caminhos dos arquivos de imagem

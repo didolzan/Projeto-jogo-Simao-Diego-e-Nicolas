@@ -21,6 +21,7 @@ namespace Gerenciadores
         ~Gerenciador_Grafico();
 
         void desenharEnte(Ente* pE);
+        void desenharElemento(const sf::Drawable& elemento);
         sf::Texture* carregarTextura(int caminho);
         bool janelaAberta();
         void limparJanela();

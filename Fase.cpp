@@ -27,7 +27,7 @@ namespace Fases
 
 	void Fase::executar()
 	{
-		// lista_ents.percorrer(); 
+		desenharCenario();
 		lista_ents.percorrer();
 		GC.executar();
 		if (pCaveira->getY() >= 500.f)
@@ -35,7 +35,6 @@ namespace Fases
 			pCaveira->setPosicao(pCaveira->getX(), 500.f);
 			pCaveira->setNoChao(true);
 		}
-		//pCaveira->desenhar(); // problemas com o GC, depois vou verificar melhor
 		
 	}
 
@@ -55,6 +54,17 @@ namespace Fases
 
 	void Fase::criarCenario()
 	{
-		//FAZER
+		const float LARGURA_J = 1280;
+		const float ALTURA_J = 720;
+		const float PISO = 547; //Perdão, mas é a altura da escala arbitrária do tamanho do sprite do player, depois é so arrumar os valores aqui e no GC
+		chao.setSize(sf::Vector2f(LARGURA_J, ALTURA_J - PISO));
+		chao.setPosition(0, PISO);
+		chao.setFillColor(sf::Color::White);
+	}
+
+	void Fase::desenharCenario()
+	{
+		if (pGG)
+			pGG->desenharElemento(chao);
 	}
 }
