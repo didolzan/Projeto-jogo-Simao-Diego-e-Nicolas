@@ -21,26 +21,21 @@ namespace Fases
 		GC.setJogador(jogador);
 	}
 
-		Fase::~Fase()
+	Fase::~Fase()
 	{
 	}
 
 	void Fase::executar()
 	{
 		desenharCenario();
-		lista_ents.percorrer();
+		lista_ents.percorrerExecutar();
 		GC.executar();
-		if (pCaveira->getY() >= 500.f)
-		{
-			pCaveira->setPosicao(pCaveira->getX(), 500.f);
-			pCaveira->setNoChao(true);
-		}
-		
+		lista_ents.percorrerDesenhar();
 	}
 
 	void Fase::criarCaveiras()
 	{
-		pCaveira = new Caveira();
+		Caveira* pCaveira = new Caveira();
 		pCaveira->setPosicao(700.f, 500.f);
 		pCaveira->setDistPatrulha(200.f);
 		GC.incluirInimigo(pCaveira);
@@ -56,10 +51,12 @@ namespace Fases
 	{
 		const float LARGURA_J = 1280;
 		const float ALTURA_J = 720;
-		const float PISO = 547; //Perdão, mas é a altura da escala arbitrária do tamanho do sprite do player, depois é so arrumar os valores aqui e no GC
+		const float PISO = 580;
 		chao.setSize(sf::Vector2f(LARGURA_J, ALTURA_J - PISO));
 		chao.setPosition(0, PISO);
 		chao.setFillColor(sf::Color::White);
+
+		GC.setChao(&chao);
 	}
 
 	void Fase::desenharCenario()

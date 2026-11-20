@@ -11,7 +11,7 @@ using namespace Entidades::Obstaculos;
 namespace Gerenciadores
 {
     Gerenciador_Colisoes::Gerenciador_Colisoes() :
-        pJog1(NULL)
+		pJog1(NULL), pChao(NULL)
     {
         limparListas();
     }
@@ -20,6 +20,7 @@ namespace Gerenciadores
     {
         limparListas();
         pJog1 = NULL;
+		pChao = NULL;
     }
 
     const bool Gerenciador_Colisoes::verificarColisao(Entidade* pe1, Entidade* pe2) const
@@ -37,6 +38,31 @@ namespace Gerenciadores
         float centroY1 = pe1->getY() + tam1.y / 2.f;
         float centroX2 = pe2->getX() + tam2.x / 2.f;
         float centroY2 = pe2->getY() + tam2.y / 2.f;
+
+        float distX = abs(centroX1 - centroX2);
+        float distY = abs(centroY1 - centroY2);
+
+        float somaMetadeX = (tam1.x + tam2.x) / 2.f;
+        float somaMetadeY = (tam1.y + tam2.y) / 2.f;
+
+        return (distX < somaMetadeX) && (distY < somaMetadeY);
+    }
+
+    const bool Gerenciador_Colisoes::verificarColisao(Entidade* pE, const sf::RectangleShape* pC) const
+    {
+        if (!pE || !pC)
+        {
+            cout << "ponteiro nulo em Gerenciador_Colisoes::verificarColisao()" << endl;
+            return false;
+        }
+
+        sf::Vector2f tam1 = pE->getCorpo().getSize();
+        sf::Vector2f tam2 = pC->getSize();
+
+        float centroX1 = pE->getX() + tam1.x / 2.f;
+        float centroY1 = pE->getY() + tam1.y / 2.f;
+        float centroX2 = pC->getPosition().x + tam2.x / 2.f;
+        float centroY2 = pC->getPosition().y + tam2.y / 2.f;
 
         float distX = abs(centroX1 - centroX2);
         float distY = abs(centroY1 - centroY2);
@@ -108,6 +134,49 @@ namespace Gerenciadores
         // FAZER
     }
 
+    void Gerenciador_Colisoes::tratarColisoesJogsChao()
+    {
+        if (!pChao)
+        {
+            cout << "Ponteiro para chão nulo no gerenciador de colisões" << endl;
+            return;
+        }
+        if (!pJog1)
+        {
+            cout << "Ponteiro para jogador nulo no gerenciador de colisões" << endl;
+            return;
+        }
+
+        float topoChao = pChao->getPosition().y;
+        if (verificarColisao(pJog1, pChao))
+        {
+            float alturaJog = pJog1->getCorpo().getSize().y;
+            pJog1->setPosicao(pJog1->getX(), topoChao - alturaJog);
+            pJog1->setNoChao(true);
+        }
+
+    }
+    void Gerenciador_Colisoes::tratarColisoesInimgsChao()
+    {
+        if (!pChao)
+        {
+            cout << "Ponteiro para chão nulo no gerenciador de colisões" << endl;
+			return;
+        }
+		float topoChao = pChao->getPosition().y;
+        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it)
+        {
+            Inimigo* pInim = *it;
+            if (pInim && verificarColisao(pInim, pChao))
+            {
+                float alturaInim = pInim->getCorpo().getSize().y;
+                pInim->setPosicao(pInim->getX(), topoChao - alturaInim);
+                pInim->setNoChao(true);
+            }
+        }
+
+    }
+
     void Gerenciador_Colisoes::incluirInimigo(Inimigo* pi)
     {
         if (!pi)
@@ -153,16 +222,23 @@ namespace Gerenciadores
 
     void Gerenciador_Colisoes::executar()
     {
+        tratarColisoesInimgsChao();
+        tratarColisoesJogsChao();
         tratarColisoesJogsInimgs();
         tratarColisoesJogsObstacs();
         tratarColisoesJogsProjeteis();
         tratarColisoesInimigsObstacs();
     }
-
+    
     void Gerenciador_Colisoes::setJogador(Jogador* pJ)
     {
         pJog1 = pJ;
     }
+
+	void Gerenciador_Colisoes::setChao(const sf::RectangleShape* pC)
+	{
+		pChao = pC;
+	}
 
     void Gerenciador_Colisoes::limparListas()
     {

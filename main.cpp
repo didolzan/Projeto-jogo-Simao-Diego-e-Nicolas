@@ -31,13 +31,6 @@ int main()
 
         gg.limparJanela();
         fase.executar();
-
-        if (jogador.getY() >= 500.f) 
-        {
-            jogador.setPosicao(jogador.getX(), 500.f);
-            jogador.setNoChao(true);
-        }
-        
         gg.mostrarFrame();
     }
 

@@ -9,6 +9,7 @@
 #include "Inimigo.h"
 #include "Obstaculo.h"
 #include "Magia.h"
+using namespace std;
 
 using namespace Entidades;
 using namespace Entidades::Personagens;
@@ -19,15 +20,19 @@ namespace Gerenciadores
     class Gerenciador_Colisoes
     {
     private:
-        std::vector<Inimigo*> LIs;
-        std::list<Obstaculo*> LOs;
-        std::set<Magia*> LPs;
+        vector<Inimigo*> LIs;
+        list<Obstaculo*> LOs;
+        set<Magia*> LPs;
         Jogador* pJog1;
+        const sf::RectangleShape* pChao;
 
         const bool verificarColisao(Entidade* pe1, Entidade* pe2) const;
+        const bool verificarColisao(Entidade* pE, const sf::RectangleShape* pC) const;
         void tratarColisoesJogsObstacs();
         void tratarColisoesJogsInimgs();
         void tratarColisoesJogsProjeteis();
+        void tratarColisoesJogsChao();
+        void tratarColisoesInimgsChao();
 
     public:
         Gerenciador_Colisoes();
@@ -42,6 +47,7 @@ namespace Gerenciadores
         void removerObstaculo(Obstaculo* po);
         void removerProjetil(Magia* pj);
         void setJogador(Jogador* pJ);
+        void setChao(const sf::RectangleShape* pC);
         void limparListas();
     };
 }

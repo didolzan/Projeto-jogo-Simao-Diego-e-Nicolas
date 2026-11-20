@@ -52,22 +52,25 @@ namespace Gerenciadores
 
     sf::Texture* Gerenciador_Grafico::carregarTextura(int caminho) 
     {
-    // mapeia os id_tipo para os caminhos dos arquivos de imagem
-    string arquivoPath;
+        if (mapaTexturas.count(caminho) > 0)
+            return mapaTexturas[caminho];
+            
+        // mapeia os id_tipo para os caminhos dos arquivos de imagem
+        string arquivoPath;
         switch (caminho) 
         {
-        case 1: arquivoPath = "Assets/player.png"; break;
-        case 2: arquivoPath = "Assets/chao.png"; break;
-        case 3: arquivoPath = "Assets/plataforma.png"; break;
-        case 4: arquivoPath = "Assets/bloco.png"; break;
-        case 5: arquivoPath = "Assets/espinho.png"; break;
-        case 6: arquivoPath = "Assets/caveira.png"; break;
-        case 7: arquivoPath = "Assets/lobo.png"; break;
-        case 8: arquivoPath = "Assets/mago.png"; break;
-        case 9 : arquivoPath = "Assets/magia.png"; break;
-        default:
-            cerr << "Erro: ID de textura desconhecido: " << caminho << endl;
-            return NULL;
+            case 1: arquivoPath = "Assets/player.png"; break;
+            case 2: arquivoPath = "Assets/chao.png"; break;
+            case 3: arquivoPath = "Assets/plataforma.png"; break;
+            case 4: arquivoPath = "Assets/bloco.png"; break;
+            case 5: arquivoPath = "Assets/espinho.png"; break;
+            case 6: arquivoPath = "Assets/caveira.png"; break;
+            case 7: arquivoPath = "Assets/lobo.png"; break;
+            case 8: arquivoPath = "Assets/mago.png"; break;
+            case 9 : arquivoPath = "Assets/magia.png"; break;
+            default:
+                cerr << "Erro: ID de textura desconhecido: " << caminho << endl;
+                return NULL;
         }
 
         sf::Texture* novaTextura = new sf::Texture();

@@ -17,7 +17,6 @@ namespace Fases
 	protected:
 		Lista_Entidades lista_ents;
 		Gerenciador_Colisoes GC;
-		Caveira* pCaveira;
 		sf::RectangleShape chao;
 		void criarCaveiras();
 		void criarPlataformas();

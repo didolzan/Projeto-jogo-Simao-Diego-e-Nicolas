@@ -52,6 +52,21 @@ namespace Entidades
                 inverterDirecao();
                 distPercorrida = 0.f;
             }
+
+            sf::Vector2f escalaAtual = sprite.getScale();
+            float absEscalaX = abs(escalaAtual.x);
+            float larguraLocal = sprite.getLocalBounds().width;
+
+            if (velocidade.x > 0.f)
+            {
+                sprite.setOrigin(0.f, 0.f);
+                sprite.setScale(absEscalaX, escalaAtual.y);
+            }
+            else if (velocidade.x < 0.f)
+            {
+                sprite.setOrigin(larguraLocal, 0.f);
+                sprite.setScale(-absEscalaX, escalaAtual.y);
+            }
         }
 
         void Caveira::inverterDirecao()

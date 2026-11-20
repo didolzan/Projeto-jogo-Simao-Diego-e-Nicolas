@@ -16,7 +16,8 @@ namespace Listas
         ~Lista_Entidades();
 
         void incluir(Entidade* pE);
-        void percorrer();
+        void percorrerExecutar();
+		void percorrerDesenhar();
         void limpar();
     };
 }
