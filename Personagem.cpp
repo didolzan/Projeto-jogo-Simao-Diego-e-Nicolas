@@ -4,8 +4,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Personagem::Personagem(int id_t, float pos_x, float pos_y, bool gravita, int vida) :
-            Entidade(id_t, pos_x, pos_y, gravita),
+        Personagem::Personagem(int id_t, float pos_x, float pos_y, bool gravita, int vida, bool atv) :
+            Entidade(id_t, pos_x, pos_y, gravita, atv),
             numVidas(vida),
             noChao(false)
         {

@@ -19,12 +19,13 @@ namespace Entidades
         sf::Vector2f velocidadesMaximas;
         static const float gravidade;
         bool sofreGravidade;
+        bool ativo;
 
         void salvarDataBuffer();
         void aplicarGravidade();
 
     public:
-        Entidade(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true);
+        Entidade(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true, bool atv = false);
         virtual ~Entidade();
 
         virtual void executar() = 0;
@@ -35,6 +36,8 @@ namespace Entidades
         const sf::RectangleShape getCorpo() const;
         void setPosicao(float x, float y);
         const sf::Vector2f getVelocidades() const;
+        const bool getAtivo() const;
+        void setAtivo(bool a);
     };
 
 } 

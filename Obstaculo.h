@@ -13,7 +13,7 @@ namespace Entidades
         protected:
             bool danoso;
         public:
-            Obstaculo(int identificacao = -1, float pos_x = 0, float pos_y = 0, bool d = false);
+            Obstaculo(int identificacao = -1, float pos_x = 0, float pos_y = 0, bool d = false, bool atv = true);
             virtual ~Obstaculo();
             virtual void executar() = 0;
             virtual void salvar() = 0;

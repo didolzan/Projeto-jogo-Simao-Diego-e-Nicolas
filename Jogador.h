@@ -11,6 +11,9 @@ namespace Entidades
         private:
             int pontos;
             int poder;
+            bool atacando;
+            int cooldownAtaque;
+            sf::RectangleShape areaAtaque;
 
         public:
             Jogador(int id_t = 1, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 10);
@@ -18,6 +21,8 @@ namespace Entidades
 
             void setPoder(int pod);
             const int getPoder() const;
+            const bool getAtacando() const;
+            const sf::RectangleShape& getAreaAtaque() const;
 
             void executar() override;
             void salvar() override;

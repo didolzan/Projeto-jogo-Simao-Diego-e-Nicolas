@@ -13,7 +13,7 @@ namespace Entidades
             bool noChao;
 
         public:
-            Personagem(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 1);
+            Personagem(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 1, bool atv = true);
             virtual ~Personagem();
 
             void salvarDataBuffer();

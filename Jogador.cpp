@@ -10,7 +10,9 @@ namespace Entidades
         Jogador::Jogador(int id_t, float pos_x, float pos_y, bool gravita, int vida) :
             Personagem(id_t, pos_x, pos_y, gravita, vida),
             pontos(0),
-            poder(10)
+            poder(10),
+			atacando(false),
+            cooldownAtaque(25)
         {
             velocidadesMaximas = sf::Vector2f(5.f, 15.f);
 
@@ -21,6 +23,7 @@ namespace Entidades
                 sprite.setScale(escala, escala);
                 corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
             }
+            areaAtaque.setSize(sf::Vector2f(90.f, corpo.getSize().y));
         }
 
         Jogador::~Jogador() 
@@ -30,6 +33,16 @@ namespace Entidades
         void Jogador::setPoder(int pod) 
         {
             poder = pod;
+        }
+
+        const bool Jogador::getAtacando() const
+        {
+            return atacando;
+        }
+
+        const sf::RectangleShape& Jogador::getAreaAtaque() const
+        {
+            return areaAtaque;
         }
 
         const int Jogador::getPoder() const 
@@ -71,9 +84,17 @@ namespace Entidades
 
         void Jogador::atacar() 
         {
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) 
+            atacando = false;
+
+            if (cooldownAtaque > 0)
             {
-                // FAZER
+                cooldownAtaque--;
+                return;
+            }
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+            {
+                atacando = true;
+                cooldownAtaque = 25;
             }
         }
 
@@ -88,6 +109,12 @@ namespace Entidades
 
             sprite.setPosition(x, y);
             corpo.setPosition(x, y);
+            
+
+            if (sprite.getScale().x >= 0.f)
+                areaAtaque.setPosition(x + corpo.getSize().x, y);
+            else
+                areaAtaque.setPosition(x - areaAtaque.getSize().x, y);
         }
 
         void Jogador::salvar() 
