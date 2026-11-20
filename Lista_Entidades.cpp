@@ -19,6 +19,12 @@ namespace Listas
             LE.incluir(pE);
     }
 
+    void Lista_Entidades::remover(Entidade* pE)
+    {
+        if (pE)
+            LE.remover(pE);
+    }
+
     void Lista_Entidades::percorrerExecutar()
     {
         Lista<Entidade>::Elemento<Entidade>* pAux = LE.getPrimeiro();
@@ -40,9 +46,17 @@ namespace Listas
 		while (pAux)
 		{
 			pEnt = pAux->getInfo();
-			if (pEnt)
-				pEnt->desenhar();
-			pAux = pAux->getProximo();
+            pAux = pAux->getProximo();
+            if (pEnt)
+            {
+                if (!pEnt->getAtivo())
+                {
+                    remover(pEnt);
+                    delete pEnt;
+                }
+                else
+                    pEnt->desenhar();
+            }
 		}
 	}
 
