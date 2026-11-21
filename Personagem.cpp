@@ -4,8 +4,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Personagem::Personagem(int id_t, float pos_x, float pos_y, bool gravita, int vida, bool atv) :
-            Entidade(id_t, pos_x, pos_y, gravita, atv),
+        Personagem::Personagem(int id_t, float pos_x, float pos_y, int vida, bool atv) :
+            Entidade(id_t, pos_x, pos_y, atv),
             numVidas(vida),
             noChao(false)
         {
@@ -23,6 +23,8 @@ namespace Entidades
         void Personagem::setNoChao(bool grounded) 
         {
             noChao = grounded;
+            if (noChao)
+		        velocidade.y = 0.f;
         }
 
         const bool Personagem::getNoChao() const 

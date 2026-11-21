@@ -7,8 +7,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Jogador::Jogador(int id_t, float pos_x, float pos_y, bool gravita, int vida) :
-            Personagem(id_t, pos_x, pos_y, gravita, vida),
+        Jogador::Jogador(int id_t, float pos_x, float pos_y, int vida, bool atv) :
+            Personagem(id_t, pos_x, pos_y, vida, atv),
             pontos(0),
             poder(10),
 			atacando(false),
@@ -66,7 +66,7 @@ namespace Entidades
                 velocidade.x = velocidadesMaximas.x;
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && noChao) 
             {
-                velocidade.y = -12.f;
+                velocidade.y = -18.f;
                 noChao = false;
             }
             

@@ -43,7 +43,6 @@ namespace Gerenciadores
         void incluirObstaculo(Obstaculo* po);
         void incluirProjetil(Magia* pj);
         void executar();
-        void removerInimigo(Inimigo* pi);
         void removerObstaculo(Obstaculo* po);
         void removerProjetil(Magia* pj);
         void setJogador(Jogador* pJ);

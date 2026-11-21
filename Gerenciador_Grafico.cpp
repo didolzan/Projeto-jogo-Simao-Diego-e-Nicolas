@@ -13,8 +13,15 @@ namespace Gerenciadores
 
     Gerenciador_Grafico::~Gerenciador_Grafico() 
     {
-        for (auto& par : mapaTexturas)
-            delete par.second;
+        map<int, sf::Texture*>::iterator it;
+        for (it = mapaTexturas.begin(); it != mapaTexturas.end(); ++it)
+        {
+            if (it->second)
+            {
+                delete it->second;
+                it->second = NULL;
+            }
+        }
 
         mapaTexturas.clear();
 

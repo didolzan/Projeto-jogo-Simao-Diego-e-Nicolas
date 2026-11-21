@@ -1,6 +1,5 @@
 #include "Fase.h"
 #include <cstddef>
-using namespace Entidades::Personagens;
 
 namespace Fases
 {
@@ -44,7 +43,9 @@ namespace Fases
 
 	void Fase::criarPlataformas()
 	{
-		//FAZER
+		Plataforma* pPlat = new Plataforma();
+		lista_ents.incluir(pPlat);
+		GC.incluirObstaculo(pPlat);
 	}
 
 	void Fase::criarCenario()

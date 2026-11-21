@@ -15,7 +15,7 @@ namespace Entidades
             int valor;
 
         public:
-            Inimigo(int id_t = 0, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 1, int mal = 1, int val = 1);
+            Inimigo(int id_t = 0, float pos_x = 0, float pos_y = 0, int vida = 1, bool atv = false, int mal = 1, int val = 1);
             virtual ~Inimigo();
             void salvarDataBuffer();
             virtual void executar() = 0;

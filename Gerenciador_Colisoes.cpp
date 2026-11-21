@@ -75,7 +75,49 @@ namespace Gerenciadores
 
     void Gerenciador_Colisoes::tratarColisoesJogsObstacs()
     {
-        //FAZER
+        if (!pJog1 || pJog1->getNumVidas() <= 0)
+            return;
+
+        sf::Vector2f tamJog = pJog1->getCorpo().getSize();
+
+        for (list<Obstaculo*>::iterator it = LOs.begin(); it != LOs.end(); ++it)
+        {
+            Obstaculo* pObst = *it;
+
+            if (pObst && verificarColisao(pJog1, pObst))
+            {
+                sf::Vector2f tamObst = pObst->getCorpo().getSize();
+
+                float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pObst->getX() + tamObst.x / 2.f);
+                float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pObst->getY() + tamObst.y / 2.f);
+
+                float sobreposicaoX = ((tamJog.x + tamObst.x) / 2.f) - abs(dist_x);
+                float sobreposicaoY = ((tamJog.y + tamObst.y) / 2.f) - abs(dist_y);
+
+                // Colisão Horizontal
+                if (sobreposicaoX <= sobreposicaoY)
+                {
+                    if (dist_x < 0.f)
+                        pJog1->setPosicao(pJog1->getX() - sobreposicaoX, pJog1->getY());
+                    else
+                        pJog1->setPosicao(pJog1->getX() + sobreposicaoX, pJog1->getY());
+                }
+                // Colisão Vertical 
+                else
+                {
+                    if (dist_y < 0.f)
+                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() - sobreposicaoY);
+                    else
+                    {
+                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() + sobreposicaoY);
+                        if (pJog1->getVelocidades().y < 0.f)
+                            pJog1->setVelocidadeY(0.f);
+                    }
+                }
+
+                pObst->obstaculizar(pJog1);
+            }
+        }
     }
 
     void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
@@ -85,20 +127,19 @@ namespace Gerenciadores
 
         sf::Vector2f tamJog = pJog1->getCorpo().getSize();
 
-        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); it++)
+        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end();)
         {
             Inimigo* pInim = *it;
 
             if (!pInim || pInim->getNumVidas() <= 0)
-                removerInimigo(pInim);
-
-            else
             {
-                if (pJog1->getAtacando() && verificarColisao(pInim, &pJog1->getAreaAtaque()))
-                {
-                    *pInim -= pJog1->getPoder();
+                it = LIs.erase(it);
+                continue;
+            }
+            if (pJog1->getAtacando() && verificarColisao(pInim, &pJog1->getAreaAtaque()))
+            {
+                pInim->operator-=(pJog1->getPoder());
 
-                    // Empurra o inimigo levemente para trás ao acertar o golpe
                     if (pJog1->getAreaAtaque().getPosition().x >= pJog1->getX())
                         pInim->setPosicao(pInim->getX() + 20.f, pInim->getY());
                     else
@@ -108,46 +149,43 @@ namespace Gerenciadores
                     {
                         pJog1->operator+=(pInim->getValor());
 						pInim->setAtivo(false);
-                        removerInimigo(pInim);
+                        it = LIs.erase(it);
                         continue;
                     }
-                }
-
-                if (verificarColisao(pJog1, pInim))
-                {
-                    sf::Vector2f tamInim = pInim->getCorpo().getSize();
-
-                    float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pInim->getX() + tamInim.x / 2.f);
-                    float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pInim->getY() + tamInim.y / 2.f);
-
-                    float sobreposicaoX = ((tamJog.x + tamInim.x) / 2.f) - abs(dist_x);
-                    float sobreposicaoY = ((tamJog.y + tamInim.y) / 2.f) - abs(dist_y);
-
-                    // Colisão Horizontal
-                    if (sobreposicaoX <= sobreposicaoY)
-                    {
-                        if (dist_x < 0.f)
-                            pJog1->setPosicao(pJog1->getX() - (sobreposicaoX + 30.0f), pJog1->getY());
-                        else
-                            pJog1->setPosicao(pJog1->getX() + (sobreposicaoX + 30.0f), pJog1->getY());
-                        pInim->danificar(pJog1);
-                    }
-                    // Colisão Vertical 
-                    else
-                    {
-                        if (dist_y < 0.f)
-                            pJog1->setPosicao(pJog1->getX(), pJog1->getY() - (sobreposicaoY + 30.0f));
-                        else
-                            pJog1->setPosicao(pJog1->getX(), pJog1->getY() + (sobreposicaoY + 30.0f));
-                        pInim->danificar(pJog1);
-                    }
-					if (pJog1->getNumVidas() <= 0)
-					{
-						cout << "Jogador morreu!" << endl;
-						pJog1->setAtivo(false);
-					}
-                }
             }
+
+            if (verificarColisao(pJog1, pInim))
+            {
+                sf::Vector2f tamInim = pInim->getCorpo().getSize();
+
+                float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pInim->getX() + tamInim.x / 2.f);
+                float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pInim->getY() + tamInim.y / 2.f);
+
+                float sobreposicaoX = ((tamJog.x + tamInim.x) / 2.f) - abs(dist_x);
+                float sobreposicaoY = ((tamJog.y + tamInim.y) / 2.f) - abs(dist_y);
+
+                // Colisão Horizontal
+                if (sobreposicaoX <= sobreposicaoY)
+                {
+                    if (dist_x < 0.f)
+                        pJog1->setPosicao(pJog1->getX() - (sobreposicaoX + 30.0f), pJog1->getY());
+                    else
+                        pJog1->setPosicao(pJog1->getX() + (sobreposicaoX + 30.0f), pJog1->getY());
+                    pInim->danificar(pJog1);
+                }                    
+                // Colisão Vertical 
+                else
+                {
+                    if (dist_y < 0.f)
+                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() - (sobreposicaoY + 30.0f));
+                    else
+                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() + (sobreposicaoY + 30.0f));
+                    pInim->danificar(pJog1);
+                }
+				if (pJog1->getNumVidas() <= 0)
+		    		cout << "Jogador morreu!" << endl;  
+            }
+            it++;
         }
     }
 
@@ -227,14 +265,6 @@ namespace Gerenciadores
 
         else
             LPs.insert(pj);
-    }
-    void Gerenciador_Colisoes::removerInimigo(Inimigo* pi)
-    {
-        for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end() && *it != pi; ++it)
-        {
-            if (*it == pi)
-                LIs.erase(it);
-        }
     }
 
     void Gerenciador_Colisoes::removerObstaculo(Obstaculo* po)

@@ -1,18 +1,25 @@
 #pragma once
 #include "Obstaculo.h"
 
-class Plataforma : public Obstaculo
+namespace Entidades
 {
-private:
-	static const int altura;
-	static const int comprimento;
-public:
-	Plataforma(int identificacao = 3, int pos_x = 0, int pos_y = 0, bool d = false); //id padrao 3 reservado para plataformas
-	~Plataforma();
-	void executar();
-	void salvar();
-	void obstaculizar(Jogador* pJ);
-	const int getComprimento();
-	const int getAltura();
-};
+    namespace Obstaculos
+    {
+        class Plataforma : public Obstaculo
+        {
+        private:
+            static const float altura;
+            static const float comprimento;
+        public:
+			Plataforma(int id_t = 3, float pos_x = 600.f, float pos_y = 450.f, bool d = false, bool atv = true);
+            ~Plataforma();
 
+            void executar();
+            void salvar();
+            void obstaculizar(Jogador* pJ);
+
+            const float getComprimento();
+            const float getAltura();
+        };
+    }
+}

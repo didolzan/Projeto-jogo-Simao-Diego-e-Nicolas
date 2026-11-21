@@ -8,8 +8,8 @@ namespace Entidades
 {
     namespace Personagens
     {
-        Caveira::Caveira(int id_t, float pos_x, float pos_y, bool gravita, int vida, int mal, int val, float dist) :
-            Inimigo(id_t, pos_x, pos_y, gravita, vida, mal, val),
+        Caveira::Caveira(int id_t, float pos_x, float pos_y, int vida, bool atv, int mal, int val, float dist) :
+            Inimigo(id_t, pos_x, pos_y, vida, atv, mal, val),
             distPatrulha(dist),
             distPercorrida(0.f)
         {
@@ -21,7 +21,7 @@ namespace Entidades
         {
         }
 
-        void Caveira::executar()
+        void Caveira::executar()    
         {
             mover();
             aplicarGravidade();
@@ -37,6 +37,7 @@ namespace Entidades
 
         void Caveira::danificar(Jogador* p)
         {
+            if (p)
 			p->operator-=(nivelMaldade);
         }
 

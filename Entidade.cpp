@@ -3,7 +3,7 @@
 namespace Entidades 
     { 
 
-    Entidade::Entidade(int id_t, float pos_x, float pos_y, bool gravita, bool atv) :
+    Entidade::Entidade(int id_t, float pos_x, float pos_y, bool atv) :
         Ente(id_t),
         x(pos_x),
         y(pos_y),
@@ -11,7 +11,6 @@ namespace Entidades
         buffer(NULL),
         velocidade(0.f, 0.f),
         velocidadesMaximas(10.f, 15.f),
-        sofreGravidade(gravita),
         ativo(atv)  
     {
         if (pGG) 
@@ -39,13 +38,10 @@ namespace Entidades
 
     void Entidade::aplicarGravidade() 
     {
-        if (sofreGravidade) 
+        velocidade.y += gravidade;
+        if (velocidade.y > velocidadesMaximas.y)
         {
-            velocidade.y += gravidade;
-            if (velocidade.y > velocidadesMaximas.y) 
-            {
-                velocidade.y = velocidadesMaximas.y;
-            }
+            velocidade.y = velocidadesMaximas.y;
         }
     }
 
@@ -76,6 +72,16 @@ namespace Entidades
     {
         return velocidade;
     }
+
+	void Entidade::setVelocidadeY(float vy)
+	{
+		velocidade.y = vy;
+	}
+
+	void Entidade::setVelocidadeX(float vx)
+	{
+		velocidade.x = vx;
+	}
 
     const bool Entidade::getAtivo() const
     {

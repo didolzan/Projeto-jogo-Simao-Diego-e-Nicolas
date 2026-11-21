@@ -4,6 +4,7 @@
 #include "Gerenciador_Colisoes.h"
 #include "Jogador.h"
 #include "Caveira.h"
+#include "Plataforma.h"
 
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;

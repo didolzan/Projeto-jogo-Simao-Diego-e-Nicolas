@@ -16,7 +16,7 @@ namespace Entidades
             sf::RectangleShape areaAtaque;
 
         public:
-            Jogador(int id_t = 1, float pos_x = 0, float pos_y = 0, bool gravita = true, int vida = 10);
+            Jogador(int id_t = 1, float pos_x = 0, float pos_y = 0, int vida = 10, bool atv = true);
             ~Jogador();
 
             void setPoder(int pod);
@@ -25,9 +25,9 @@ namespace Entidades
             const bool getAtacando() const;
             const sf::RectangleShape& getAreaAtaque() const;
 
-            void executar() override;
-            void salvar() override;
-            void mover() override;
+            void executar();
+            void salvar();
+            void mover();
             void atacar();
 
             void operator+=(int valor);
