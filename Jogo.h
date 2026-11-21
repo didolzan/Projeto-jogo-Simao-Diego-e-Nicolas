@@ -1,0 +1,23 @@
+#pragma once
+#include "Gerenciador_Grafico.h"
+#include "Jogador.h"
+#include "Menu.h"
+#include "Fase.h"
+#include "Cidade_Abandonada.h"
+using namespace Fases;
+class Jogo
+{
+private:
+	Gerenciador_Grafico GG;
+	Jogador* pJog1;
+	Fase* fase_atual;
+	int estado_jogo;
+	Menu* pMenu;
+public:
+	Jogo();
+	~Jogo();
+	void executar();
+	void criarFase(int id_fase);
+	void mudarEstado(int novo_estado);
+
+};
