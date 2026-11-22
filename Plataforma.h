@@ -11,7 +11,7 @@ namespace Entidades
             static const float altura;
             static const float comprimento;
         public:
-			Plataforma(int id_t = 3, float pos_x = 600.f, float pos_y = 450.f, bool d = false, bool atv = true);
+			Plataforma(int id_t = 3, float pos_x = 600.f, float pos_y = 450.f, bool d = false, bool sol = true, bool atv = true);
             ~Plataforma();
 
             void executar();

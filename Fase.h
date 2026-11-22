@@ -5,6 +5,7 @@
 #include "Jogador.h"
 #include "Caveira.h"
 #include "Plataforma.h"
+#include "Teia.h"
 
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;

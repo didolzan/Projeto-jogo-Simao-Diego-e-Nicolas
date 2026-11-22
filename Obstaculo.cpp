@@ -4,14 +4,15 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Obstaculo::Obstaculo(int identificacao, float pos_x, float pos_y, bool d, bool atv) :
-			Entidade(identificacao, pos_x, pos_y, atv), danoso(d)
+		Obstaculo::Obstaculo(int identificacao, float pos_x, float pos_y, bool d, bool sol, bool atv) :
+			Entidade(identificacao, pos_x, pos_y, atv), danoso(d), solido(sol)
 		{
 		}
 
 		Obstaculo::~Obstaculo()
 		{
 			danoso = false;
+			solido = false;
 		}
 
 		void Obstaculo::salvarDataBuffer()
@@ -35,6 +36,10 @@ namespace Entidades
 		const bool Obstaculo::getDanoso() const
 		{
 			return danoso;
+		}
+		const bool Obstaculo::getSolido() const
+		{
+			return solido;
 		}
 	}
 }

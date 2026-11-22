@@ -34,13 +34,11 @@ namespace Gerenciadores
         void tratarColisoesJogsChao();
         void tratarColisoesInimgsChao();
 		void tratarColisoesInimigsObstacs();
-        void tratarColisoesObstacsChao();
 
     public:
         Gerenciador_Colisoes();
         ~Gerenciador_Colisoes();
 
-        void tratarColisoesInimigsObstacs();
         void incluirInimigo(Inimigo* pi);
         void incluirObstaculo(Obstaculo* po);
         void incluirProjetil(Magia* pj);

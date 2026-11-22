@@ -10,7 +10,7 @@ namespace Fases
 		void criarInimigos();
 		void criarObstaculos();
 		void criarLobos();
-		void criarBlocos();
+		void criarTeias();
 	public:
 		Fase_1();
 		Fase_1(Jogador* jogador);

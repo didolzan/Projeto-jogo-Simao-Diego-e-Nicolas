@@ -109,6 +109,8 @@ namespace Entidades
             atacar();
             aplicarGravidade();
 
+			noChao = false;
+
             x += velocidade.x;
             y += velocidade.y;
 

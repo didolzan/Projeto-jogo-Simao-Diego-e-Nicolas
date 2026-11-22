@@ -86,32 +86,35 @@ namespace Gerenciadores
 
             if (pObst && verificarColisao(pJog1, pObst))
             {
-                sf::Vector2f tamObst = pObst->getCorpo().getSize();
-
-                float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pObst->getX() + tamObst.x / 2.f);
-                float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pObst->getY() + tamObst.y / 2.f);
-
-                float sobreposicaoX = ((tamJog.x + tamObst.x) / 2.f) - abs(dist_x);
-                float sobreposicaoY = ((tamJog.y + tamObst.y) / 2.f) - abs(dist_y);
-
-                // Colisão Horizontal
-                if (sobreposicaoX <= sobreposicaoY)
+                if (pObst->getSolido())
                 {
-                    if (dist_x < 0.f)
-                        pJog1->setPosicao(pJog1->getX() - sobreposicaoX, pJog1->getY());
-                    else
-                        pJog1->setPosicao(pJog1->getX() + sobreposicaoX, pJog1->getY());
-                }
-                // Colisão Vertical 
-                else
-                {
-                    if (dist_y < 0.f)
-                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() - sobreposicaoY);
+                    sf::Vector2f tamObst = pObst->getCorpo().getSize();
+
+                    float dist_x = (pJog1->getX() + tamJog.x / 2.f) - (pObst->getX() + tamObst.x / 2.f);
+                    float dist_y = (pJog1->getY() + tamJog.y / 2.f) - (pObst->getY() + tamObst.y / 2.f);
+
+                    float sobreposicaoX = ((tamJog.x + tamObst.x) / 2.f) - abs(dist_x);
+                    float sobreposicaoY = ((tamJog.y + tamObst.y) / 2.f) - abs(dist_y);
+
+                    // Colisão Horizontal
+                    if (sobreposicaoX <= sobreposicaoY)
+                    {
+                        if (dist_x < 0.f)
+                            pJog1->setPosicao(pJog1->getX() - sobreposicaoX, pJog1->getY());
+                        else
+                            pJog1->setPosicao(pJog1->getX() + sobreposicaoX, pJog1->getY());
+                    }
+                    // Colisão Vertical 
                     else
                     {
-                        pJog1->setPosicao(pJog1->getX(), pJog1->getY() + sobreposicaoY);
-                        if (pJog1->getVelocidades().y < 0.f)
-                            pJog1->setVelocidadeY(0.f);
+                        if (dist_y < 0.f)
+                            pJog1->setPosicao(pJog1->getX(), pJog1->getY() - sobreposicaoY);
+                        else
+                        {
+                            pJog1->setPosicao(pJog1->getX(), pJog1->getY() + sobreposicaoY);
+                            if (pJog1->getVelocidades().y < 0.f)
+                                pJog1->setVelocidadeY(0.f);
+                        }
                     }
                 }
 

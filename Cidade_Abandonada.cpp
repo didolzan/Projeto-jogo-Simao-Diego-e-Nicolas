@@ -29,12 +29,17 @@ namespace Fases
 
 	void Fase_1::criarObstaculos()
 	{
-		criarBlocos();
+		criarTeias();
 	}
 
-	void Fase_1::criarBlocos()
+	void Fase_1::criarTeias()
 	{
-		//FAZER
+		Teia* pTeia = new Teia();
+		
+		pTeia->setPosicao(420.f, 580.f - pTeia->getLado());
+
+		lista_ents.incluir(pTeia);
+		GC.incluirObstaculo(pTeia);
 	}
 
 	void Fase_1::criarLobos()
