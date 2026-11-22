@@ -1,14 +1,15 @@
-/*
-
 #include "Menu.h"
+#include "Jogo.h"
 #include <iostream>
 #include <cstddef>
 
-Menu::Menu(int id_t) : 
+Menu::Menu(int id_t, Jogo* pJogo) : 
 	Ente(id_t),
 	opcoes(),
 	fonte(),
-	opcaoSelec(0)
+	pJog (pJogo),
+	opcaoSelec(0),
+	soltouTecla(false)
 {
 	const float LARGURA_J = 1280;
 	const float ALTURA_BASE = 200;
@@ -33,20 +34,20 @@ Menu::Menu(int id_t) :
 
 Menu::~Menu()
 {
-	//pJogo = NULL;
+	pJog = NULL;
 	opcoes.clear();
 }
 
-void Menu::Cima()
+void Menu::movCima()
 {
 	opcaoSelec--;
 	if (opcaoSelec < 0)
 		opcaoSelec = 2;
 }
 
-void Menu::baixo()
+void Menu::movBaixo()
 {
-	opcaoSelec--;
+	opcaoSelec++;
 	if (opcaoSelec > 2)
 		opcaoSelec = 0;
 
@@ -56,21 +57,51 @@ void Menu::selecionar()
 {
 	if (opcaoSelec == 0)
 	{
-		//FASE 1
+		pJog->mudarEstado(1);
 	}
 	else if (opcaoSelec == 1)
 	{
-		//FASE 2
+		pJog->mudarEstado(2);
 	}
 	else if (opcaoSelec == 2)
 	{
-		//SAIR
+		pJog->mudarEstado(3);
 	}
 
 }
 
 void Menu::executar()
 {
-	//FAZER
+	bool cima = sf::Keyboard::isKeyPressed(sf::Keyboard::Up);
+	bool baixo = sf::Keyboard::isKeyPressed(sf::Keyboard::Down);
+	bool enter = sf::Keyboard::isKeyPressed(sf::Keyboard::Enter);
+	if (cima || baixo || enter)
+	{
+		if (soltouTecla)
+		{
+			soltouTecla = false;
+			if (cima)
+				movCima();
+			else if (baixo)
+				movBaixo();
+			else
+				selecionar();
+		}
+	}
+	else
+		soltouTecla = true;
+
+	sf::RenderWindow* janela = pGG->getJanela();
+
+	for (int i = 0; i < 3; i++)
+	{
+		if (i == opcaoSelec)
+			opcoes[i].setFillColor(sf::Color::Red);
+		else
+			opcoes[i].setFillColor(sf::Color::White);
+
+		janela->draw(opcoes[i]);
+	}
+
+
 }
-*/

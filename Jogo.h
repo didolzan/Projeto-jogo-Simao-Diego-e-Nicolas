@@ -4,7 +4,11 @@
 #include "Menu.h"
 #include "Fase.h"
 #include "Cidade_Abandonada.h"
+
+using namespace Gerenciadores;
+using namespace Entidades::Personagens;
 using namespace Fases;
+
 class Jogo
 {
 private:
