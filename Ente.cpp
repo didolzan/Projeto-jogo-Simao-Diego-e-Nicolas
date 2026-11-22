@@ -32,12 +32,12 @@ sf::Sprite* Ente::getSprite()
     return &sprite;
 }
 
-int Ente::getId() const 
+const int Ente::getId() const 
 {
     return id;
 }
 
-int Ente::getIdTipo() const 
+const int Ente::getIdTipo() const 
 {
     return id_tipo;
 }

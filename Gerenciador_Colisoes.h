@@ -33,6 +33,8 @@ namespace Gerenciadores
         void tratarColisoesJogsProjeteis();
         void tratarColisoesJogsChao();
         void tratarColisoesInimgsChao();
+		void tratarColisoesInimigsObstacs();
+        void tratarColisoesObstacsChao();
 
     public:
         Gerenciador_Colisoes();

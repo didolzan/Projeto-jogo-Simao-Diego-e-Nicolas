@@ -24,6 +24,6 @@ public:
     static void setGG(Gerenciadores::Gerenciador_Grafico* pG);
     sf::Sprite* getSprite();
     void carregarTextura(int idTextura);
-    int getId() const;
-    int getIdTipo() const;
+    const int getId() const;
+    const int getIdTipo() const;
 };
