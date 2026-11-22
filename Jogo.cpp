@@ -1,16 +1,15 @@
-/*
-
 #include "Jogo.h"
 
 Jogo::Jogo() : 
 	GG(),
 	pJog1(NULL),
 	fase_atual(NULL),
-	estado_jogo(),
+	estado_jogo(0),
 	pMenu(NULL)
 {
 	Ente::setGG(&GG);
-	pMenu = new Menu;
+	pJog1 = new Jogador();
+	pMenu = new Menu(0, this);
 }
 
 Jogo::~Jogo()
@@ -30,7 +29,31 @@ Jogo::~Jogo()
 
 void Jogo::executar()
 {
-	//FAZER
+	while (GG.janelaAberta() && estado_jogo != 3)
+	{
+		sf::Event evento;
+
+		while (GG.getJanela()->pollEvent(evento))
+		{
+			if (evento.type == sf::Event::Closed)
+				GG.getJanela()->close();
+			else if (evento.type == sf::Event::KeyPressed && evento.key.code == sf::Keyboard::Escape)
+			{
+				if (estado_jogo)
+					mudarEstado(0);
+
+			}
+
+		}
+		GG.limparJanela();
+		if (estado_jogo == 0)
+			pMenu->executar();
+		else if (fase_atual)
+			fase_atual->executar();
+		
+		GG.mostrarFrame();
+	}
+	cout << "O jogador obteve " << pJog1->getPontos() << " pontos." << endl;
 }
 
 void Jogo::criarFase(int id_fase)
@@ -40,7 +63,16 @@ void Jogo::criarFase(int id_fase)
 		delete fase_atual;
 		fase_atual = NULL;
 	}
-	 //FAZER
+	pJog1->setPosicao(200, 500);
+	if (id_fase == 1)
+		fase_atual = new Fase_1(pJog1);
+	else if (id_fase == 2)
+	{ 
+		// fase_atual = new Fase_2(&pJog1); 
+		//esperando implementar fase 2.
+	}
+	else 
+		cout << "Erro: id de fase" << id_fase << "nao existe em Jogo::criarFase" << endl;
 
 }
 
@@ -55,9 +87,12 @@ void Jogo::mudarEstado(int novo_estado)
 		criarFase(1);
 	else if (novo_estado == 2)
 		criarFase(2);
-	//else if (novo_estado == 3)
-		//SAIR
+	else if (novo_estado == 3)
+		GG.getJanela()->close();
+	estado_jogo = novo_estado;
+		
+	if ((estado_jogo == 1 || estado_jogo == 2) && fase_atual == NULL)
+		estado_jogo = 0;
 
 }
 
-*/

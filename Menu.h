@@ -1,19 +1,25 @@
 #pragma once
 #include "Ente.h"
-// existirá namespace geral?
+#include <cstddef>
+#include <vector>
+#include <SFML/Graphics.hpp>
+
+class Jogo;
+
 class Menu : public Ente
 {
 private:
 	std::vector<sf::Text> opcoes;
 	sf::Font fonte;
-	//Jogo* pJogo;
+	Jogo* pJog;
 	int opcaoSelec;
-	void Cima();
-	void baixo();
+	bool soltouTecla;
+	void movCima();
+	void movBaixo();
 	void selecionar();
 
 public:
-	Menu(int id_t);
+	Menu(int id_t, Jogo* pJogo = NULL);
 	~Menu();
 	void executar();
 };
