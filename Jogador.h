@@ -14,12 +14,16 @@ namespace Entidades
             bool atacando;
             int cooldownAtaque;
             sf::RectangleShape areaAtaque;
-
+            sf::Keyboard::Key teclaEsq;
+            sf::Keyboard::Key teclaDir;
+            sf::Keyboard::Key teclaPular;
+            sf::Keyboard::Key teclaAtacar;
         public:
             Jogador(int id_t = 1, float pos_x = 0, float pos_y = 0, int vida = 10, bool atv = true);
             ~Jogador();
 
             void setPoder(int pod);
+            void setTeclas(sf::Keyboard::Key Esq, sf::Keyboard::Key Dir, sf::Keyboard::Key Pular, sf::Keyboard::Key Atacar);
             const int getPoder() const;
 			const int getPontos() const;
             const bool getAtacando() const;

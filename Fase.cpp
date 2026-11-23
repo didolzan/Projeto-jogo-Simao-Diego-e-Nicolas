@@ -10,14 +10,19 @@ namespace Fases
 		criarPlataformas();
 		criarCenario();
 	}
-		Fase::Fase(Jogador* jogador) :
+		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
 		lista_ents(), Ente(), GC()
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
 		lista_ents.incluir(jogador);
-		GC.setJogador(jogador);
+		GC.incluirJogador(jogador);
+		if (jogador2)
+		{
+			lista_ents.incluir(jogador2);
+			GC.incluirJogador(jogador2);
+		}
 	}
 
 	Fase::~Fase()
@@ -34,18 +39,34 @@ namespace Fases
 
 	void Fase::criarCaveiras()
 	{
-		Caveira* pCaveira = new Caveira();
-		pCaveira->setPosicao(700.f, 500.f);
-		pCaveira->setDistPatrulha(200.f);
-		GC.incluirInimigo(pCaveira);
-		lista_ents.incluir(pCaveira);
+
+		const int NUM_CAVEIRAS = 3;
+		const float POS_X[NUM_CAVEIRAS] = {490, 700, 1060};
+		const float DIST_PATRULHA[NUM_CAVEIRAS] = {60, 200, 120};
+	
+		for ( int i = 0; i < NUM_CAVEIRAS; i++)
+		{
+			
+			Caveira* pCaveira = new Caveira();
+			pCaveira->setPosicao(POS_X[i], 500);
+			pCaveira->setDistPatrulha(DIST_PATRULHA[i]);
+			GC.incluirInimigo(pCaveira);
+			lista_ents.incluir(pCaveira);
+		}
 	}
 
 	void Fase::criarPlataformas()
 	{
-		Plataforma* pPlat = new Plataforma();
-		lista_ents.incluir(pPlat);
-		GC.incluirObstaculo(pPlat);
+		const int NUM_PLATAFORMAS = 3;
+		const float POS_X[NUM_PLATAFORMAS] = {400, 700, 1000};
+		const float POS_Y[NUM_PLATAFORMAS] = {450, 450, 450};
+		for (int i = 0; i < NUM_PLATAFORMAS; i++)
+		{
+			Plataforma* pPlat = new Plataforma();
+			pPlat->setPosicao(POS_X[i], POS_Y[i]);
+			lista_ents.incluir(pPlat);
+			GC.incluirObstaculo(pPlat);
+		}
 	}
 
 	void Fase::criarCenario()

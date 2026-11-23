@@ -14,8 +14,10 @@ class Jogo
 private:
 	Gerenciador_Grafico GG;
 	Jogador* pJog1;
+	Jogador* pJog2;
 	Fase* fase_atual;
 	int estado_jogo;
+	int numJogadores;
 	Menu* pMenu;
 public:
 	Jogo();
@@ -23,5 +25,7 @@ public:
 	void executar();
 	void criarFase(int id_fase);
 	void mudarEstado(int novo_estado);
+	void setNumJogadores(int num);
+	const int getNumJogadores() const;
 
 };

@@ -11,14 +11,13 @@ namespace Fases
 		criarObstaculos();
 	}
 
-	Fase_1::Fase_1(Jogador* jogador) :
-		Fase(jogador),
+	Fase_1::Fase_1(Jogador* jogador, Jogador* jogador2) :
+		Fase(jogador, jogador2),
 		maxLobos(5)
 	{
 		configurarFundo(10);
 		criarInimigos();
 		criarObstaculos();
-		GC.setJogador(jogador);
 	}
 	Fase_1::~Fase_1()
 	{
@@ -36,12 +35,17 @@ namespace Fases
 
 	void Fase_1::criarTeias()
 	{
-		Teia* pTeia = new Teia();
-		
-		pTeia->setPosicao(420.f, 580.f - pTeia->getLado());
+		const int NUM_TEIAS = 3;
+		const float POS_X[NUM_TEIAS] = {420, 640, 1020};
+		const float PISO = 580;
 
-		lista_ents.incluir(pTeia);
-		GC.incluirObstaculo(pTeia);
+		for (int i = 0; i < NUM_TEIAS; i++)
+		{
+			Teia* pTeia = new Teia();
+			pTeia->setPosicao(POS_X[i], PISO - pTeia->getLado());
+			lista_ents.incluir(pTeia);
+			GC.incluirObstaculo(pTeia);
+		}
 	}
 
 	void Fase_1::criarLobos()

@@ -1,5 +1,6 @@
 #include "Jogador.h"
 
+
 using namespace std;
 
 namespace Entidades 
@@ -11,7 +12,11 @@ namespace Entidades
             pontos(0),
             poder(10),
 			atacando(false),
-            cooldownAtaque(25)
+            cooldownAtaque(25),
+            teclaEsq(sf::Keyboard::A),
+            teclaDir(sf::Keyboard::D),
+            teclaPular(sf::Keyboard::W),
+            teclaAtacar(sf::Keyboard::Space)
         {
             velocidadesMaximas = sf::Vector2f(5.f, 15.f);
 
@@ -32,6 +37,14 @@ namespace Entidades
         void Jogador::setPoder(int pod) 
         {
             poder = pod;
+        }
+
+        void Jogador::setTeclas(sf::Keyboard::Key Esq, sf::Keyboard::Key Dir, sf::Keyboard::Key Pular, sf::Keyboard::Key Atacar)
+        {
+            teclaEsq = Esq;
+            teclaDir = Dir;
+            teclaPular = Pular;
+            teclaAtacar = Atacar;
         }
 
         const bool Jogador::getAtacando() const
@@ -59,11 +72,11 @@ namespace Entidades
             velocidade.x = 0.f;
 
            
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::A)) 
+            if (sf::Keyboard::isKeyPressed(teclaEsq)) 
                 velocidade.x = -velocidadesMaximas.x;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::D)) 
+            if (sf::Keyboard::isKeyPressed(teclaDir)) 
                 velocidade.x = velocidadesMaximas.x;
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::W) && noChao) 
+            if (sf::Keyboard::isKeyPressed(teclaPular) && noChao) 
             {
                 velocidade.y = -18.f;
                 noChao = false;
@@ -95,7 +108,7 @@ namespace Entidades
                 cooldownAtaque--;
                 return;
             }
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+            if (sf::Keyboard::isKeyPressed(teclaAtacar))
             {
                 atacando = true;
                 cooldownAtaque = 25;

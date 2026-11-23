@@ -32,7 +32,7 @@ namespace Fases
 		
 	public:
 		Fase();
-		Fase(Jogador* jogador);
+		Fase(Jogador* jogador, Jogador* jogador2 = NULL);
 		~Fase();
 		virtual void executar();
 	};

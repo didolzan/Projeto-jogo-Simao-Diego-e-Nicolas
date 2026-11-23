@@ -23,7 +23,7 @@ namespace Gerenciadores
         vector<Inimigo*> LIs;
         list<Obstaculo*> LOs;
         set<Magia*> LPs;
-        Jogador* pJog1;
+        vector <Jogador*> LJs;
         const sf::RectangleShape* pChao;
 
         const bool verificarColisao(Entidade* pe1, Entidade* pe2) const;
@@ -45,7 +45,7 @@ namespace Gerenciadores
         void executar();
         void removerObstaculo(Obstaculo* po);
         void removerProjetil(Magia* pj);
-        void setJogador(Jogador* pJ);
+        void incluirJogador(Jogador* pJ);
         void setChao(const sf::RectangleShape* pC);
         void limparListas();
     };

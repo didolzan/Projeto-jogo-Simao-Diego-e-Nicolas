@@ -14,9 +14,11 @@ private:
 	Jogo* pJog;
 	int opcaoSelec;
 	bool soltouTecla;
+	void atualizarTextoJogadores();
 	void movCima();
 	void movBaixo();
 	void selecionar();
+	
 
 public:
 	Menu(int id_t, Jogo* pJogo = NULL);
