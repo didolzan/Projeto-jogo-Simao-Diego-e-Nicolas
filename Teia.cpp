@@ -8,8 +8,8 @@ namespace Entidades
 		const float Teia::fatorHorizontal = 0.5f;
 		const float Teia::fatorVertical = 0.7f;
 
-		Teia::Teia(int identificacao, float pos_x, float pos_y, bool d, bool sol, bool atv) :
-			Obstaculo(identificacao, pos_x, pos_y, d, sol, atv)
+		Teia::Teia(int identificacao, bool atv, bool d, bool sol) :
+			Obstaculo(identificacao, atv, d, sol)
 		{
 			corpo.setSize(sf::Vector2f(lado, lado));
 
@@ -20,8 +20,6 @@ namespace Entidades
 				float escalaY = lado / static_cast<float>(pTex->getSize().y);
 				sprite.setScale(escalaX, escalaY);
 			}
-
-			setPosicao(pos_x, pos_y);
 		}
 
 		Teia::~Teia()

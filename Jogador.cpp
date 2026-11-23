@@ -7,8 +7,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Jogador::Jogador(int id_t, float pos_x, float pos_y, int vida, bool atv) :
-            Personagem(id_t, pos_x, pos_y, vida, atv),
+        Jogador::Jogador(int id_t, bool atv, int vida) :
+            Personagem(id_t, atv, vida),
             pontos(0),
             poder(10),
 			atacando(false),

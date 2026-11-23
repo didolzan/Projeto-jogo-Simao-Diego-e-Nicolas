@@ -7,8 +7,8 @@ namespace Entidades
 		const float Plataforma::altura = 30.0f;
 		const float Plataforma::comprimento = 200.0f;
 
-		Plataforma::Plataforma(int id_t, float pos_x, float pos_y, bool d, bool sol, bool atv) :
-			Obstaculo(id_t, pos_x, pos_y, d, sol, atv)
+		Plataforma::Plataforma(int id_t, bool atv, bool d, bool sol) :
+			Obstaculo(id_t, atv, d, sol)
 		{
 			corpo.setSize(sf::Vector2f(comprimento, altura));
 
@@ -19,8 +19,6 @@ namespace Entidades
 				float alturaSprite = altura / static_cast<float>(pTex->getSize().y);
 				sprite.setScale(comprimentoSprite, alturaSprite);
 			}
-
-			setPosicao(pos_x, pos_y);
 		}
 
 		Plataforma::~Plataforma()

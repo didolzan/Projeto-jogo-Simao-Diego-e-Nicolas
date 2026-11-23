@@ -7,8 +7,8 @@ namespace Entidades
 {
     namespace Personagens
     {
-        Caveira::Caveira(int id_t, float pos_x, float pos_y, int vida, bool atv, int mal, int val, float dist) :
-            Inimigo(id_t, pos_x, pos_y, vida, atv, mal, val),
+        Caveira::Caveira(int id_t, bool atv, int vida, int mal, int val, float dist) :
+            Inimigo(id_t, atv, vida, mal, val),
             distPatrulha(dist),
             distPercorrida(0.f)
         {

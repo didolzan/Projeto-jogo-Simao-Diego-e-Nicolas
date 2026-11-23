@@ -13,7 +13,7 @@ namespace Entidades
 			static const float fatorVertical;
 
 		public:
-			Teia(int identificacao = 4, float pos_x = 0, float pos_y = 0, bool d = false, bool sol = false, bool atv = true);
+			Teia(int identificacao = 4, bool atv = true, bool d = false, bool sol = false);
 			~Teia();
 			void executar();
 			void salvar();

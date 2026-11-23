@@ -1,4 +1,6 @@
 #include "Lista_Entidades.h"   
+#include "Jogador.h"
+using namespace Entidades::Personagens;
 
 namespace Listas
 {
@@ -62,6 +64,19 @@ namespace Listas
 
     void Lista_Entidades::limpar()
     {
+        Lista<Entidade>::Elemento<Entidade>* pAux = LE.getPrimeiro();
+        Entidade* pEnt = NULL;
+
+        while (pAux)
+        {
+            pEnt = pAux->getInfo();
+            if (pEnt && dynamic_cast<Jogador*>(pEnt) == NULL)
+            {
+                delete pEnt;
+            }
+            pAux = pAux->getProximo();
+        }
+
         LE.limpar();
     }
 }

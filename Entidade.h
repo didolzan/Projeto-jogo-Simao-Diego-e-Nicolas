@@ -25,7 +25,7 @@ namespace Entidades
         void aplicarGravidade();
 
     public:
-        Entidade(int id_t = 0, float pos_x = 0, float pos_y = 0, bool atv = false);
+        Entidade(int id_t = 0, bool atv = false);
         virtual ~Entidade();
 
         virtual void executar() = 0;

@@ -7,8 +7,8 @@ namespace Entidades
 		Jogador* Lobo::pJog = NULL;
 		const float Lobo::raioDeteccao = 380.0f;
 
-		Lobo::Lobo(int id_t, float pos_x, float pos_y, int vida, bool atv, int mal, int val, float tam) :
-			Inimigo(id_t, pos_x, pos_y, vida, atv, mal, val), 
+		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val, float tam) :
+			Inimigo(id_t, atv, vida, mal, val),
 			tamanho(tam),
 			cooldownInvestida(0),
 			emInvestida(false)
@@ -22,8 +22,6 @@ namespace Entidades
 				sprite.setScale(escala, escala);
 				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 			}
-
-			setPosicao(pos_x, pos_y);
 		}
 		Lobo::~Lobo()
 		{

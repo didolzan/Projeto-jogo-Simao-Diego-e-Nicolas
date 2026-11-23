@@ -5,8 +5,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Inimigo::Inimigo(int id_t, float pos_x, float pos_y, int vida, bool atv, int mal, int val) :
-            Personagem(id_t, pos_x, pos_y, vida, atv),
+        Inimigo::Inimigo(int id_t, bool atv, int vida, int mal, int val) :
+            Personagem(id_t, vida, atv),
             nivelMaldade(mal),
             valor(val)
         {

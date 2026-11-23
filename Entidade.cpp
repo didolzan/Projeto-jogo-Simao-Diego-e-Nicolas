@@ -3,10 +3,8 @@
 namespace Entidades 
     { 
 
-    Entidade::Entidade(int id_t, float pos_x, float pos_y, bool atv) :
+    Entidade::Entidade(int id_t, bool atv) :
         Ente(id_t),
-        x(pos_x),
-        y(pos_y),
         corpo(),
         buffer(NULL),
         velocidade(0.f, 0.f),

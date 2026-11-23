@@ -17,7 +17,7 @@ namespace Entidades
 			static Jogador* pJog;
 
 		public:
-			Lobo(int id_t = 7, float pos_x = 0, float pos_y = 0, int vida = 1, bool atv = true, int mal = 1, int val = 3, float tam = 1.0f);
+			Lobo(int id_t = 7, bool atv = true, int vida = 1, int mal = 1, int val = 3, float tam = 1.0f);
 			~Lobo();
 			void executar();
 			void danificar(Jogador* p);
