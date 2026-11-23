@@ -75,6 +75,8 @@ namespace Gerenciadores
             case 7: arquivoPath = "Assets/lobo.png"; break;
             case 8: arquivoPath = "Assets/mago.png"; break;
             case 9 : arquivoPath = "Assets/magia.png"; break;
+            case 10: arquivoPath = "Assets/Cidade_Abandonada.png"; break;
+            case 11: arquivoPath = "Assets/Masmorra.png"; break;
             default:
                 cerr << "Erro: ID de textura desconhecido: " << caminho << endl;
                 return NULL;

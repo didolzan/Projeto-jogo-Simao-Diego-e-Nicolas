@@ -21,10 +21,12 @@ namespace Fases
 		Lista_Entidades lista_ents;
 		Gerenciador_Colisoes GC;
 		sf::RectangleShape chao;
+		sf::Sprite fundo;
 		void criarCaveiras();
 		void criarPlataformas();
 		void criarCenario();
 		void desenharCenario();
+		void configurarFundo(int idTextura);
 		virtual void criarInimigos() = 0;
 		virtual void criarObstaculos() = 0;
 		

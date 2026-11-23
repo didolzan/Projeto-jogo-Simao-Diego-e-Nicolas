@@ -6,6 +6,7 @@ namespace Fases
 		Fase(),
 		maxLobos(5)
 	{
+		configurarFundo(10);
 		criarInimigos();
 		criarObstaculos();
 	}
@@ -14,6 +15,7 @@ namespace Fases
 		Fase(jogador),
 		maxLobos(5)
 	{
+		configurarFundo(10);
 		criarInimigos();
 		criarObstaculos();
 		GC.setJogador(jogador);
