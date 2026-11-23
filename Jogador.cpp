@@ -1,5 +1,4 @@
 #include "Jogador.h"
-#include <cmath>
 
 using namespace std;
 

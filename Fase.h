@@ -4,6 +4,7 @@
 #include "Gerenciador_Colisoes.h"
 #include "Jogador.h"
 #include "Caveira.h"
+#include "Lobo.h"
 #include "Plataforma.h"
 #include "Teia.h"
 

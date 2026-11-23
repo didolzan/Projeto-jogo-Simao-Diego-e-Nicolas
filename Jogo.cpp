@@ -9,6 +9,7 @@ Jogo::Jogo() :
 {
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
+	Lobo::setJogador(pJog1);
 	pMenu = new Menu(0, this);
 }
 

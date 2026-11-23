@@ -44,7 +44,10 @@ namespace Fases
 
 	void Fase_1::criarLobos()
 	{
-		//FAZER
+		Lobo* pLobo = new Lobo();
+		pLobo->setPosicao(800.f, 500.f);
+		lista_ents.incluir(pLobo);
+		GC.incluirInimigo(pLobo);
 	}
 	void Fase_1::setMaxLobos(int max)
 	{

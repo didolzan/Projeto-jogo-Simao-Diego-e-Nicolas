@@ -1,16 +1,32 @@
 #pragma once
-#include"Inimigo.h"
+#include "Inimigo.h"
+#include "Jogador.h"
 
-class Inim_Medio : public Inimigo
+
+namespace Entidades
 {
-private:
-	int tamanho;
-public:
-	Inim_Medio(int identificacao = -1, int pos_x = 0, int pos_y = 0, int hp = 0, int nMal = 0, int tam = 0, bool v = false);
-	~Inim_Medio();
-	void executar();
-	void danificar(); // Mesma coisa da função danificar virtual void, pode ser que precise receber ponteiro para jogador
-	void salvar();
-	const int getTamanho() const;
-	// Possíveis funções adicionais que venham a diferenciar esse inimigo do inimigo fraco
-};
+	namespace Personagens
+	{
+		class Lobo : public Inimigo
+		{
+		private:
+			const float tamanho;
+			static const float raioDeteccao;
+			int cooldownInvestida;
+			bool emInvestida;
+			static Jogador* pJog;
+
+		public:
+			Lobo(int id_t = 7, float pos_x = 0, float pos_y = 0, int vida = 1, bool atv = true, int mal = 1, int val = 3, float tam = 1.0f);
+			~Lobo();
+			void executar();
+			void danificar(Jogador* p);
+			void salvar();
+			void mover();
+			void darInvestida();
+
+			const float getTamanho();
+			static void setJogador(Jogador* p);
+		};
+	}
+}

@@ -1,9 +1,9 @@
 #pragma once
-
 #include <vector>
 #include <list>
 #include <set>
 #include <SFML/Graphics.hpp>
+#include <cmath>
 #include "Entidade.h"
 #include "Jogador.h"
 #include "Inimigo.h"

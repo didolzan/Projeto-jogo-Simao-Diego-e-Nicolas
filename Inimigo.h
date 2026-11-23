@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Personagem.h"
 
 namespace Entidades 

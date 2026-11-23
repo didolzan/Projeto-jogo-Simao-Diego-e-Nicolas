@@ -1,6 +1,5 @@
 #include "Inimigo.h"
 #include "Jogador.h"
-#include <cmath>
 
 namespace Entidades 
 {

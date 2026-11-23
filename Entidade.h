@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <ostream>
 #include <sstream>
+#include <cmath>
 
 using namespace std;
 
