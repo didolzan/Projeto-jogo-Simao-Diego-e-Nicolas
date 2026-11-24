@@ -11,6 +11,7 @@ namespace Entidades
 			static const float lado;
 			static const float fatorHorizontal;
 			static const float fatorVertical;
+			bool jogadorNaTeia;
 
 		public:
 			Teia(int identificacao = 4, bool atv = true, bool d = false, bool sol = false);
@@ -18,7 +19,6 @@ namespace Entidades
 			void executar();
 			void salvar();
 			void obstaculizar(Jogador* pJ);
-			void mover();
 
 			const float getLado();
 		};

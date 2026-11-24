@@ -28,20 +28,22 @@ namespace Entidades
 
 		void Teia::executar()
 		{
-			mover();
 			aplicarGravidade();
 			velocidade.y -= gravidade;
+			y += velocidade.y;
+			x += velocidade.x;
 
 			sprite.setPosition(x, y);
 			corpo.setPosition(x, y);
-		}
 
-		void Teia::mover()
-		{
-			x += velocidade.x;
-			y += velocidade.y;
-
-			velocidade.x = 0.f;
+			if (jogadorNaTeia)
+			{
+				if (rand() % 100 == 0)
+				{
+					ativo = false;
+				}
+				jogadorNaTeia = false;
+			}
 		}
 
 		void Teia::salvar()
@@ -53,6 +55,7 @@ namespace Entidades
 		{
 			if (pJ)
 			{
+				jogadorNaTeia = true;
 				sf::Vector2f vel = pJ->getVelocidades();
 
 				float recuoX = vel.x * (1.0f - fatorHorizontal);

@@ -86,7 +86,13 @@ namespace Gerenciadores
             {
                 Obstaculo* pObst = *it;
 
-                if (pObst && verificarColisao(pJog, pObst))
+                if (!pObst || !pObst->getAtivo())
+                {
+                    it = LOs.erase(it);
+                    continue;
+                }
+
+                if (verificarColisao(pJog, pObst))
                 {
                     if (pObst->getSolido())
                     {

@@ -4,8 +4,8 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Obstaculo::Obstaculo(int identificacao, bool atv, bool d, bool sol) :
-			Entidade(identificacao, atv), danoso(d), solido(sol)
+		Obstaculo::Obstaculo(int id_t, bool atv, bool d, bool sol) :
+			Entidade(id_t, atv), danoso(d), solido(sol)
 		{
 		}
 
