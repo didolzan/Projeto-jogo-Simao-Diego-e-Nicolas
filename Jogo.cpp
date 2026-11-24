@@ -31,6 +31,16 @@ Jogo::~Jogo()
 		delete pMenu;
 		pMenu = NULL;
 	}
+	if (pJog1)
+	{
+		delete pJog1;
+		pJog1 = NULL;
+	}
+	if (pJog2)
+	{
+		delete pJog2;
+		pJog2 = NULL;
+	}
 }
 
 void Jogo::executar()
@@ -86,6 +96,12 @@ void Jogo::criarFase(int id_fase)
 		}
 		pJog2->setPosicao(80, 500);
 
+	}
+
+	else if (pJog2)
+	{
+		delete pJog2;
+		pJog2 = NULL;
 	}
 
 	if (id_fase == 1)

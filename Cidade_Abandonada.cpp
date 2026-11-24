@@ -54,6 +54,8 @@ namespace Fases
 	{
 		Lobo* pLobo = new Lobo();
 		pLobo->setPosicao(800.f, 500.f);
+		pLobo->setJogador1(pJog1);
+		pLobo->setJogador2(pJog2);
 		lista_ents.incluir(pLobo);
 		GC.incluirInimigo(pLobo);
 		

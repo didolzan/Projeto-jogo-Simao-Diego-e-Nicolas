@@ -4,14 +4,15 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		Jogador* Lobo::pJog = NULL;
 		const float Lobo::raioDeteccao = 380.0f;
 
 		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val, float tam) :
 			Inimigo(id_t, atv, vida, mal, val),
 			tamanho(tam),
 			cooldownInvestida(0),
-			emInvestida(false)
+			emInvestida(false),
+			pJog1(NULL),
+			pJog2(NULL)
 		{
 			velocidadesMaximas = sf::Vector2f(2.5f, 15.f);
 
@@ -25,11 +26,15 @@ namespace Entidades
 		}
 		Lobo::~Lobo()
 		{
+			pJog1 = NULL;
+			pJog2 = NULL;
 		}
 		void Lobo::executar()
 		{
 			aplicarGravidade();
-			mover();
+			darInvestida();
+			if (!emInvestida)
+				mover();
 
 			noChao = false;
 
@@ -59,25 +64,6 @@ namespace Entidades
 
 		void Lobo::darInvestida()
 		{
-			if (!pJog)
-			{
-				cout << "Erro: ponteiro para Jogador nulo em Lobo" << endl;
-				return;
-			}
-
-			emInvestida = true;
-			noChao = false;
-			cooldownInvestida = 120;
-
-			velocidade.y = -8.f;
-			if (pJog->getX() >= x)
-				velocidade.x = 13.f;
-			else
-				velocidade.x = -13.f;
-		}
-
-		void Lobo::mover()
-		{
 			if (cooldownInvestida > 0)
 				cooldownInvestida--;
 
@@ -87,36 +73,34 @@ namespace Entidades
 				velocidade.x = 0.f;
 			}
 
-			if (!emInvestida)
+			if (!emInvestida && cooldownInvestida <= 0 && noChao)
 			{
-				velocidade.x = 0.f;
-
-				if (pJog && pJog->getNumVidas() > 0)
+				Jogador* pAlvo = getJogadorMaisProximo();
+				if (pAlvo && calcularDistancia(pAlvo) <= raioDeteccao)
 				{
-					sf::Vector2f tamLobo = corpo.getSize();
-					sf::Vector2f tamJog = pJog->getCorpo().getSize();
+					emInvestida = true;
+					noChao = false;
+					cooldownInvestida = 120;
 
-					float centroLoboX = x + tamLobo.x / 2.f;
-					float centroLoboY = y + tamLobo.y / 2.f;
-					float centroJogX = pJog->getX() + tamJog.x / 2.f;
-					float centroJogY = pJog->getY() + tamJog.y / 2.f;
-
-					float distX = centroJogX - centroLoboX;
-					float distY = centroJogY - centroLoboY;
-					float distancia = sqrt(distX * distX + distY * distY);
-
-					if (distancia <= raioDeteccao)
-					{
-						if (cooldownInvestida <= 0 && noChao)
-							darInvestida();
-						else
-							perseguir(pJog);
-					}
+					velocidade.y = -8.f;
+					if (pAlvo->getX() >= x)
+						velocidade.x = 13.f;
+					else
+						velocidade.x = -13.f;
 				}
 			}
+		}
+
+		void Lobo::mover()
+		{
+			velocidade.x = 0.f;
+
+			Jogador* pAlvo = getJogadorMaisProximo();
+			if (pAlvo && calcularDistancia(pAlvo) <= raioDeteccao)
+				perseguir(pAlvo);
 
 			sf::Vector2f escalaAtual = sprite.getScale();
-			float absEscalaX = std::abs(escalaAtual.x);
+			float absEscalaX = abs(escalaAtual.x);
 			float larguraLocal = sprite.getLocalBounds().width;
 
 			if (velocidade.x < 0.f)
@@ -131,14 +115,59 @@ namespace Entidades
 			}
 		}
 
+		float Lobo::calcularDistancia(const Jogador* pJ)
+		{
+			sf::Vector2f tamLobo = corpo.getSize();
+			sf::Vector2f tamJog = pJ->getCorpo().getSize();
+
+			float centroLoboX = x + tamLobo.x / 2.f;
+			float centroLoboY = y + tamLobo.y / 2.f;
+			float centroJogX = pJ->getX() + tamJog.x / 2.f;
+			float centroJogY = pJ->getY() + tamJog.y / 2.f;
+
+			float distX = centroJogX - centroLoboX;
+			float distY = centroJogY - centroLoboY;
+
+			return sqrt(distX * distX + distY * distY);
+		}
+
+		Jogador* Lobo::getJogadorMaisProximo()
+		{
+			Jogador* pAlvo = NULL;
+			float menorDist = 0.f;
+
+			if (pJog1 && pJog1->getNumVidas() > 0)
+			{
+				menorDist = calcularDistancia(pJog1);
+				pAlvo = pJog1;
+			}
+
+			if (pJog2 && pJog2->getNumVidas() > 0)
+			{
+				float dist2 = calcularDistancia(pJog2);
+				if (!pAlvo || dist2 < menorDist)
+				{
+					menorDist = dist2;
+					pAlvo = pJog2;
+				}
+			}
+
+			return pAlvo;
+		}
+
 		const float Lobo::getTamanho()
 		{
 			return tamanho;
 		}
 
-		void Lobo::setJogador(Jogador* p)
+		void Lobo::setJogador1(Jogador* p)
 		{
-			pJog = p;
+			pJog1 = p;
+		}
+
+		void Lobo::setJogador2(Jogador* p)
+		{
+			pJog2 = p;
 		}
 	}
 }

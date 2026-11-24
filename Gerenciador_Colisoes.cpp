@@ -82,7 +82,7 @@ namespace Gerenciadores
 
             sf::Vector2f tamJog = pJog->getCorpo().getSize();
 
-            for (list<Obstaculo*>::iterator it = LOs.begin(); it != LOs.end(); ++it)
+            for (list<Obstaculo*>::iterator it = LOs.begin(); it != LOs.end();)
             {
                 Obstaculo* pObst = *it;
 
@@ -128,6 +128,7 @@ namespace Gerenciadores
 
                     pObst->obstaculizar(pJog);
                 }
+                it++;
             }
 
         }

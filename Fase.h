@@ -22,6 +22,8 @@ namespace Fases
 		Gerenciador_Colisoes GC;
 		sf::RectangleShape chao;
 		sf::Sprite fundo;
+		Jogador* pJog1;
+		Jogador* pJog2;
 
 		const int maxCaveiras;
 		const int maxPlataformas;

@@ -4,14 +4,14 @@
 namespace Fases
 {
 	Fase::Fase() :
-		lista_ents(), Ente(), GC(), maxCaveiras(5), maxPlataformas(5)
+		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(5)
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
-		lista_ents(), Ente(), GC(), maxCaveiras(5), maxPlataformas(5)
+		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(5)
 	{
 		criarCaveiras();
 		criarPlataformas();
@@ -27,6 +27,8 @@ namespace Fases
 
 	Fase::~Fase()
 	{
+		pJog1 = NULL;
+		pJog2 = NULL;
 	}
 
 	void Fase::executar()

@@ -14,7 +14,8 @@ namespace Entidades
 			static const float raioDeteccao;
 			int cooldownInvestida;
 			bool emInvestida;
-			static Jogador* pJog;
+			Jogador* pJog1;
+			Jogador* pJog2;
 
 		public:
 			Lobo(int id_t = 7, bool atv = true, int vida = 1, int mal = 1, int val = 3, float tam = 1.0f);
@@ -25,8 +26,12 @@ namespace Entidades
 			void mover();
 			void darInvestida();
 
+			float calcularDistancia(const Jogador* pJ);
+			Jogador* getJogadorMaisProximo();
+
 			const float getTamanho();
-			static void setJogador(Jogador* p);
+			void setJogador1(Jogador* p);
+			void setJogador2(Jogador* p);
 		};
 	}
 }
