@@ -115,7 +115,7 @@ namespace Entidades
 			}
 		}
 
-		float Lobo::calcularDistancia(const Jogador* pJ)
+		float Lobo::calcularDistancia(Jogador* pJ)
 		{
 			sf::Vector2f tamLobo = corpo.getSize();
 			sf::Vector2f tamJog = pJ->getCorpo().getSize();

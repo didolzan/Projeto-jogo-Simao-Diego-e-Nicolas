@@ -26,7 +26,7 @@ namespace Entidades
 			void mover();
 			void darInvestida();
 
-			float calcularDistancia(const Jogador* pJ);
+			float calcularDistancia(Jogador* pJ);
 			Jogador* getJogadorMaisProximo();
 
 			const float getTamanho();
