@@ -4,14 +4,14 @@
 namespace Fases
 {
 	Fase::Fase() :
-		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(5)
+		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(6)
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
-		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(5)
+		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(6)
 	{
 		criarCaveiras();
 		criarPlataformas();
@@ -71,9 +71,9 @@ namespace Fases
 	void Fase::criarPlataformas()
 	{
 		const int MIN_PLATAFORMAS = 3;
-		int NUM_PLATAFORMAS = rand() % 3 + MIN_PLATAFORMAS;
-		const float POS_X[5] = {400, 700, 1000, 550, 850};
-		const float POS_Y[5] = {450, 450, 450, 350, 350};
+		int NUM_PLATAFORMAS = rand() % 4 + MIN_PLATAFORMAS;
+		const float POS_X[6] = {400, 700, 1000, 550, 850, 700};
+		const float POS_Y[6] = {450, 450, 450, 350, 350, 250};
 		for (int i = 0; i < NUM_PLATAFORMAS; i++)
 		{
 			Plataforma* pPlat = new Plataforma();
