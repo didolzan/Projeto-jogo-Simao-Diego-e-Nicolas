@@ -2,20 +2,21 @@
 #include "Fase.h"
 namespace Fases
 {
-	class Fase_1 : public Fase
+	class Cidade_Abandonada : public Fase
 	{
 	private:
-		int maxLobos;
+		const int maxLobos;
+		const int maxTeias;
 	protected:
 		void criarInimigos();
 		void criarObstaculos();
 		void criarLobos();
 		void criarTeias();
 	public:
-		Fase_1();
-		Fase_1(Jogador* jogador, Jogador* jogador2 = NULL);
-		~Fase_1();
-		void setMaxLobos(int max);
+		Cidade_Abandonada();
+		Cidade_Abandonada(Jogador* jogador, Jogador* jogador2 = NULL);
+		~Cidade_Abandonada();
+		const int getMaxTeias() const;
 		const int getMaxLobos() const;
 	};
 }

@@ -1,4 +1,7 @@
 #include "Jogo.h"
+#include <stdlib.h>
+#include <time.h>
+
 
 Jogo::Jogo() : 
 	GG(),
@@ -9,9 +12,9 @@ Jogo::Jogo() :
 	numJogadores(1),
 	pMenu(NULL)
 {
+	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
-	Lobo::setJogador(pJog1);
 	pMenu = new Menu(0, this);
 }
 
@@ -87,13 +90,12 @@ void Jogo::criarFase(int id_fase)
 
 	if (id_fase == 1)
 
-		fase_atual = new Fase_1(pJog1, pJog2); // mexer aq  ***********************************************
+		fase_atual = new Cidade_Abandonada(pJog1, pJog2); // mexer aq  ***********************************************
 
 	else if (id_fase == 2)
-	{ 
-		// fase_atual = new Fase_2(&pJog1); 
-		//esperando implementar fase 2.
-	}
+	 
+		fase_atual = new Masmorra(pJog1, pJog2); 
+	
 	else 
 		cout << "Erro: id de fase" << id_fase << "nao existe em Jogo::criarFase" << endl;
 

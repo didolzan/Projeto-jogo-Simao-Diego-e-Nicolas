@@ -4,14 +4,14 @@
 namespace Fases
 {
 	Fase::Fase() :
-		lista_ents(), Ente(), GC()
+		lista_ents(), Ente(), GC(), maxCaveiras(5), maxPlataformas(5)
 	{
 		criarCaveiras();
 		criarPlataformas();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
-		lista_ents(), Ente(), GC()
+		lista_ents(), Ente(), GC(), maxCaveiras(5), maxPlataformas(5)
 	{
 		criarCaveiras();
 		criarPlataformas();
@@ -37,12 +37,23 @@ namespace Fases
 		lista_ents.percorrerDesenhar();
 	}
 
+	const int Fase::getMaxCaveiras() const
+	{
+		return maxCaveiras;
+	}
+
+	const int Fase::getMaxPlataformas() const
+	{
+		return maxPlataformas;
+	}
+
 	void Fase::criarCaveiras()
 	{
 
-		const int NUM_CAVEIRAS = 3;
-		const float POS_X[NUM_CAVEIRAS] = {490, 700, 1060};
-		const float DIST_PATRULHA[NUM_CAVEIRAS] = {60, 200, 120};
+		const int MIN_CAVEIRAS = 3;
+		int NUM_CAVEIRAS = rand() % 3 + MIN_CAVEIRAS;
+		const float POS_X[5] = {490, 700, 1060 , 860, 580};
+		const float DIST_PATRULHA[5] = {60, 200, 120, 90, 150};
 	
 		for ( int i = 0; i < NUM_CAVEIRAS; i++)
 		{
@@ -57,9 +68,10 @@ namespace Fases
 
 	void Fase::criarPlataformas()
 	{
-		const int NUM_PLATAFORMAS = 3;
-		const float POS_X[NUM_PLATAFORMAS] = {400, 700, 1000};
-		const float POS_Y[NUM_PLATAFORMAS] = {450, 450, 450};
+		const int MIN_PLATAFORMAS = 3;
+		int NUM_PLATAFORMAS = rand() % 3 + MIN_PLATAFORMAS;
+		const float POS_X[5] = {400, 700, 1000, 550, 850};
+		const float POS_Y[5] = {450, 450, 450, 350, 350};
 		for (int i = 0; i < NUM_PLATAFORMAS; i++)
 		{
 			Plataforma* pPlat = new Plataforma();

@@ -1,39 +1,41 @@
 #include "Cidade_Abandonada.h"
-
+using namespace Entidades::Personagens;
 namespace Fases
 {
-	Fase_1::Fase_1() :
+	Cidade_Abandonada::Cidade_Abandonada() :
 		Fase(),
-		maxLobos(5)
+		maxLobos(5),
+		maxTeias(5)
 	{
 		configurarFundo(10);
 		criarInimigos();
 		criarObstaculos();
 	}
 
-	Fase_1::Fase_1(Jogador* jogador, Jogador* jogador2) :
+	Cidade_Abandonada::Cidade_Abandonada(Jogador* jogador, Jogador* jogador2) :
 		Fase(jogador, jogador2),
-		maxLobos(5)
+		maxLobos(5),
+		maxTeias(5)
 	{
 		configurarFundo(10);
 		criarInimigos();
 		criarObstaculos();
 	}
-	Fase_1::~Fase_1()
+	Cidade_Abandonada::~Cidade_Abandonada()
 	{
 	}
 
-	void Fase_1::criarInimigos()
+	void Cidade_Abandonada::criarInimigos()
 	{
 		criarLobos();
 	}
 
-	void Fase_1::criarObstaculos()
+	void Cidade_Abandonada::criarObstaculos()
 	{
 		criarTeias();
 	}
 
-	void Fase_1::criarTeias()
+	void Cidade_Abandonada::criarTeias()
 	{
 		const int NUM_TEIAS = 3;
 		const float POS_X[NUM_TEIAS] = {420, 640, 1020};
@@ -48,20 +50,24 @@ namespace Fases
 		}
 	}
 
-	void Fase_1::criarLobos()
+	void Cidade_Abandonada::criarLobos()
 	{
 		Lobo* pLobo = new Lobo();
 		pLobo->setPosicao(800.f, 500.f);
 		lista_ents.incluir(pLobo);
 		GC.incluirInimigo(pLobo);
+		
 	}
-	void Fase_1::setMaxLobos(int max)
-	{
-		maxLobos = max;
-	}
-	const int Fase_1::getMaxLobos() const
+	
+	const int Cidade_Abandonada::getMaxLobos() const
 	{
 		return maxLobos;
 	}
+
+	const int Cidade_Abandonada::getMaxTeias() const
+	{
+		return maxTeias;
+	}
+
 }	
 

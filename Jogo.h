@@ -4,6 +4,7 @@
 #include "Menu.h"
 #include "Fase.h"
 #include "Cidade_Abandonada.h"
+#include "Masmorra.h"
 
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;

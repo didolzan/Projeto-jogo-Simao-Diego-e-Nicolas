@@ -22,6 +22,10 @@ namespace Fases
 		Gerenciador_Colisoes GC;
 		sf::RectangleShape chao;
 		sf::Sprite fundo;
+
+		const int maxCaveiras;
+		const int maxPlataformas;
+
 		void criarCaveiras();
 		void criarPlataformas();
 		void criarCenario();
@@ -29,11 +33,13 @@ namespace Fases
 		void configurarFundo(int idTextura);
 		virtual void criarInimigos() = 0;
 		virtual void criarObstaculos() = 0;
-		
+
 	public:
 		Fase();
 		Fase(Jogador* jogador, Jogador* jogador2 = NULL);
 		~Fase();
 		virtual void executar();
+		const int getMaxCaveiras() const;
+		const int getMaxPlataformas() const;
 	};
 }
