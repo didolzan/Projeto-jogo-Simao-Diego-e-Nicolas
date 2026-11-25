@@ -18,8 +18,8 @@ namespace Fases
 		maxEspinhos(5)
 	{
 		configurarFundo(11);
-		criarInimigos();
 		criarObstaculos();
+		criarInimigos();
 	}
 
 	Masmorra::~Masmorra()
@@ -29,10 +29,12 @@ namespace Fases
 	void Masmorra::criarInimigos()
 	{
 		criarMagos();
+		criarCaveiras();
 	}
 
 	void Masmorra::criarObstaculos()
 	{
+		criarPlataformas();
 		criarEspinhos();
 	}
 
@@ -43,7 +45,31 @@ namespace Fases
 
 	void Masmorra::criarEspinhos()
 	{
-		//FAZER
+		const int MIN_ESPINHOS = 3;
+		const int NUM_ESPINHOS = rand() % 3 + MIN_ESPINHOS;
+		const float POS_X[5] = { 380.f, 560.f, 750.f, 940.f, 1120.f };
+		const float PISO = 580.f;
+
+		vector<Plataforma*> platsLivres = plataformas;
+
+		for (int i = 0; i < NUM_ESPINHOS; i++)
+		{
+			Espinho* pEsp = new Espinho();
+			sf::Vector2f tamEsp = pEsp->getCorpo().getSize();
+			if (!platsLivres.empty() && rand() % 2 == 0)
+			{
+				int idx = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[idx];
+				platsLivres.erase(platsLivres.begin() + idx);
+
+				pEsp->setPlataforma(pPlat);
+				pEsp->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamEsp.x) / 2.f), pPlat->getY() - tamEsp.y); //Deixa no meio da plataforma
+			}
+			else
+				pEsp->setPosicao(POS_X[i], PISO - tamEsp.y);
+			lista_ents.incluir(pEsp);
+			GC.incluirObstaculo(pEsp);
+		}
 	}
 
 	void Masmorra::criarProjeteis()

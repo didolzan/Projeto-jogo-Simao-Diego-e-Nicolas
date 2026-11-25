@@ -1,32 +1,80 @@
-/*#include "Espinho.h"
+#include "Espinho.h"
 
-Espinho::Espinho(int identificacao, int pos_x, int pos_y, bool d, short int dde) : 
-	Obstaculo(identificacao, pos_x, pos_y, d), danosidade(dde)
+namespace Entidades
 {
-}
-
-Espinho::~Espinho()
-{
-}
-
-void Espinho::executar()
-{
-	//FAZER
-}
-
-void Espinho::salvar()
-{
-	//FAZER
-}
-
-void Espinho::obstaculizar(Jogador* pJ)
-{
-	if (pJ)
+	namespace Obstaculos
 	{
-		//FAZER
+		Espinho::Espinho(int id_t, bool atv, bool d, bool sol, short int dde) :
+			Obstaculo(id_t, atv, d, sol), 
+			danosidade(dde),
+			pPlataforma(NULL)
+		{
+			const sf::Texture* pTex = sprite.getTexture();
+			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
+			{
+				float escala = 0.4f;
+				sprite.setScale(escala, escala);
+				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
+			}
+			else
+			{
+				corpo.setSize(sf::Vector2f(40.f, 40.f));
+			}
+		}
+
+		Espinho::~Espinho()
+		{
+			pPlataforma = NULL;
+		}
+
+		void Espinho::executar()
+		{
+			if (pPlataforma)
+				y = pPlataforma->getY() - corpo.getSize().y;
+			sprite.setPosition(x, y);
+			corpo.setPosition(x, y);
+		}
+
+		void Espinho::salvar()
+		{
+			//FAZER
+		}
+
+		void Espinho::obstaculizar(Jogador* pJ)
+		{
+			if (pJ)
+			{
+				if (!pJ->emKnockback())
+				{
+					sf::Vector2f tamJog = pJ->getCorpo().getSize();
+					sf::Vector2f tamEsp = corpo.getSize();
+
+					float dist_x = (pJ->getX() + tamJog.x / 2.f) - (x + tamEsp.x / 2.f);
+					float dirX = (dist_x < 0.f) ? -1.f : 1.f;
+
+					pJ->aplicarKnockback(dirX * 9.f, -7.f);
+
+					if (danoso)
+						pJ->operator-=(danosidade);
+
+					if (pJ->getNumVidas() <= 0)
+						cout << "Jogador morreu!" << endl;
+				}
+			}
+			else
+			{
+				cout << "pJ nulo em obstaculizar de Espinho de id: " << getId() << endl;
+			}
+		}
+
+		void Espinho::setPlataforma(Plataforma* pPlat)
+		{
+			pPlataforma = pPlat;
+		}
+
+		const short int Espinho::getDanosidade() const
+		{
+			return danosidade;
+		}
 	}
-	else
-	{
-		cout << "pJ nulo em obstaculizar de Espinho de id: " << getId() << endl;
-	}
-}*/
+}

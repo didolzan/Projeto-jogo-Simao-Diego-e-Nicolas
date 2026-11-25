@@ -6,15 +6,13 @@ namespace Fases
 	Fase::Fase() :
 		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(6)
 	{
-		criarCaveiras();
-		criarPlataformas();
+		plataformas.clear();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
 		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(6)
 	{
-		criarCaveiras();
-		criarPlataformas();
+		plataformas.clear();
 		criarCenario();
 		lista_ents.incluir(jogador);
 		GC.incluirJogador(jogador);
@@ -27,6 +25,7 @@ namespace Fases
 
 	Fase::~Fase()
 	{
+		plataformas.clear();
 		pJog1 = NULL;
 		pJog2 = NULL;
 	}
@@ -80,6 +79,7 @@ namespace Fases
 			pPlat->setPosicao(POS_X[i], POS_Y[i]);
 			lista_ents.incluir(pPlat);
 			GC.incluirObstaculo(pPlat);
+			plataformas.push_back(pPlat);
 		}
 	}
 

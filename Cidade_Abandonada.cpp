@@ -28,10 +28,12 @@ namespace Fases
 	void Cidade_Abandonada::criarInimigos()
 	{
 		criarLobos();
+		criarCaveiras();
 	}
 
 	void Cidade_Abandonada::criarObstaculos()
 	{
+		criarPlataformas();
 		criarTeias();
 	}
 
@@ -42,10 +44,23 @@ namespace Fases
 		const float POS_X[5] = {420, 640, 1020};
 		const float PISO = 580;
 
+		vector<Plataforma*> platsLivres = plataformas;
+
 		for (int i = 0; i < NUM_TEIAS; i++)
 		{
 			Teia* pTeia = new Teia();
-			pTeia->setPosicao(POS_X[i], PISO - pTeia->getLado());
+			float tamTeia = pTeia->getLado();
+			if (!platsLivres.empty() && rand() % 2 == 0)
+			{
+				int idx = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[idx];
+				platsLivres.erase(platsLivres.begin() + idx);
+
+				pTeia->setPlataforma(pPlat);
+				pTeia->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamTeia) / 2.f), pPlat->getY() - tamTeia); //Deixa no meio da plataforma
+			}
+			else
+				pTeia->setPosicao(POS_X[i], PISO - tamTeia);
 			lista_ents.incluir(pTeia);
 			GC.incluirObstaculo(pTeia);
 		}

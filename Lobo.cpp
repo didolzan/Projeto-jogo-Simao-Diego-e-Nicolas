@@ -4,7 +4,7 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		const float Lobo::raioDeteccao = 380.0f;
+		const float Lobo::raioDeteccao = 300.0f;
 
 		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val, float tam) :
 			Inimigo(id_t, atv, vida, mal, val),
@@ -14,7 +14,7 @@ namespace Entidades
 			pJog1(NULL),
 			pJog2(NULL)
 		{
-			velocidadesMaximas = sf::Vector2f(2.5f, 15.f);
+			velocidadesMaximas = sf::Vector2f(2.f, 15.f);
 
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex)
@@ -80,13 +80,13 @@ namespace Entidades
 				{
 					emInvestida = true;
 					noChao = false;
-					cooldownInvestida = 120;
+					cooldownInvestida = 180;
 
 					velocidade.y = -8.f;
 					if (pAlvo->getX() >= x)
-						velocidade.x = 13.f;
+						velocidade.x = 12.f;
 					else
-						velocidade.x = -13.f;
+						velocidade.x = -12.f;
 				}
 			}
 		}

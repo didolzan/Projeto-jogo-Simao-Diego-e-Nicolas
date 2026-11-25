@@ -1,4 +1,5 @@
 #pragma once
+#include <vector>
 #include "Ente.h"
 #include "Lista_Entidades.h"
 #include "Gerenciador_Colisoes.h"
@@ -7,7 +8,9 @@
 #include "Lobo.h"
 #include "Plataforma.h"
 #include "Teia.h"
+#include "Espinho.h"
 
+using namespace std;
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;
 using namespace Entidades::Obstaculos;
@@ -24,6 +27,7 @@ namespace Fases
 		sf::Sprite fundo;
 		Jogador* pJog1;
 		Jogador* pJog2;
+		vector<Plataforma*> plataformas;
 
 		const int maxCaveiras;
 		const int maxPlataformas;

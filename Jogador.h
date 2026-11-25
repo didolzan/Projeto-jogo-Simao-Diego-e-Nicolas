@@ -13,6 +13,7 @@ namespace Entidades
             int poder;
             bool atacando;
             int cooldownAtaque;
+            int tempoKnockback;
             sf::RectangleShape areaAtaque;
             sf::Keyboard::Key teclaEsq;
             sf::Keyboard::Key teclaDir;
@@ -33,6 +34,8 @@ namespace Entidades
             void salvar();
             void mover();
             void atacar();
+            void aplicarKnockback(float vx, float vy);
+            const bool emKnockback() const;
 
             void operator+=(int valor);
         };

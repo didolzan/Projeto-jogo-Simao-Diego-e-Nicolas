@@ -13,12 +13,13 @@ namespace Entidades
             poder(10),
 			atacando(false),
             cooldownAtaque(25),
+			tempoKnockback(0),
             teclaEsq(sf::Keyboard::A),
             teclaDir(sf::Keyboard::D),
             teclaPular(sf::Keyboard::W),
             teclaAtacar(sf::Keyboard::Space)
         {
-            velocidadesMaximas = sf::Vector2f(5.f, 15.f);
+            velocidadesMaximas = sf::Vector2f(5.5f, 15.f);
 
             const sf::Texture* pTex = sprite.getTexture();
             if (pTex) 
@@ -69,8 +70,14 @@ namespace Entidades
 
         void Jogador::mover() 
         {
+            if (tempoKnockback > 0)
+            {
+                tempoKnockback--;
+                velocidade.x *= 0.92f; // Desacelera gradualmente o empurrão
+                return;
+            }
+            
             velocidade.x = 0.f;
-
            
             if (sf::Keyboard::isKeyPressed(teclaEsq)) 
                 velocidade.x = -velocidadesMaximas.x;
@@ -139,6 +146,19 @@ namespace Entidades
         void Jogador::salvar() 
         {
             //FAZER
+        }
+
+        void Jogador::aplicarKnockback(float vx, float vy)
+        {
+            velocidade.x = vx;
+            velocidade.y = vy;
+            noChao = false;
+            tempoKnockback = 18;
+        }
+
+        const bool Jogador::emKnockback() const
+        {
+            return (tempoKnockback > 0);
         }
 
         void Jogador::operator+=(int valor) 

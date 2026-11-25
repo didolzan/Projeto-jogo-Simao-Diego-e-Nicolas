@@ -9,7 +9,9 @@ namespace Entidades
 		const float Teia::fatorVertical = 0.7f;
 
 		Teia::Teia(int identificacao, bool atv, bool d, bool sol) :
-			Obstaculo(identificacao, atv, d, sol)
+			Obstaculo(identificacao, atv, d, sol),
+			jogadorNaTeia(NULL),
+			pPlataforma(NULL)
 		{
 			corpo.setSize(sf::Vector2f(lado, lado));
 
@@ -24,6 +26,7 @@ namespace Entidades
 
 		Teia::~Teia()
 		{
+			pPlataforma = NULL;
 		}
 
 		void Teia::executar()
@@ -33,15 +36,16 @@ namespace Entidades
 			y += velocidade.y;
 			x += velocidade.x;
 
+			if (pPlataforma)
+				y = pPlataforma->getY() - getLado();
+
 			sprite.setPosition(x, y);
 			corpo.setPosition(x, y);
 
 			if (jogadorNaTeia)
 			{
-				if (rand() % 100 == 0)
-				{
+				if (rand() % 500 == 0)
 					ativo = false;
-				}
 				jogadorNaTeia = false;
 			}
 		}
@@ -82,6 +86,11 @@ namespace Entidades
 			{
 				cout << "pJ nulo em obstaculizar de Teia de id: " << getId() << endl;
 			}
+		}
+
+		void Teia::setPlataforma(Plataforma* pPlat)
+		{
+			pPlataforma = pPlat;
 		}
 
 		const float Teia::getLado()

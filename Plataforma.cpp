@@ -56,20 +56,13 @@ namespace Entidades
 			if (pJ)
 			{
 				float velYJog = pJ->getVelocidades().y;
+				sf::Vector2f tamJog = pJ->getCorpo().getSize();
+				float baseJog = pJ->getY() + tamJog.y;
 
-				if (velYJog >= 0.f)
+				if (velYJog >= 0.f && baseJog <= y + 1.f)
 				{
-					sf::Vector2f tamJog = pJ->getCorpo().getSize();
-					float baseJog = pJ->getY() + tamJog.y;
-					float sobreposicaoTopo = baseJog - y;
-					float margemPouso = velYJog + abs(velocidade.y) + 4.f;
-
-					if (sobreposicaoTopo >= 0.f && sobreposicaoTopo <= margemPouso)
-					{
-						pJ->setPosicao(pJ->getX(), y - tamJog.y);
-						pJ->setVelocidadeY(0.f);
-						pJ->setNoChao(true);
-					}
+					pJ->setVelocidadeY(0.f);
+					pJ->setNoChao(true);
 				}
 			}
 			else

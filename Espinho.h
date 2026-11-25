@@ -1,14 +1,26 @@
 #pragma once
 #include "Obstaculo.h"
+#include "Plataforma.h"
 
-class Espinho : public Obstaculo
+namespace Entidades
 {
-private:
-	short int danosidade;
-public:
-	Espinho(int identificacao = 5, int pos_x = 0, int pos_y = 0, bool d = true, short int dde = 1); //id padrao 5 reservado para espinhos
-	~Espinho();
-	void executar();
-	void salvar();
-	void obstaculizar(Jogador* pJ);
-};
+	namespace Obstaculos
+	{
+		class Espinho : public Obstaculo
+		{
+		private:
+			short int danosidade;
+			Plataforma* pPlataforma;
+		public:
+			Espinho(int id_t = 5, bool atv = true, bool d = true, bool sol = false, short int dde = 1);
+			~Espinho();
+
+			void executar();
+			void salvar();
+			void obstaculizar(Jogador* pJ);
+
+			void setPlataforma(Plataforma* pPlat);
+			const short int getDanosidade() const;
+		};
+	}
+}

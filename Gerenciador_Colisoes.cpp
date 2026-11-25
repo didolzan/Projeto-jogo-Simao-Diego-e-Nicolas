@@ -186,18 +186,23 @@ namespace Gerenciadores
                     if (sobreposicaoX <= sobreposicaoY)
                     {
                         if (dist_x < 0.f)
-                            pJog->setPosicao(pJog->getX() - (sobreposicaoX + 30.0f), pJog->getY());
+                            pJog->setPosicao(pJog->getX() - sobreposicaoX, pJog->getY());
                         else
-                            pJog->setPosicao(pJog->getX() + (sobreposicaoX + 30.0f), pJog->getY());
-                        pInim->danificar(pJog);
+                            pJog->setPosicao(pJog->getX() + sobreposicaoX, pJog->getY());
                     }
                     // Colisão Vertical 
                     else
                     {
                         if (dist_y < 0.f)
-                            pJog->setPosicao(pJog->getX(), pJog->getY() - (sobreposicaoY + 30.0f));
+                            pJog->setPosicao(pJog->getX(), pJog->getY() - sobreposicaoY);
                         else
-                            pJog->setPosicao(pJog->getX(), pJog->getY() + (sobreposicaoY + 30.0f));
+                            pJog->setPosicao(pJog->getX(), pJog->getY() + sobreposicaoY);
+                    }
+                    if (!pJog->emKnockback())
+                    {
+                        float dirX = (dist_x < 0.f) ? -1.f : 1.f;
+                        pJog->aplicarKnockback(dirX * 9.f, -7.f);
+
                         pInim->danificar(pJog);
                     }
                     if (pJog->getNumVidas() <= 0)
@@ -215,7 +220,63 @@ namespace Gerenciadores
 
     void Gerenciador_Colisoes::tratarColisoesInimigsObstacs()
     {
-        // FAZER
+        for (vector<Inimigo*>::iterator itI = LIs.begin(); itI != LIs.end(); ++itI)
+        {
+            Inimigo* pInim = *itI;
+
+            if (!pInim || pInim->getNumVidas() <= 0)
+                continue;
+
+            sf::Vector2f tamInim = pInim->getCorpo().getSize();
+
+            for (list<Obstaculo*>::iterator it = LOs.begin(); it != LOs.end();)
+            {
+                Obstaculo* pObst = *it;
+
+                if (!pObst || !pObst->getAtivo())
+                {
+                    it = LOs.erase(it);
+                    continue;
+                }
+
+                if (pObst->getSolido() && verificarColisao(pInim, pObst))
+                {
+                    sf::Vector2f tamObst = pObst->getCorpo().getSize();
+
+                    float dist_x = (pInim->getX() + tamInim.x / 2.f) - (pObst->getX() + tamObst.x / 2.f);
+                    float dist_y = (pInim->getY() + tamInim.y / 2.f) - (pObst->getY() + tamObst.y / 2.f);
+
+                    float sobreposicaoX = ((tamInim.x + tamObst.x) / 2.f) - abs(dist_x);
+                    float sobreposicaoY = ((tamInim.y + tamObst.y) / 2.f) - abs(dist_y);
+
+                    // Colisão Horizontal
+                    if (sobreposicaoX <= sobreposicaoY)
+                    {
+                        if (dist_x < 0.f)
+                            pInim->setPosicao(pInim->getX() - sobreposicaoX, pInim->getY());
+                        else
+                            pInim->setPosicao(pInim->getX() + sobreposicaoX, pInim->getY());
+                    }
+                    // Colisão Vertical
+                    else
+                    {
+                        if (dist_y < 0.f)
+                        {
+                            pInim->setPosicao(pInim->getX(), pInim->getY() - sobreposicaoY);
+                            pInim->setVelocidadeY(0.f);
+                            pInim->setNoChao(true);
+                        }
+                        else
+                        {
+                            pInim->setPosicao(pInim->getX(), pInim->getY() + sobreposicaoY);
+                            if (pInim->getVelocidades().y < 0.f)
+                                pInim->setVelocidadeY(0.f);
+                        }
+                    }
+                }
+                it++;
+            }
+        }
     }
 
     void Gerenciador_Colisoes::tratarColisoesJogsChao()
