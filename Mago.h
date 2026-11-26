@@ -1,18 +1,47 @@
 #pragma once
-#include"Inimigo.h"
+#include "Inimigo.h"
+#include "Jogador.h"
+#include "Magia.h"
 
-class Chefao : public Inimigo
+namespace Fases
 {
-private:
-	int tamanho;
-	short int forca;
-public:
-	Chefao(int identificacao = -1, int pos_x = 0, int pos_y = 0, int hp = 0, int nMal = 0, int tam = 0, short int frc = 0, bool v = false);
-	~Chefao();
-	void executar();
-	void danificar(); // Mesma coisa da função danificar virtual void, pode ser que precise receber ponteiro para jogador
-	void salvar();
-	const int getTamanho() const;
-	const short int getForca() const;
-	// Aqui poderá haver as funções referentes as planejadas inserções de "padrões de projeto" requeridas 
-};
+	class Fase;
+}
+
+using namespace Fases;
+
+namespace Entidades
+{
+	namespace Personagens
+	{
+		class Mago : public Inimigo
+		{
+		private:
+			short int forca;
+			int cooldownMagia;
+			const float distanciaIdeal;
+			static const float raioDeteccao;
+			Jogador* pJog1;
+			Jogador* pJog2;
+			Fase* pFase;
+		public:
+			Mago(int id_t = 8, bool atv = true, int vida = 2, int mal = 1, int val = 5);
+			~Mago();
+
+			void executar();
+			void danificar(Jogador* p);
+			void mover();
+			void salvar();
+			Magia* lancarMagia();
+
+			float calcularDistancia(Jogador* pJ);
+			Jogador* getJogadorMaisProximo();
+
+			void setForca(short int f);
+			void setFase(Fase* pF);
+			void setJogador1(Jogador* p);
+			void setJogador2(Jogador* p);
+			const short int getForca() const;
+		};
+	}
+}

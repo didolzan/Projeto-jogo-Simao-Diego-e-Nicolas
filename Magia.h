@@ -1,5 +1,8 @@
 #pragma once
 #include "Entidade.h"
+#include "Jogador.h"
+
+using namespace Entidades::Personagens;
 
 namespace Entidades
 {
@@ -7,13 +10,17 @@ namespace Entidades
 	{
 	protected:
 		int dano;
-		float alcance;
-		float tempoDeVida;
-		float tempoDecorrido;
+		const float velocidadeBase;
 	public:
-		Magia(int id_t = 0, float pos_x = 0, float pos_y = 0, int dano_t = 0, float alcance_t = 0, float tempoDeVida_t = 0);
+		Magia(int id_t = 9, bool atv = true);
 		~Magia();
+
 		void executar();
 		void salvar();
+		void danificar(Jogador* pJ);
+
+		void setDano(int d);
+		const int getDano() const;
+		const float getVelocidadeBase();
 	};
 }

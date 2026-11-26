@@ -12,7 +12,7 @@ namespace Entidades
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 			{
-				float escala = 0.4f;
+				float escala = 0.9f;
 				sprite.setScale(escala, escala);
 				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 			}

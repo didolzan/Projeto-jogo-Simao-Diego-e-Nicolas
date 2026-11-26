@@ -215,7 +215,38 @@ namespace Gerenciadores
 
     void Gerenciador_Colisoes::tratarColisoesJogsProjeteis()
     {
-        //FAZER
+        for (set<Magia*>::iterator itP = LPs.begin(); itP != LPs.end(); )
+        {
+            Magia* pMag = *itP;
+
+            if (!pMag || !pMag->getAtivo())
+            {
+                itP = LPs.erase(itP);
+                continue;
+            }
+
+            bool colidiu = false;
+            for (vector<Jogador*>::iterator itJ = LJs.begin(); itJ != LJs.end(); ++itJ)
+            {
+                Jogador* pJog = *itJ;
+
+                if (!pJog || pJog->getNumVidas() <= 0)
+                    continue;
+
+                if (verificarColisao(pJog, pMag))
+                {
+                    pMag->danificar(pJog);
+                    pMag->setAtivo(false);
+                    colidiu = true;
+                    break;
+                }
+            }
+
+            if (colidiu)
+                itP = LPs.erase(itP);
+            else
+                ++itP;
+        }
     }
 
     void Gerenciador_Colisoes::tratarColisoesInimigsObstacs()
@@ -325,6 +356,29 @@ namespace Gerenciadores
         }
 
     }
+    void Gerenciador_Colisoes::tratarColisoesProjeteisChao()
+    {
+        for (set<Magia*>::iterator itP = LPs.begin(); itP != LPs.end(); )
+        {
+            Magia* pMag = *itP;
+
+            if (!pMag || !pMag->getAtivo())
+            {
+                itP = LPs.erase(itP);
+                continue;
+            }
+            if (pMag->getX() < -50.f || pMag->getX() > 1330.f ||
+                pMag->getY() < -50.f || pMag->getY() > 750.f ||
+                (pChao && verificarColisao(pMag, pChao)))
+            {
+                pMag->setAtivo(false);
+                itP = LPs.erase(itP);
+                continue;
+            }
+            itP++;
+        }
+
+    }
 
     void Gerenciador_Colisoes::incluirInimigo(Inimigo* pi)
     {
@@ -365,6 +419,7 @@ namespace Gerenciadores
     {
         tratarColisoesInimgsChao();
         tratarColisoesJogsChao();
+        tratarColisoesProjeteisChao();
         tratarColisoesJogsInimgs();
         tratarColisoesJogsObstacs();
         tratarColisoesJogsProjeteis();

@@ -38,6 +38,15 @@ namespace Fases
 		lista_ents.percorrerDesenhar();
 	}
 
+	void Fase::incluirProjetil(Magia* pMag)
+	{
+		if (pMag)
+		{
+			lista_ents.incluir(pMag);
+			GC.incluirProjetil(pMag);
+		}
+	}
+
 	const int Fase::getMaxCaveiras() const
 	{
 		return maxCaveiras;

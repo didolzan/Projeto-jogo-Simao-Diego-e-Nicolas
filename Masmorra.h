@@ -13,7 +13,6 @@ namespace Fases
 		void criarObstaculos();
 		void criarMagos();
 		void criarEspinhos();
-		void criarProjeteis();
 	public:
 		const int getMaxMagos() const;
 		const int getMaxEspinhos() const;

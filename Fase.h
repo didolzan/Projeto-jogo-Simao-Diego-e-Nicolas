@@ -9,6 +9,8 @@
 #include "Plataforma.h"
 #include "Teia.h"
 #include "Espinho.h"
+#include "Mago.h"
+#include "Magia.h"
 
 using namespace std;
 using namespace Gerenciadores;
@@ -47,5 +49,6 @@ namespace Fases
 		virtual void executar();
 		const int getMaxCaveiras() const;
 		const int getMaxPlataformas() const;
+		void incluirProjetil(Magia* pMag);
 	};
 }

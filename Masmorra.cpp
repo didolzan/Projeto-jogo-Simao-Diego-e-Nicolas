@@ -40,7 +40,21 @@ namespace Fases
 
 	void Masmorra::criarMagos()
 	{
-		//FAZER
+		const int MIN_MAGOS = 3;
+		const int NUM_MAGOS = rand() % 3 + MIN_MAGOS;
+		const float POS_X[5] = { 520.f, 760.f, 980.f, 640.f, 1120.f };
+
+		for (int i = 0; i < NUM_MAGOS; i++)
+		{
+			Mago* pMago = new Mago();
+			pMago->setPosicao(POS_X[i], 480.f);
+			pMago->setJogador1(pJog1);
+			pMago->setJogador2(pJog2);
+			pMago->setFase(this);
+
+			lista_ents.incluir(pMago);
+			GC.incluirInimigo(pMago);
+		}
 	}
 
 	void Masmorra::criarEspinhos()
@@ -70,11 +84,6 @@ namespace Fases
 			lista_ents.incluir(pEsp);
 			GC.incluirObstaculo(pEsp);
 		}
-	}
-
-	void Masmorra::criarProjeteis()
-	{
-		//FAZER
 	}
 
 	const int Masmorra::getMaxMagos() const
