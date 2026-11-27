@@ -14,6 +14,7 @@ namespace Entidades
             bool atacando;
             int cooldownAtaque;
             int tempoKnockback;
+            const int maxVidas;
             sf::RectangleShape areaAtaque;
             sf::Keyboard::Key teclaEsq;
             sf::Keyboard::Key teclaDir;
@@ -25,9 +26,12 @@ namespace Entidades
 
             void setPoder(int pod);
             void setTeclas(sf::Keyboard::Key Esq, sf::Keyboard::Key Dir, sf::Keyboard::Key Pular, sf::Keyboard::Key Atacar);
+            void zerarPontos();
+            void restaurarVidas();
             const int getPoder() const;
 			const int getPontos() const;
             const bool getAtacando() const;
+            const int getMaxVidas();
             const sf::RectangleShape& getAreaAtaque() const;
 
             void executar();

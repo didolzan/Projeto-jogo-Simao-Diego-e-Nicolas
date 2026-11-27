@@ -57,7 +57,11 @@ namespace Listas
                     delete pEnt;
                 }
                 else
-                    pEnt->desenhar();
+                {
+                    Jogador* pJog = dynamic_cast<Jogador*>(pEnt);
+                    if (pJog == NULL || pJog->getNumVidas()>0)
+                        pEnt->desenhar();
+                }
             }
 		}
 	}

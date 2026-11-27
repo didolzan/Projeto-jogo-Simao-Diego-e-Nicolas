@@ -14,6 +14,7 @@ namespace Entidades
 			atacando(false),
             cooldownAtaque(25),
 			tempoKnockback(0),
+            maxVidas(vida),
             teclaEsq(sf::Keyboard::A),
             teclaDir(sf::Keyboard::D),
             teclaPular(sf::Keyboard::W),
@@ -48,9 +49,24 @@ namespace Entidades
             teclaAtacar = Atacar;
         }
 
+        void Jogador::zerarPontos()
+        {
+            pontos = 0;
+        }
+
+        void Jogador::restaurarVidas()
+        {
+            setVida(maxVidas);
+        }
+
         const bool Jogador::getAtacando() const
         {
             return atacando;
+        }
+
+        const int Jogador::getMaxVidas()
+        {
+            return maxVidas;
         }
 
         const sf::RectangleShape& Jogador::getAreaAtaque() const

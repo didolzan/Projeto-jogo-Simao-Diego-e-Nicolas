@@ -41,7 +41,7 @@ namespace Fases
 	void Masmorra::criarMagos()
 	{
 		const int MIN_MAGOS = 3;
-		const int NUM_MAGOS = rand() % 3 + MIN_MAGOS;
+		const int NUM_MAGOS = MIN_MAGOS + rand() % (maxMagos - MIN_MAGOS + 1);
 		const float POS_X[5] = { 520.f, 760.f, 980.f, 640.f, 1120.f };
 
 		for (int i = 0; i < NUM_MAGOS; i++)
@@ -60,7 +60,7 @@ namespace Fases
 	void Masmorra::criarEspinhos()
 	{
 		const int MIN_ESPINHOS = 3;
-		const int NUM_ESPINHOS = rand() % 3 + MIN_ESPINHOS;
+		const int NUM_ESPINHOS = MIN_ESPINHOS + rand() % (maxEspinhos - MIN_ESPINHOS + 1);
 		const float POS_X[5] = { 380.f, 560.f, 750.f, 940.f, 1120.f };
 		const float PISO = 580.f;
 

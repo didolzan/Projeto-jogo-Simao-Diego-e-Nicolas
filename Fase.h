@@ -26,6 +26,7 @@ namespace Fases
 		Lista_Entidades lista_ents;
 		Gerenciador_Colisoes GC;
 		sf::RectangleShape chao;
+		sf::RectangleShape porta;
 		sf::Sprite fundo;
 		Jogador* pJog1;
 		Jogador* pJog2;
@@ -33,7 +34,9 @@ namespace Fases
 
 		const int maxCaveiras;
 		const int maxPlataformas;
+		bool terminou;
 
+		void verificarFim();
 		void criarCaveiras();
 		void criarPlataformas();
 		void criarCenario();
@@ -49,6 +52,7 @@ namespace Fases
 		virtual void executar();
 		const int getMaxCaveiras() const;
 		const int getMaxPlataformas() const;
+		const bool getTerminou() const;
 		void incluirProjetil(Magia* pMag);
 	};
 }

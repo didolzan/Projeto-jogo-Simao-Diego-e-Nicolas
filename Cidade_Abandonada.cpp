@@ -40,8 +40,8 @@ namespace Fases
 	void Cidade_Abandonada::criarTeias()
 	{
 		const int MIN_TEIAS = 3;
-		const int NUM_TEIAS = rand() % 3 + MIN_TEIAS;
-		const float POS_X[5] = {420, 640, 1020};
+		const int NUM_TEIAS = MIN_TEIAS + rand() % (maxTeias - MIN_TEIAS + 1);
+		const float POS_X[5] = {420, 640, 1020, 780, 900};
 		const float PISO = 580;
 
 		vector<Plataforma*> platsLivres = plataformas;
@@ -69,7 +69,7 @@ namespace Fases
 	void Cidade_Abandonada::criarLobos()
 	{
 		const int MIN_LOBOS = 3;
-		const int NUM_LOBOS = rand() % 3 + MIN_LOBOS;
+		const int NUM_LOBOS = MIN_LOBOS + rand() % (maxLobos - MIN_LOBOS + 1);
 		const float POS_X[5] = {500, 740, 1150, 680, 850};
 		const float PISO = 500;
 

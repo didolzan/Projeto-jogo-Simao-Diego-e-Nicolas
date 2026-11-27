@@ -3,19 +3,23 @@
 #include <time.h>
 
 
-Jogo::Jogo() : 
+
+Jogo::Jogo() :
 	GG(),
 	pJog1(NULL),
 	pJog2(NULL),
 	fase_atual(NULL),
 	estado_jogo(0),
 	numJogadores(1),
-	pMenu(NULL)
+	pMenu(NULL),
+	pMenuFim(NULL),
+	fase_concluida(0)
 {
 	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
-	pMenu = new Menu(0, this);
+	pMenu = new Menu(0, this, 0);
+	pMenuFim = new Menu(0, this, 4);
 }
 
 Jogo::~Jogo()
@@ -31,6 +35,11 @@ Jogo::~Jogo()
 		delete pMenu;
 		pMenu = NULL;
 	}
+	if (pMenuFim)
+	{
+		delete pMenuFim;
+		pMenuFim = NULL;
+	}
 	if (pJog1)
 	{
 		delete pJog1;
@@ -41,6 +50,34 @@ Jogo::~Jogo()
 		delete pJog2;
 		pJog2 = NULL;
 	}
+}
+
+
+void Jogo::zerarPontos()
+{
+	if (pJog1)
+		pJog1->zerarPontos();
+	if (pJog2)
+		pJog2->zerarPontos();
+
+}
+
+void Jogo::restaurarVidas()
+{
+	if (pJog1)
+		pJog1->restaurarVidas();
+	if (pJog2)
+		pJog2->restaurarVidas();
+
+}
+bool Jogo::jogadoresMortos()
+{
+	if (pJog1->getNumVidas() > 0)
+		return false;
+	if (pJog2 && pJog2->getNumVidas() > 0)
+		return false;
+	return true;
+
 }
 
 void Jogo::executar()
@@ -64,12 +101,21 @@ void Jogo::executar()
 		GG.limparJanela();
 		if (estado_jogo == 0)
 			pMenu->executar();
+		else if (estado_jogo == 4 || estado_jogo == 5)
+			pMenuFim->executar();
 		else if (fase_atual)
+		{
 			fase_atual->executar();
+			if (fase_atual->getTerminou())
+				mudarEstado(4);
+			else if (jogadoresMortos())
+				mudarEstado(5);
+		}
+			
 		
 		GG.mostrarFrame();
 	}
-	if (numJogadores == 2)
+	if (numJogadores == 2 && pJog2) 
 	{
 		cout << "O jogador 1 obteve " << pJog1->getPontos() << " pontos." << endl;
 		cout << "O jogador 2 obteve " << pJog2->getPontos() << " pontos." << endl;
@@ -106,7 +152,7 @@ void Jogo::criarFase(int id_fase)
 
 	if (id_fase == 1)
 
-		fase_atual = new Cidade_Abandonada(pJog1, pJog2); // mexer aq  ***********************************************
+		fase_atual = new Cidade_Abandonada(pJog1, pJog2); 
 
 	else if (id_fase == 2)
 	 
@@ -119,10 +165,15 @@ void Jogo::criarFase(int id_fase)
 
 void Jogo::mudarEstado(int novo_estado)
 {
+	if ((novo_estado == 4 || novo_estado == 5) && estado_jogo != 1 && estado_jogo != 2) // só da pra acabar a fase ou perder quando está em uma
+		return;
+
 	if (novo_estado == 0)
 	{
 		delete fase_atual;
 		fase_atual = NULL;
+		zerarPontos();
+		restaurarVidas();
 	}
 	else if (novo_estado == 1)
 		criarFase(1);
@@ -130,11 +181,41 @@ void Jogo::mudarEstado(int novo_estado)
 		criarFase(2);
 	else if (novo_estado == 3)
 		GG.getJanela()->close();
+	else if (novo_estado == 4)
+	{
+		fase_concluida = estado_jogo;
+		delete fase_atual;
+		fase_atual = NULL;
+		restaurarVidas(); 
+	
+		if (numJogadores == 2 && pJog2)
+			pMenuFim->configurarFimDaFase(fase_concluida, fase_concluida < 2, pJog1->getPontos(), pJog2->getPontos());
+		else
+			pMenuFim->configurarFimDaFase(fase_concluida, fase_concluida < 2, pJog1->getPontos(), -1);
+	}
+	else if (novo_estado == 5)
+	{
+		fase_concluida = 0;
+		delete fase_atual;
+		fase_atual = NULL;
+		restaurarVidas();
+
+		if (numJogadores == 2 && pJog2)
+			pMenuFim->configurarFimDaFase(fase_concluida, fase_concluida < 2, pJog1->getPontos(), pJog2->getPontos());
+		else
+			pMenuFim->configurarFimDaFase(fase_concluida, 0, pJog1->getPontos(), -1);
+	}
+
 	estado_jogo = novo_estado;
 		
 	if ((estado_jogo == 1 || estado_jogo == 2) && fase_atual == NULL)
 		estado_jogo = 0;
 
+}
+
+void Jogo::proxFase()
+{
+	mudarEstado(fase_concluida + 1);
 }
 
 void Jogo::setNumJogadores(int num)

@@ -20,12 +20,18 @@ private:
 	int estado_jogo;
 	int numJogadores;
 	Menu* pMenu;
+	Menu* pMenuFim;
+	int fase_concluida;
+	void zerarPontos();
+	void restaurarVidas();
+	bool jogadoresMortos();
 public:
 	Jogo();
 	~Jogo();
 	void executar();
 	void criarFase(int id_fase);
 	void mudarEstado(int novo_estado);
+	void proxFase();
 	void setNumJogadores(int num);
 	const int getNumJogadores() const;
 
