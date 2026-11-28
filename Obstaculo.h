@@ -14,7 +14,7 @@ namespace Entidades
             bool danoso;
             bool solido;
         public:
-            Obstaculo(int id_t = -1, bool atv = false, bool d = false, bool sol = true);
+            Obstaculo(int id_t = -1, bool atv = false, bool sol = true);
             virtual ~Obstaculo();
             virtual void executar() = 0;
             virtual void salvar() = 0;

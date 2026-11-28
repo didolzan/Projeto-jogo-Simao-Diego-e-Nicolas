@@ -4,8 +4,8 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Obstaculo::Obstaculo(int id_t, bool atv, bool d, bool sol) :
-			Entidade(id_t, atv), danoso(d), solido(sol)
+		Obstaculo::Obstaculo(int id_t, bool atv, bool sol) :
+			Entidade(id_t, atv), danoso(rand() % 2), solido(sol)
 		{
 		}
 
@@ -23,12 +23,7 @@ namespace Entidades
 		void Obstaculo::danificar(Jogador* p, int dano)
 		{
 			if (p)
-			{
-				if (danoso)
-					p->operator-=(dano);
-				else
-					cout << "tentativa de dano com obstaculo não danoso." << endl;
-			}
+				p->operator-=(dano);
 			else
 				cout << "ponteiro nulo em Obstaculo::danificar()" << endl;
 		}

@@ -12,7 +12,7 @@ namespace Entidades
 			short int danosidade;
 			Plataforma* pPlataforma;
 		public:
-			Espinho(int id_t = 5, bool atv = true, bool d = true, bool sol = false, short int dde = 1);
+			Espinho(int id_t = 5, bool atv = true, bool sol = false, short int dde = 1);
 			~Espinho();
 
 			void executar();

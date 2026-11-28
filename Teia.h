@@ -10,13 +10,13 @@ namespace Entidades
 		{
 		private:
 			static const float lado;
-			static const float fatorHorizontal;
-			static const float fatorVertical;
+			float fatorHorizontal;
+			float fatorVertical;
 			bool jogadorNaTeia;
 			Plataforma* pPlataforma;
 
 		public:
-			Teia(int identificacao = 4, bool atv = true, bool d = false, bool sol = false);
+			Teia(int identificacao = 4, bool atv = true, bool sol = false);
 			~Teia();
 			void executar();
 			void salvar();

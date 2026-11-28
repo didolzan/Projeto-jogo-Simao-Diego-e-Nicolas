@@ -4,8 +4,8 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Espinho::Espinho(int id_t, bool atv, bool d, bool sol, short int dde) :
-			Obstaculo(id_t, atv, d, sol), 
+		Espinho::Espinho(int id_t, bool atv, bool sol, short int dde) :
+			Obstaculo(id_t, atv,	 sol), 
 			danosidade(dde),
 			pPlataforma(NULL)
 		{
@@ -51,8 +51,9 @@ namespace Entidades
 
 					float dist_x = (pJ->getX() + tamJog.x / 2.f) - (x + tamEsp.x / 2.f);
 					float dirX = (dist_x < 0.f) ? -1.f : 1.f;
+					float multKnockback = danoso ? 1.5f : 1.f;
 
-					pJ->aplicarKnockback(dirX * 9.f, -7.f);
+					pJ->aplicarKnockback(dirX * 9.f * multKnockback, -7.f * multKnockback);
 
 					if (danoso)
 						pJ->operator-=(danosidade);

@@ -5,14 +5,15 @@ namespace Entidades
 	namespace Obstaculos
 	{
 		const float Teia::lado = 40.0f;
-		const float Teia::fatorHorizontal = 0.5f;
-		const float Teia::fatorVertical = 0.7f;
 
-		Teia::Teia(int identificacao, bool atv, bool d, bool sol) :
-			Obstaculo(identificacao, atv, d, sol),
+		Teia::Teia(int identificacao, bool atv, bool sol) :
+			Obstaculo(identificacao, atv, sol),
+			fatorHorizontal(((rand() % 40) + 40) / 100.f),
+			fatorVertical(((rand() % 40) + 40) / 100.f),
 			jogadorNaTeia(NULL),
 			pPlataforma(NULL)
 		{
+
 			corpo.setSize(sf::Vector2f(lado, lado));
 
 			const sf::Texture* pTex = sprite.getTexture();
@@ -62,22 +63,31 @@ namespace Entidades
 				jogadorNaTeia = true;
 				sf::Vector2f vel = pJ->getVelocidades();
 
-				float recuoX = vel.x * (1.0f - fatorHorizontal);
+				float fatorH = fatorHorizontal;
+				float fatorV = fatorVertical;
+
+				if (danoso)
+				{
+					fatorH /= 2.f;
+					fatorV /= 2.f;
+				}
+
+				float recuoX = vel.x * (1.0f - fatorH);
 				float novoX = pJ->getX() - recuoX;
 				float novoY = pJ->getY();
 
 				if (vel.y < 0.f)
 				{
-					float recuoY = vel.y * (1.0f - fatorVertical);
+					float recuoY = vel.y * (1.0f - fatorV);
 					novoY -= recuoY;
-					pJ->setVelocidadeY(vel.y * fatorVertical);
+					pJ->setVelocidadeY(vel.y * fatorV);
 				}
 
 				else if (vel.y > 0.f)
 				{
-					float recuoY = vel.y * (1.0f - fatorVertical);
+					float recuoY = vel.y * (1.0f - fatorV);
 					novoY -= recuoY;
-					pJ->setVelocidadeY(vel.y * fatorVertical);
+					pJ->setVelocidadeY(vel.y * fatorV);
 				}
 
 				pJ->setPosicao(novoX, novoY);
