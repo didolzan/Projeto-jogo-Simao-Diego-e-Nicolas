@@ -6,9 +6,9 @@ namespace Entidades
 	{
 		const float Lobo::raioDeteccao = 300.0f;
 
-		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val, float tam) :
+		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val) :
 			Inimigo(id_t, atv, vida, mal, val),
-			tamanho(tam),
+			tamanho(((rand() % 15) + 15) / 10.f),
 			cooldownInvestida(0),
 			emInvestida(false),
 			pJog1(NULL),

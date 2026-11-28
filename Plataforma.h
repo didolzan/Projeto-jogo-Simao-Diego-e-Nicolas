@@ -13,7 +13,7 @@ namespace Entidades
             const float flutuacao;
             float distPercorrida;
         public:
-			Plataforma(int id_t = 3, bool atv = true, bool d = false, bool sol = true, float flut = 30.f);
+			Plataforma(int id_t = 3, bool atv = true, bool d = false, bool sol = true);
             ~Plataforma();
 
             void executar();

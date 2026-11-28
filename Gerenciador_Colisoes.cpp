@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iostream>
 
+using namespace Constantes;
 using namespace std;
 using namespace Entidades;
 using namespace Entidades::Personagens;
@@ -311,7 +312,7 @@ namespace Gerenciadores
         }
     }
 
-    void Gerenciador_Colisoes::tratarColisoesJogsChao()
+    void Gerenciador_Colisoes::tratarColisoesJogsLimitesFase()
     {
         if (!pChao)
         {
@@ -320,44 +321,68 @@ namespace Gerenciadores
         }
         if (LJs.empty())
         {
-            cout << "Ponteiro para jogador nulo no gerenciador de colisões" << endl;
+            cout << "Lista de jogadores nula no gerenciador de colisões" << endl;
             return;
         }
 
         float topoChao = pChao->getPosition().y;
+
         for (vector<Jogador*>::iterator itJ = LJs.begin(); itJ != LJs.end(); ++itJ)
         {
             Jogador* pJog = *itJ;
-
-            if (verificarColisao(pJog, pChao))
+            if (pJog)
             {
-                float alturaJog = pJog->getCorpo().getSize().y;
-                pJog->setPosicao(pJog->getX(), topoChao - alturaJog);
-                pJog->setNoChao(true);
+                sf::Vector2f tamJog = pJog->getCorpo().getSize();
+
+                //Colisão com Chão
+                if (verificarColisao(pJog, pChao))
+                {
+                    pJog->setPosicao(pJog->getX(), topoChao - tamJog.y);
+                    pJog->setNoChao(true);
+                }
+
+                //Colisão com laterais
+                if (pJog->getX() < 0.f)
+                    pJog->setPosicao(0.f, pJog->getY());
+                else if (pJog->getX() + tamJog.x > Constantes::LARGURA_J)
+                    pJog->setPosicao(Constantes::LARGURA_J - tamJog.x, pJog->getY());
             }
         }
     }
-    void Gerenciador_Colisoes::tratarColisoesInimgsChao()
+    void Gerenciador_Colisoes::tratarColisoesInimgsLimitesFase()
     {
         if (!pChao)
         {
             cout << "Ponteiro para chão nulo no gerenciador de colisões" << endl;
 			return;
         }
+
 		float topoChao = pChao->getPosition().y;
+
         for (vector<Inimigo*>::iterator it = LIs.begin(); it != LIs.end(); ++it)
         {
             Inimigo* pInim = *it;
-            if (pInim && verificarColisao(pInim, pChao))
+            if (pInim)
             {
-                float alturaInim = pInim->getCorpo().getSize().y;
-                pInim->setPosicao(pInim->getX(), topoChao - alturaInim);
-                pInim->setNoChao(true);
+                sf::Vector2f tamInim = pInim->getCorpo().getSize();
+
+                //Colisão com Chão
+                if (verificarColisao(pInim, pChao))
+                {
+                    pInim->setPosicao(pInim->getX(), topoChao - tamInim.y);
+                    pInim->setNoChao(true);
+                }
+
+                //Colisão com laterais
+                if (pInim->getX() < 0.f)
+                    pInim->setPosicao(0.f, pInim->getY());
+                else if (pInim->getX() + tamInim.x > Constantes::LARGURA_J)
+                    pInim->setPosicao(Constantes::LARGURA_J - tamInim.x, pInim->getY());
             }
         }
 
     }
-    void Gerenciador_Colisoes::tratarColisoesProjeteisChao()
+    void Gerenciador_Colisoes::tratarColisoesProjeteisLimitesFase()
     {
         for (set<Magia*>::iterator itP = LPs.begin(); itP != LPs.end(); )
         {
@@ -368,8 +393,8 @@ namespace Gerenciadores
                 itP = LPs.erase(itP);
                 continue;
             }
-            if (pMag->getX() < -Constantes::MARGEM_FORA_TELA || pMag->getX() > Constantes::LARGURA_J + Constantes::MARGEM_FORA_TELA ||
-                pMag->getY() < -Constantes::MARGEM_FORA_TELA || pMag->getY() > Constantes::ALTURA_J + Constantes::MARGEM_FORA_TELA ||
+            if (pMag->getX() < -MARGEM_FORA_TELA || pMag->getX() > LARGURA_J + MARGEM_FORA_TELA ||
+                pMag->getY() < -MARGEM_FORA_TELA || pMag->getY() > ALTURA_J + MARGEM_FORA_TELA ||
                 (pChao && verificarColisao(pMag, pChao)))
             {
                 pMag->setAtivo(false);
@@ -418,9 +443,9 @@ namespace Gerenciadores
 
     void Gerenciador_Colisoes::executar()
     {
-        tratarColisoesInimgsChao();
-        tratarColisoesJogsChao();
-        tratarColisoesProjeteisChao();
+        tratarColisoesInimgsLimitesFase();
+        tratarColisoesJogsLimitesFase();
+        tratarColisoesProjeteisLimitesFase();
         tratarColisoesJogsInimgs();
         tratarColisoesJogsObstacs();
         tratarColisoesJogsProjeteis();

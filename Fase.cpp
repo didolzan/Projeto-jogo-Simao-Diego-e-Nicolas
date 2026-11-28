@@ -94,14 +94,12 @@ namespace Fases
 		const int MIN_CAVEIRAS = 3;
 		int NUM_CAVEIRAS = MIN_CAVEIRAS + rand() % (maxCaveiras - MIN_CAVEIRAS + 1);
 		const float POS_X[5] = {490, 700, 1060 , 860, 580};
-		const float DIST_PATRULHA[5] = {60, 200, 120, 90, 150};
 	
 		for ( int i = 0; i < NUM_CAVEIRAS; i++)
 		{
 			
 			Caveira* pCaveira = new Caveira();
 			pCaveira->setPosicao(POS_X[i], Constantes::PISO - 80);
-			pCaveira->setDistPatrulha(DIST_PATRULHA[i]);
 			GC.incluirInimigo(pCaveira);
 			lista_ents.incluir(pCaveira);
 		}

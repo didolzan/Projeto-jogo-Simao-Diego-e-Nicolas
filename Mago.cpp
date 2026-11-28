@@ -5,12 +5,12 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		const float Mago::raioDeteccao = 450.0f;
+		const float Mago::raioDeteccao = 600.0f;
 		Mago::Mago(int id_t, bool atv, int vida, int mal, int val) :
 			Inimigo(id_t, atv, vida, mal, val),
 			forca(2),
 			cooldownMagia(150),
-			distanciaIdeal(200),
+			distanciaIdeal(((rand() % 200) + 200) / 1.f),
 			pJog1(NULL),
 			pJog2(NULL),
 			pFase(NULL)

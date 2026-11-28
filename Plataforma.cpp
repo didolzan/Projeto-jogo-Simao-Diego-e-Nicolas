@@ -7,9 +7,9 @@ namespace Entidades
 		const float Plataforma::altura = 30.0f;
 		const float Plataforma::comprimento = 200.0f;
 
-		Plataforma::Plataforma(int id_t, bool atv, bool d, bool sol, float flut) :
+		Plataforma::Plataforma(int id_t, bool atv, bool d, bool sol) :
 			Obstaculo(id_t, atv, d, sol),
-			flutuacao(flut),
+			flutuacao(((rand() % 20) + 25) / 1.f),
 			distPercorrida(0.f)
 		{
 			corpo.setSize(sf::Vector2f(comprimento, altura));

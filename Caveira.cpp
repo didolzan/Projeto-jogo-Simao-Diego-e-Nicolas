@@ -7,9 +7,9 @@ namespace Entidades
 {
     namespace Personagens
     {
-        Caveira::Caveira(int id_t, bool atv, int vida, int mal, int val, float dist) :
+        Caveira::Caveira(int id_t, bool atv, int vida, int mal, int val) :
             Inimigo(id_t, atv, vida, mal, val),
-            distPatrulha(dist),
+            distPatrulha(((rand() % 250) + 150) / 1.f),
             distPercorrida(0.f)
         {
             velocidadesMaximas = sf::Vector2f(2.f, 15.f);
