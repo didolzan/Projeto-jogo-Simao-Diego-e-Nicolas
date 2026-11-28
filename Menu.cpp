@@ -1,5 +1,6 @@
 #include "Menu.h"
 #include "Jogo.h"
+#include "Constantes_Tamanho.h"
 #include <iostream>
 #include <cstddef>
 
@@ -12,7 +13,6 @@ Menu::Menu(int id_t, Jogo* pJogo, int est) :
 	opcaoSelec(0),
 	soltouTecla(false),
 	estado(est),
-	LARGURA_J(1280),
 	ESPACAMENTO(100),
 	TAMANHO_OPCAO(50)
 {
@@ -43,7 +43,7 @@ sf::Text Menu::montarTexto(const sf::String& conteudo, unsigned int tamanho, flo
 {
 	sf::Text texto(conteudo, fonte, tamanho);
 	sf::FloatRect bordas = texto.getLocalBounds();
-	texto.setPosition((LARGURA_J - bordas.width) / 2, altura);
+	texto.setPosition((Constantes::LARGURA_J - bordas.width) / 2, altura);
 	return texto;
 }
 
@@ -87,13 +87,12 @@ void Menu::configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2)
 void Menu::atualizarTextoJogadores()
 {
 	//função que atualiza o texto que aparece no menu quando troca o numero de players
-	const float LARGURA_J = 1280;
 	if (pJog->getNumJogadores() == 2)
 		opcoes[2].setString("Jogadores: 2");
 	else
 		opcoes[2].setString("Jogadores: 1");
 	sf::FloatRect bordas = opcoes[2].getLocalBounds();
-	opcoes[2].setPosition((LARGURA_J - bordas.width) / 2, opcoes[2].getPosition().y);
+	opcoes[2].setPosition((Constantes::LARGURA_J - bordas.width) / 2, opcoes[2].getPosition().y);
 }
 void Menu::movCima()
 {

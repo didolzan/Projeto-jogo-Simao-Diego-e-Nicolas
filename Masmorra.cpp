@@ -1,4 +1,5 @@
 #include "Masmorra.h"
+#include "Constantes_Tamanho.h"
 namespace Fases
 {
 	
@@ -47,7 +48,7 @@ namespace Fases
 		for (int i = 0; i < NUM_MAGOS; i++)
 		{
 			Mago* pMago = new Mago();
-			pMago->setPosicao(POS_X[i], 480.f);
+			pMago->setPosicao(POS_X[i], Constantes::PISO - 100);
 			pMago->setJogador1(pJog1);
 			pMago->setJogador2(pJog2);
 			pMago->setFase(this);
@@ -62,7 +63,6 @@ namespace Fases
 		const int MIN_ESPINHOS = 3;
 		const int NUM_ESPINHOS = MIN_ESPINHOS + rand() % (maxEspinhos - MIN_ESPINHOS + 1);
 		const float POS_X[5] = { 380.f, 560.f, 750.f, 940.f, 1120.f };
-		const float PISO = 580.f;
 
 		vector<Plataforma*> platsLivres = plataformas;
 
@@ -80,7 +80,7 @@ namespace Fases
 				pEsp->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamEsp.x) / 2.f), pPlat->getY() - tamEsp.y); //Deixa no meio da plataforma
 			}
 			else
-				pEsp->setPosicao(POS_X[i], PISO - tamEsp.y);
+				pEsp->setPosicao(POS_X[i], Constantes::PISO - tamEsp.y);
 			lista_ents.incluir(pEsp);
 			GC.incluirObstaculo(pEsp);
 		}

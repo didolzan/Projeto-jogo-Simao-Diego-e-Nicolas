@@ -13,7 +13,6 @@ private:
 	std::vector<sf::Text> textos;
 	sf::Font fonte;
 	Jogo* pJog;
-	const float LARGURA_J;
 	const float ESPACAMENTO;
 	const int TAMANHO_OPCAO;
 	int opcaoSelec;

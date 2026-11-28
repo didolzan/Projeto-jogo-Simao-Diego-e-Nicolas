@@ -1,4 +1,5 @@
 #include "Cidade_Abandonada.h"
+#include "Constantes_Tamanho.h"
 using namespace Entidades::Personagens;
 namespace Fases
 {
@@ -42,7 +43,6 @@ namespace Fases
 		const int MIN_TEIAS = 3;
 		const int NUM_TEIAS = MIN_TEIAS + rand() % (maxTeias - MIN_TEIAS + 1);
 		const float POS_X[5] = {420, 640, 1020, 780, 900};
-		const float PISO = 580;
 
 		vector<Plataforma*> platsLivres = plataformas;
 
@@ -60,7 +60,7 @@ namespace Fases
 				pTeia->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamTeia) / 2.f), pPlat->getY() - tamTeia); //Deixa no meio da plataforma
 			}
 			else
-				pTeia->setPosicao(POS_X[i], PISO - tamTeia);
+				pTeia->setPosicao(POS_X[i],Constantes::PISO - tamTeia);
 			lista_ents.incluir(pTeia);
 			GC.incluirObstaculo(pTeia);
 		}
@@ -71,13 +71,13 @@ namespace Fases
 		const int MIN_LOBOS = 3;
 		const int NUM_LOBOS = MIN_LOBOS + rand() % (maxLobos - MIN_LOBOS + 1);
 		const float POS_X[5] = {500, 740, 1150, 680, 850};
-		const float PISO = 500;
+	
 
 		for (int i = 0; i < NUM_LOBOS; i++)
 		{
 		
 			Lobo* pLobo = new Lobo();
-			pLobo->setPosicao(POS_X[i], 500);
+			pLobo->setPosicao(POS_X[i], Constantes::PISO - 80);
 			pLobo->setJogador1(pJog1);
 			pLobo->setJogador2(pJog2);
 			lista_ents.incluir(pLobo);

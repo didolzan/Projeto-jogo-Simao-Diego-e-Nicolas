@@ -1,4 +1,5 @@
 #include "Jogo.h"
+#include "Constantes_Tamanho.h"
 #include <stdlib.h>
 #include <time.h>
 
@@ -131,7 +132,7 @@ void Jogo::criarFase(int id_fase)
 		delete fase_atual;
 		fase_atual = NULL;
 	}
-	pJog1->setPosicao(200, 500);
+	pJog1->setPosicao(200, Constantes::PISO - 80);
 	
 	if (numJogadores == 2)
 	{
@@ -140,7 +141,7 @@ void Jogo::criarFase(int id_fase)
 			pJog2 = new Jogador();
 			pJog2->setTeclas(sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Up, sf::Keyboard::RControl);
 		}
-		pJog2->setPosicao(80, 500);
+		pJog2->setPosicao(80, Constantes::PISO - 80);
 
 	}
 

@@ -1,4 +1,5 @@
 #include "Fase.h"
+#include "Constantes_Tamanho.h"
 #include <cstddef>
 
 namespace Fases
@@ -99,7 +100,7 @@ namespace Fases
 		{
 			
 			Caveira* pCaveira = new Caveira();
-			pCaveira->setPosicao(POS_X[i], 500);
+			pCaveira->setPosicao(POS_X[i], Constantes::PISO - 80);
 			pCaveira->setDistPatrulha(DIST_PATRULHA[i]);
 			GC.incluirInimigo(pCaveira);
 			lista_ents.incluir(pCaveira);
@@ -124,21 +125,23 @@ namespace Fases
 
 	void Fase::criarCenario()
 	{
-		const float LARGURA_J = 1280;
-		const float ALTURA_J = 720;
-		const float PISO = 580;
+	
 		configurarFundo(10);
 		
 
-		chao.setSize(sf::Vector2f(LARGURA_J, ALTURA_J - PISO));
-		chao.setPosition(0, PISO);
+		chao.setSize(sf::Vector2f(Constantes::LARGURA_J,Constantes::ALTURA_J - Constantes::PISO));
+		chao.setPosition(0, Constantes::PISO);
 		chao.setFillColor(sf::Color::White);
 
 		if (pGG)
 		{
 			sf::Texture* pTex = pGG->carregarTextura(2);
 			if (pTex)
+			{
+				pTex->setRepeated(true);
 				chao.setTexture(pTex);
+
+			}
 		}
 
 		const float LARGURA_PORTA = 80;
@@ -146,7 +149,7 @@ namespace Fases
 		const float MARGEM_PORTA = 20;
 
 		porta.setSize(sf::Vector2f(LARGURA_PORTA, ALTURA_PORTA));
-		porta.setPosition(LARGURA_J - MARGEM_PORTA - LARGURA_PORTA, PISO - ALTURA_PORTA);
+		porta.setPosition(Constantes::LARGURA_J - MARGEM_PORTA - LARGURA_PORTA,Constantes::PISO - ALTURA_PORTA);
 		porta.setFillColor(sf::Color::White);
 
 		if (pGG)
@@ -161,9 +164,6 @@ namespace Fases
 
 	void Fase::configurarFundo(int idTextura)
 	{
-		const float LARGURA_J = 1280.f;
-		const float PISO = 580.f;
-
 		if (pGG)
 		{
 			sf::Texture* pTexFundo = pGG->carregarTextura(idTextura);
@@ -173,8 +173,8 @@ namespace Fases
 				sf::Vector2u tamTex = pTexFundo->getSize();
 				if (tamTex.x > 0 && tamTex.y > 0)
 				{
-					float escalaX = LARGURA_J / static_cast<float>(tamTex.x);
-					float escalaY = PISO / static_cast<float>(tamTex.y);
+					float escalaX = Constantes::LARGURA_J / static_cast<float>(tamTex.x);
+					float escalaY = Constantes::PISO / static_cast<float>(tamTex.y);
 					fundo.setScale(escalaX, escalaY);
 				}
 				fundo.setPosition(0.f, 0.f);

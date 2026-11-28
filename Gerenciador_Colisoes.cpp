@@ -1,4 +1,5 @@
 #include "Gerenciador_Colisoes.h"
+#include "Constantes_Tamanho.h"
 #include <algorithm>
 #include <iostream>
 
@@ -367,8 +368,8 @@ namespace Gerenciadores
                 itP = LPs.erase(itP);
                 continue;
             }
-            if (pMag->getX() < -50.f || pMag->getX() > 1330.f ||
-                pMag->getY() < -50.f || pMag->getY() > 750.f ||
+            if (pMag->getX() < -Constantes::MARGEM_FORA_TELA || pMag->getX() > Constantes::LARGURA_J + Constantes::MARGEM_FORA_TELA ||
+                pMag->getY() < -Constantes::MARGEM_FORA_TELA || pMag->getY() > Constantes::ALTURA_J + Constantes::MARGEM_FORA_TELA ||
                 (pChao && verificarColisao(pMag, pChao)))
             {
                 pMag->setAtivo(false);

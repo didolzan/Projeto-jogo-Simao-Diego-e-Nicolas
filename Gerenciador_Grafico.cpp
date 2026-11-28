@@ -1,10 +1,11 @@
 #include "Gerenciador_Grafico.h"
 #include "Ente.h"
+#include "Constantes_Tamanho.h"
 
 namespace Gerenciadores 
 {
     Gerenciador_Grafico::Gerenciador_Grafico() :
-        janela(new sf::RenderWindow(sf::VideoMode(1280, 720), "Reinos e Espadas")),
+        janela(new sf::RenderWindow(sf::VideoMode(Constantes::LARGURA_J,Constantes::ALTURA_J), "Reinos e Espadas")),
         mapaTexturas()
     {
         if (janela) 
