@@ -7,8 +7,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Jogador::Jogador(int id_t, bool atv, int vida) :
-            Personagem(id_t, atv, vida),
+        Jogador::Jogador(bool atv, int vida) :
+            Personagem(atv, vida),
             pontos(0),
             poder(10),
 			atacando(false),
@@ -20,6 +20,7 @@ namespace Entidades
             teclaPular(sf::Keyboard::W),
             teclaAtacar(sf::Keyboard::Space)
         {
+            carregarTextura(1);
             velocidadesMaximas = sf::Vector2f(5.5f, 15.f);
 
             const sf::Texture* pTex = sprite.getTexture();
@@ -34,6 +35,12 @@ namespace Entidades
 
         Jogador::~Jogador() 
         {
+        }
+
+        void Jogador::salvarDataBufer()
+        {
+            Personagem::salvarDataBuffer();
+            buffer << pontos << ' ' << poder << ' ' << cooldownAtaque << ' ' << tempoKnockback << ' ';
         }
 
         void Jogador::setPoder(int pod) 
@@ -161,7 +168,9 @@ namespace Entidades
 
         void Jogador::salvar() 
         {
-            //FAZER
+            salvarDataBufer();
+            ofstream arquivo("Jogador.txt", ios::app);
+            arquivo << buffer.str() << endl;
         }
 
         void Jogador::aplicarKnockback(float vx, float vy)

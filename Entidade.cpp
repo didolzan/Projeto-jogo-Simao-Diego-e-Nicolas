@@ -3,24 +3,16 @@
 namespace Entidades 
     { 
 
-    Entidade::Entidade(int id_t, bool atv) :
-        Ente(id_t),
+    Entidade::Entidade(bool atv) :
+        Ente(),
+        x(0.f),
+        y(0.f),
         corpo(),
-        buffer(NULL),
+        buffer(),
         velocidade(0.f, 0.f),
         velocidadesMaximas(10.f, 15.f),
         ativo(atv)  
     {
-        if (pGG) 
-        {
-            sf::Texture* pTex = pGG->carregarTextura(id_tipo);
-            if (pTex) 
-            {
-                sprite.setTexture(*pTex);
-                sf::Vector2u tam = pTex->getSize();
-                corpo.setSize(sf::Vector2f(static_cast<float>(tam.x), static_cast<float>(tam.y)));
-            }
-        }
     }
 
 	const float Entidade::gravidade = 1.0f;
@@ -31,7 +23,8 @@ namespace Entidades
 
     void Entidade::salvarDataBuffer() 
     {
-		//FAZER
+        buffer.str("");
+        buffer << x << ' '<< y << ' ' << ativo << ' ' << velocidade.x << ' ' << velocidade.y << ' ';
     }
 
     void Entidade::aplicarGravidade() 

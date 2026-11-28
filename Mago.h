@@ -16,6 +16,8 @@ namespace Entidades
 	{
 		class Mago : public Inimigo
 		{
+		protected:
+			void salvarDataBuffer();
 		private:
 			short int forca;
 			int cooldownMagia;
@@ -25,7 +27,7 @@ namespace Entidades
 			Jogador* pJog2;
 			Fase* pFase;
 		public:
-			Mago(int id_t = 8, bool atv = true, int vida = 2, int mal = 1, int val = 5);
+			Mago(bool atv = true, int vida = 2, int mal = 1, int val = 5);
 			~Mago();
 
 			void executar();

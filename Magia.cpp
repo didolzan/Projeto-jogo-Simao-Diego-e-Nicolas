@@ -2,11 +2,12 @@
 
 namespace Entidades
 {
-	Magia::Magia(int id_t, bool atv) :
-		Entidade(id_t, atv),
+	Magia::Magia(bool atv) :
+		Entidade(atv),
 		dano(1),
 		velocidadeBase(3.5f)
 	{
+		carregarTextura(9);
 		const sf::Texture* pTex = sprite.getTexture();
 		if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 		{
@@ -36,9 +37,16 @@ namespace Entidades
 		corpo.setPosition(x, y);
 	}
 
+	void Magia::salvarDataBuffer()
+	{
+		Entidade::salvarDataBuffer();
+		buffer << dano << ' ';
+	}
 	void Magia::salvar()
 	{
-		// FAZER
+		salvarDataBuffer();
+		ofstream arquivo("Magia.txt", ios::app);
+		arquivo << buffer.str() << std::endl;
 	}
 
 	void Magia::danificar(Jogador* pJ)

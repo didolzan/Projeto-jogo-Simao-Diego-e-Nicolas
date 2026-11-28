@@ -10,12 +10,12 @@ namespace Entidades
         protected:
             int numVidas;
             bool noChao;
+            void salvarDataBuffer();
 
         public:
-            Personagem(int id_t = 0, bool atv = false, int vida = 1);
+            Personagem(bool atv = false, int vida = 1);
             virtual ~Personagem();
 
-            void salvarDataBuffer();
             virtual void executar() = 0;
             virtual void salvar() = 0;
             virtual void mover() = 0;

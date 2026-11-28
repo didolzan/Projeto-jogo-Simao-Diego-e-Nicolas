@@ -4,11 +4,12 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Espinho::Espinho(int id_t, bool atv, bool sol, short int dde) :
-			Obstaculo(id_t, atv,	 sol), 
+		Espinho::Espinho(bool atv, bool sol, short int dde) :
+			Obstaculo(atv, sol), 
 			danosidade(dde),
 			pPlataforma(NULL)
 		{
+			carregarTextura(5);
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 			{
@@ -34,10 +35,17 @@ namespace Entidades
 			sprite.setPosition(x, y);
 			corpo.setPosition(x, y);
 		}
+		void Espinho::salvarDataBuffer()
+		{
+			Obstaculo::salvarDataBuffer(); 
+			buffer << danosidade << ' ';
+		}
 
 		void Espinho::salvar()
 		{
-			//FAZER
+			salvarDataBuffer();
+			ofstream arquivo("Espinho.txt", ios::app);
+			arquivo << buffer.str() << endl;
 		}
 
 		void Espinho::obstaculizar(Jogador* pJ)

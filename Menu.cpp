@@ -4,8 +4,7 @@
 #include <iostream>
 #include <cstddef>
 
-Menu::Menu(int id_t, Jogo* pJogo, int est) :
-	Ente(id_t),
+Menu::Menu(Jogo* pJogo, int est) :
 	opcoes(),
 	textos(),
 	fonte(),

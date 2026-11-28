@@ -7,11 +7,17 @@ namespace Entidades
 {
     namespace Personagens
     {
-        Caveira::Caveira(int id_t, bool atv, int vida, int mal, int val) :
-            Inimigo(id_t, atv, vida, mal, val),
+        Caveira::Caveira(bool atv, int vida, int mal, int val) :
+            Inimigo(atv, vida, mal, val),
             distPatrulha(((rand() % 250) + 150) / 1.f),
             distPercorrida(0.f)
         {
+            carregarTextura(6);
+            const sf::Texture* pTex = sprite.getTexture();
+            if (pTex)
+            {
+                corpo.setSize(sf::Vector2f(pTex->getSize().x, pTex->getSize().y));
+            }
             velocidadesMaximas = sf::Vector2f(2.f, 15.f);
             velocidade.x = velocidadesMaximas.x;
         }
@@ -28,10 +34,16 @@ namespace Entidades
             sprite.setPosition(x, y);
             corpo.setPosition(x, y);
         }
-
+        void Caveira::salvarDataBuffer()
+        {
+            Inimigo::salvarDataBuffer();
+            buffer << distPatrulha << ' ' << distPercorrida << ' ';
+        }
         void Caveira::salvar()
         {
-            //FAZER
+            salvarDataBuffer();
+            ofstream arquivo("Caveira.txt", ios::app);
+            arquivo << buffer.str() << endl;
         }
 
         void Caveira::danificar(Jogador* p)

@@ -19,8 +19,8 @@ Jogo::Jogo() :
 	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
-	pMenu = new Menu(0, this, 0);
-	pMenuFim = new Menu(0, this, 4);
+	pMenu = new Menu(this, 0);
+	pMenuFim = new Menu(this, 4);
 }
 
 Jogo::~Jogo()

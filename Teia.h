@@ -8,6 +8,8 @@ namespace Entidades
 	{
 		class Teia : public Obstaculo
 		{
+		protected:
+			void salvarDataBuffer();
 		private:
 			static const float lado;
 			float fatorHorizontal;
@@ -16,7 +18,7 @@ namespace Entidades
 			Plataforma* pPlataforma;
 
 		public:
-			Teia(int identificacao = 4, bool atv = true, bool sol = false);
+			Teia(bool atv = true, bool sol = false);
 			~Teia();
 			void executar();
 			void salvar();

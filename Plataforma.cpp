@@ -7,14 +7,16 @@ namespace Entidades
 		const float Plataforma::altura = 30.0f;
 		const float Plataforma::comprimento = 200.0f;
 
-		Plataforma::Plataforma(int id_t, bool atv, bool sol) :
-			Obstaculo(id_t, atv, sol),
+		Plataforma::Plataforma(bool atv, bool sol) :
+			Obstaculo(atv, sol),
 			flutuacao(((rand() % 20) + 25) / 1.f),
 			distPercorrida(0.f)
 		{
+			carregarTextura(3);
 			corpo.setSize(sf::Vector2f(comprimento, altura));
 			velocidade.y = 0.5f;
 
+			
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 			{
@@ -47,9 +49,16 @@ namespace Entidades
 			sprite.setPosition(x, y);
 			corpo.setPosition(x, y);
 		}
+		void Plataforma::salvarDataBuffer()
+		{
+			Obstaculo::salvarDataBuffer(); 
+			buffer << flutuacao << ' ' << distPercorrida << ' ';
+		}
 		void Plataforma::salvar()
 		{
-			//FAZER
+			salvarDataBuffer();  
+			ofstream arquivo("Plataforma.txt", ios::app); 
+			arquivo << buffer.str() << endl;
 		}
 		void Plataforma::obstaculizar(Jogador* pJ)
 		{

@@ -13,10 +13,11 @@ namespace Entidades
             int nivelMaldade;
             int valor;
 
-        public:
-            Inimigo(int id_t = 0, bool atv = false, int vida = 1, int mal = 1, int val = 1);
-            virtual ~Inimigo();
             void salvarDataBuffer();
+
+        public:
+            Inimigo(bool atv = false, int vida = 1, int mal = 1, int val = 1);
+            virtual ~Inimigo();
             virtual void executar() = 0;
             virtual void danificar(Jogador* p) = 0;
             virtual void salvar() = 0;

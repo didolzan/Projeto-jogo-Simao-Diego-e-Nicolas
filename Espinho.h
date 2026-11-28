@@ -8,11 +8,13 @@ namespace Entidades
 	{
 		class Espinho : public Obstaculo
 		{
+		protected:
+			void salvarDataBuffer();
 		private:
 			short int danosidade;
 			Plataforma* pPlataforma;
 		public:
-			Espinho(int id_t = 5, bool atv = true, bool sol = false, short int dde = 1);
+			Espinho(bool atv = true, bool sol = false, short int dde = 1);
 			~Espinho();
 
 			void executar();

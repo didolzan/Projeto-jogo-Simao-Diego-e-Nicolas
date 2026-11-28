@@ -11,8 +11,9 @@ namespace Entidades
 	protected:
 		int dano;
 		const float velocidadeBase;
+		void salvarDataBuffer();
 	public:
-		Magia(int id_t = 9, bool atv = true);
+		Magia(bool atv = true);
 		~Magia();
 
 		void executar();

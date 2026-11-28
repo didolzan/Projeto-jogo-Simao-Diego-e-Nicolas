@@ -4,8 +4,8 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		Obstaculo::Obstaculo(int id_t, bool atv, bool sol) :
-			Entidade(id_t, atv), danoso(rand() % 2), solido(sol)
+		Obstaculo::Obstaculo(bool atv, bool sol) :
+			Entidade(atv), danoso(rand() % 2), solido(sol)
 		{
 		}
 
@@ -17,7 +17,8 @@ namespace Entidades
 
 		void Obstaculo::salvarDataBuffer()
 		{
-			//FAZER
+			Entidade::salvarDataBuffer();
+			buffer << danoso << ' ' << solido << ' ';
 		}
 
 		void Obstaculo::danificar(Jogador* p, int dano)

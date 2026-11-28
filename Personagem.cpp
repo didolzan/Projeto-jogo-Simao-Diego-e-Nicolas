@@ -4,8 +4,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Personagem::Personagem(int id_t, bool atv, int vida) :
-            Entidade(id_t, atv),
+        Personagem::Personagem(bool atv, int vida) :
+            Entidade(atv),
             numVidas(vida),
             noChao(false)
         {
@@ -17,7 +17,8 @@ namespace Entidades
 
         void Personagem::salvarDataBuffer() 
         {
-            //FAZER
+            Entidade::salvarDataBuffer();
+            buffer << numVidas << ' ';
         }
 
         void Personagem::setNoChao(bool grounded) 

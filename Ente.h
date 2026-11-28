@@ -9,12 +9,11 @@ private:
 
 protected:
     int id;
-    int id_tipo;
     sf::Sprite sprite;
     static Gerenciadores::Gerenciador_Grafico* pGG;
 
 public:
-    Ente(int id_t = 0);
+    Ente();
     virtual ~Ente();
 
     virtual void executar() = 0;
@@ -24,5 +23,5 @@ public:
     sf::Sprite* getSprite();
     void carregarTextura(int idTextura);
     const int getId() const;
-    const int getIdTipo() const;
+  
 };

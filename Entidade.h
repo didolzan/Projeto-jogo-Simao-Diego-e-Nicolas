@@ -1,8 +1,10 @@
 #pragma once
 #include "Ente.h"
 #include <SFML/Graphics.hpp>
+#include <iostream>
 #include <ostream>
 #include <sstream>
+#include <fstream>
 #include <cmath>
 
 using namespace std;
@@ -15,17 +17,17 @@ namespace Entidades
         float x;
         float y;
         sf::RectangleShape corpo;
-        ostream buffer;
+        ostringstream buffer;
         sf::Vector2f velocidade;
         sf::Vector2f velocidadesMaximas;
         static const float gravidade;
         bool ativo;
 
-        void salvarDataBuffer();
+        virtual void salvarDataBuffer();
         void aplicarGravidade();
 
     public:
-        Entidade(int id_t = 0, bool atv = false);
+        Entidade(bool atv = false);
         virtual ~Entidade();
 
         virtual void executar() = 0;

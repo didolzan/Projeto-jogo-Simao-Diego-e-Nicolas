@@ -3,9 +3,8 @@ using namespace Gerenciadores;
 
 Gerenciador_Grafico* Ente::pGG = NULL;
 
-Ente::Ente(int id_t) :
+Ente::Ente() :
     id(cont_id++),
-    id_tipo(id_t),
     sprite()
 {
 }
@@ -35,11 +34,6 @@ sf::Sprite* Ente::getSprite()
 const int Ente::getId() const 
 {
     return id;
-}
-
-const int Ente::getIdTipo() const 
-{
-    return id_tipo;
 }
 
 void Ente::carregarTextura(int idTextura) 

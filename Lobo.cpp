@@ -6,14 +6,15 @@ namespace Entidades
 	{
 		const float Lobo::raioDeteccao = 300.0f;
 
-		Lobo::Lobo(int id_t, bool atv, int vida,  int mal, int val) :
-			Inimigo(id_t, atv, vida, mal, val),
+		Lobo::Lobo( bool atv, int vida,  int mal, int val) :
+			Inimigo(atv, vida, mal, val),
 			tamanho(((rand() % 15) + 15) / 10.f),
 			cooldownInvestida(0),
 			emInvestida(false),
 			pJog1(NULL),
 			pJog2(NULL)
 		{
+			carregarTextura(7);
 			velocidadesMaximas = sf::Vector2f(2.f, 15.f);
 
 			const sf::Texture* pTex = sprite.getTexture();
@@ -57,9 +58,16 @@ namespace Entidades
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Lobo::danificar()" << endl;
 		}
+		void Lobo::salvarDataBufer()
+		{
+			Inimigo::salvarDataBuffer();
+			buffer << tamanho << ' ' << cooldownInvestida << ' ' << emInvestida << ' ';
+		}
 		void Lobo::salvar()
 		{
-			//FAZER
+			salvarDataBuffer();
+			ofstream arquivo("Lobo.txt", ios::app);
+			arquivo << buffer.str() << std::endl;
 		}
 
 		void Lobo::darInvestida()

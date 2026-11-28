@@ -8,12 +8,14 @@ namespace Entidades
     {
         class Caveira : public Inimigo
         {
+        protected:
+            void salvarDataBuffer();
         private:
             float distPatrulha;
             float distPercorrida;
 
         public:
-            Caveira(int id_t = 6, bool atv = true, int vida = 1, int mal = 1, int val = 1);
+            Caveira(bool atv = true, int vida = 1, int mal = 1, int val = 1);
             ~Caveira();
 
             void executar();

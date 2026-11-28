@@ -6,14 +6,14 @@ namespace Entidades
 	{
 		const float Teia::lado = 40.0f;
 
-		Teia::Teia(int identificacao, bool atv, bool sol) :
-			Obstaculo(identificacao, atv, sol),
+		Teia::Teia(bool atv, bool sol) :
+			Obstaculo(atv, sol),
 			fatorHorizontal(((rand() % 40) + 40) / 100.f),
 			fatorVertical(((rand() % 40) + 40) / 100.f),
 			jogadorNaTeia(NULL),
 			pPlataforma(NULL)
 		{
-
+			carregarTextura(4);
 			corpo.setSize(sf::Vector2f(lado, lado));
 
 			const sf::Texture* pTex = sprite.getTexture();
@@ -50,10 +50,15 @@ namespace Entidades
 				jogadorNaTeia = false;
 			}
 		}
-
+		void Teia::salvarDataBuffer()
+		{
+			Obstaculo::salvarDataBuffer();
+		}
 		void Teia::salvar()
 		{
-			//FAZER
+			salvarDataBuffer();  
+			ofstream arquivo("Teia.txt", ios::app); 
+			arquivo << buffer.str() << endl;
 		}
 
 		void Teia::obstaculizar(Jogador* pJ)

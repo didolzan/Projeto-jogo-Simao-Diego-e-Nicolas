@@ -5,8 +5,8 @@ namespace Entidades
 {
     namespace Personagens 
     {
-        Inimigo::Inimigo(int id_t, bool atv, int vida, int mal, int val) :
-            Personagem(id_t, vida, atv),
+        Inimigo::Inimigo(bool atv, int vida, int mal, int val) :
+            Personagem(vida, atv),
             nivelMaldade(mal),
             valor(val)
         {
@@ -18,6 +18,8 @@ namespace Entidades
 
         void Inimigo::salvarDataBuffer() 
         {
+            Personagem::salvarDataBuffer();
+            buffer << nivelMaldade << ' ' << valor << ' ';
         }
 
         void Inimigo::perseguir(Jogador* pJ) 

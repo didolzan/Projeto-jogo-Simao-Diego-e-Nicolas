@@ -7,13 +7,15 @@ namespace Entidades
     {
         class Plataforma : public Obstaculo
         {
+        protected:
+            void salvarDataBuffer();
         private:
             static const float altura;
             static const float comprimento;
             const float flutuacao;
             float distPercorrida;
         public:
-			Plataforma(int id_t = 3, bool atv = true, bool sol = true);
+			Plataforma(bool atv = true, bool sol = true);
             ~Plataforma();
 
             void executar();

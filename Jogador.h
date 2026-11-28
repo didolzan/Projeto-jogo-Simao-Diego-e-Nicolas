@@ -8,6 +8,8 @@ namespace Entidades
     {
         class Jogador : public Personagem 
         {
+        protected:
+            void salvarDataBufer();
         private:
             int pontos;
             int poder;
@@ -21,7 +23,7 @@ namespace Entidades
             sf::Keyboard::Key teclaPular;
             sf::Keyboard::Key teclaAtacar;
         public:
-            Jogador(int id_t = 1, bool atv = true, int vida = 10);
+            Jogador(bool atv = true, int vida = 10);
             ~Jogador();
 
             void setPoder(int pod);

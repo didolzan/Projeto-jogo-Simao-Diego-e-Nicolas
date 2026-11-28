@@ -6,8 +6,8 @@ namespace Entidades
 	namespace Personagens
 	{
 		const float Mago::raioDeteccao = 600.0f;
-		Mago::Mago(int id_t, bool atv, int vida, int mal, int val) :
-			Inimigo(id_t, atv, vida, mal, val),
+		Mago::Mago(bool atv, int vida, int mal, int val) :
+			Inimigo(atv, vida, mal, val),
 			forca(2),
 			cooldownMagia(150),
 			distanciaIdeal(((rand() % 200) + 200) / 1.f),
@@ -15,6 +15,7 @@ namespace Entidades
 			pJog2(NULL),
 			pFase(NULL)
 		{
+			carregarTextura(8);
 			velocidadesMaximas = sf::Vector2f(0.7f, 15.f);
 
 			const sf::Texture* pTex = sprite.getTexture();
@@ -55,10 +56,16 @@ namespace Entidades
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Mago::danificar()" << endl;
 		}
-
+		void Mago::salvarDataBuffer()
+		{
+			Inimigo::salvarDataBuffer();
+			buffer << forca << ' ' << cooldownMagia << ' ' << distanciaIdeal << ' ';
+		}
 		void Mago::salvar()
 		{
-			//FAZER
+			salvarDataBuffer();
+			ofstream arquivo("Mago.txt", ios::app);
+			arquivo << buffer.str() << std::endl;
 		}
 
 		void Mago::mover()

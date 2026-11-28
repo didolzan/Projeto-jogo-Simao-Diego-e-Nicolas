@@ -26,7 +26,7 @@ private:
 	
 
 public:
-	Menu(int id_t, Jogo* pJogo = NULL, int est = 0);
+	Menu(Jogo* pJogo = NULL, int est = 0);
 	~Menu();
 	void configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2);
 	void executar();
