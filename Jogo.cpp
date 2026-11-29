@@ -238,9 +238,17 @@ void Jogo::mudarEstado(int novo_estado)
 		pMenu->atualizarSave();
 	}
 	else if (novo_estado == 1)
+	{
+		apagarSave();
+		salvou = false;
 		criarFase(1);
+	}
 	else if (novo_estado == 2)
+	{
+		apagarSave();
+		salvou = false;
 		criarFase(2);
+	}
 	else if (novo_estado == 3)
 		GG.getJanela()->close();
 	else if (novo_estado == 4)
@@ -368,7 +376,7 @@ bool Jogo::carregarJogo()
 	if (idFase != 1 && idFase != 2)
 		return false;
 	string n1, n2;
-	arquivo >> n1 >> n2; // saves antigos nao tem nomes 
+	arquivo >> n1 >> n2; 
 	if (!n1.empty())
 		nome1 = n1;
 	if (!n2.empty())
