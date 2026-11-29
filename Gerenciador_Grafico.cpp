@@ -1,19 +1,29 @@
 #include "Gerenciador_Grafico.h"
 #include "Ente.h"
 #include "Constantes_Tamanho.h"
+#include <stdexcept>
 
 namespace Gerenciadores 
 {
     Gerenciador_Grafico::Gerenciador_Grafico() :
-        janela(new sf::RenderWindow(sf::VideoMode(Constantes::LARGURA_J,Constantes::ALTURA_J), "Reinos e Espadas")),
+        janela(new sf::RenderWindow(sf::VideoMode(Constantes::LARGURA_J, Constantes::ALTURA_J), "Reinos e Espadas")),
         mapaTexturas(),
         fonte()
     {
-        if (janela) 
+        if (janela)
             janela->setFramerateLimit(60);
 
         if (!fonte.loadFromFile("C:/Windows/Fonts/arial.ttf"))
-            cerr << "Erro ao carregar fonte em Gerenciador_Grafico!" << endl;
+        {
+            if (janela)
+            {
+                if (janela->isOpen())
+                    janela->close();
+                delete janela;
+                janela = NULL;
+            }
+            throw runtime_error(string("Erro ao carregar fonte em Gerenciador_Grafico!"));
+        }
     }
 
     Gerenciador_Grafico::~Gerenciador_Grafico() 
@@ -91,9 +101,8 @@ namespace Gerenciadores
         sf::Texture* novaTextura = new sf::Texture();
         if (!novaTextura->loadFromFile(arquivoPath))
         {
-            cerr << "Erro ao carregar textura do arquivo: " << arquivoPath << endl;
             delete novaTextura;
-            return NULL;
+            throw runtime_error("Erro ao carregar textura: " + arquivoPath);
         }
 
         mapaTexturas[caminho] = novaTextura;
