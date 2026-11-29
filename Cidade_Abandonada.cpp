@@ -6,21 +6,21 @@ namespace Fases
 	Cidade_Abandonada::Cidade_Abandonada() :
 		Fase(),
 		maxLobos(5),
-		maxTeias(5)
+		maxTeias(6)
 	{
 		configurarFundo(10);
-		criarInimigos();
 		criarObstaculos();
+		criarInimigos();
 	}
 
 	Cidade_Abandonada::Cidade_Abandonada(Jogador* jogador, Jogador* jogador2) :
 		Fase(jogador, jogador2),
 		maxLobos(5),
-		maxTeias(5)
+		maxTeias(6)
 	{
 		configurarFundo(10);
-		criarInimigos();
 		criarObstaculos();
+		criarInimigos();
 	}
 	Cidade_Abandonada::~Cidade_Abandonada()
 	{
@@ -40,27 +40,44 @@ namespace Fases
 
 	void Cidade_Abandonada::criarTeias()
 	{
-		const int MIN_TEIAS = 3;
+		const int MIN_TEIAS = 4;
+		const int QTD_POS = 5;
 		const int NUM_TEIAS = MIN_TEIAS + rand() % (maxTeias - MIN_TEIAS + 1);
-		const float POS_X[5] = {420, 640, 1020, 780, 900};
+		float posX[QTD_POS] = { 350.f, 625.f, 900.f, 1175.f, 1450.f };
 
 		vector<Plataforma*> platsLivres = plataformas;
 
-		for (int i = 0; i < NUM_TEIAS; i++)
+		// Embaralha a ordem do vetor para variar as posições sorteadas no chão
+		for (int i = QTD_POS - 1; i > 0; i--)
+		{
+			int j = rand() % (i + 1);
+			float temp = posX[i];
+			posX[i] = posX[j];
+			posX[j] = temp;
+		}
+
+		// Garante 1 teia sempre em frente à porta
+		Teia* pTeiaPorta = new Teia();
+		pTeiaPorta->setPosicao(porta.getPosition().x - pTeiaPorta->getLado(), PISO - pTeiaPorta->getLado());
+		lista_ents.incluir(pTeiaPorta);
+		GC.incluirObstaculo(pTeiaPorta);
+
+		for (int i = 0; i < NUM_TEIAS - 1; i++) //-1 por causa da teia ao lado da porta
 		{
 			Teia* pTeia = new Teia();
 			float tamTeia = pTeia->getLado();
 			if (!platsLivres.empty() && rand() % 2 == 0)
 			{
-				int idx = rand() % platsLivres.size();
-				Plataforma* pPlat = platsLivres[idx];
-				platsLivres.erase(platsLivres.begin() + idx);
+				int indice = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[indice];
+				platsLivres.erase(platsLivres.begin() + indice);
 
 				pTeia->setPlataforma(pPlat);
 				pTeia->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamTeia) / 2.f), pPlat->getY() - tamTeia); //Deixa no meio da plataforma
 			}
 			else
-				pTeia->setPosicao(POS_X[i],Constantes::PISO - tamTeia);
+				pTeia->setPosicao(posX[i], PISO - tamTeia);
+
 			lista_ents.incluir(pTeia);
 			GC.incluirObstaculo(pTeia);
 		}
@@ -69,15 +86,36 @@ namespace Fases
 	void Cidade_Abandonada::criarLobos()
 	{
 		const int MIN_LOBOS = 3;
+		const int QTD_POS = 5;
 		const int NUM_LOBOS = MIN_LOBOS + rand() % (maxLobos - MIN_LOBOS + 1);
-		const float POS_X[5] = {500, 740, 1150, 680, 850};
-	
+		float posX[QTD_POS] = { 450.f, 725.f, 1000.f, 1275.f, 1550.f };
+
+		vector<Plataforma*> platsLivres = plataformas;
+
+		// Embaralha a ordem do vetor para variar as posições sorteadas no chão
+		for (int i = QTD_POS - 1; i > 0; i--)
+		{
+			int j = rand() % (i + 1);
+			float temp = posX[i];
+			posX[i] = posX[j];
+			posX[j] = temp;
+		}
 
 		for (int i = 0; i < NUM_LOBOS; i++)
 		{
-		
 			Lobo* pLobo = new Lobo();
-			pLobo->setPosicao(POS_X[i], Constantes::PISO - 80);
+			sf::Vector2f tamLobo = pLobo->getCorpo().getSize();
+			if (!platsLivres.empty() && rand() % 2 == 0)
+			{
+				int indice = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[indice];
+				platsLivres.erase(platsLivres.begin() + indice);
+
+				pLobo->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamLobo.x) / 2.f), pPlat->getY() - tamLobo.y); // Lobo nasce no meio da plataforma
+			}
+			else
+				pLobo->setPosicao(posX[i], PISO - tamLobo.y);
+
 			pLobo->setJogador1(pJog1);
 			pLobo->setJogador2(pJog2);
 			lista_ents.incluir(pLobo);

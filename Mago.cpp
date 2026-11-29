@@ -21,7 +21,7 @@ namespace Entidades
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex)
 			{
-				float escala = 0.03f;
+				float escala = 0.045f;
 				sprite.setScale(escala, escala);
 				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 			}
@@ -52,7 +52,10 @@ namespace Entidades
 		void Mago::danificar(Jogador* p)
 		{
 			if (p)
-				p->operator-=(nivelMaldade);
+			{
+				if (!p->emInvulnerabilidade())
+					p->operator-=(nivelMaldade);
+			}
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Mago::danificar()" << endl;
 		}

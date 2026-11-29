@@ -4,7 +4,7 @@ namespace Entidades
 {
 	namespace Obstaculos
 	{
-		const float Teia::lado = 40.0f;
+		const float Teia::lado = 60.0f;
 
 		Teia::Teia(bool atv, bool sol) :
 			Obstaculo(atv, sol),
@@ -33,7 +33,7 @@ namespace Entidades
 		void Teia::executar()
 		{
 			aplicarGravidade();
-			velocidade.y -= gravidade;
+			resistirGravidade();
 			y += velocidade.y;
 			x += velocidade.x;
 
@@ -80,15 +80,9 @@ namespace Entidades
 				float recuoX = vel.x * (1.0f - fatorH);
 				float novoX = pJ->getX() - recuoX;
 				float novoY = pJ->getY();
+				pJ->setVelocidadeX(vel.x * fatorH);
 
-				if (vel.y < 0.f)
-				{
-					float recuoY = vel.y * (1.0f - fatorV);
-					novoY -= recuoY;
-					pJ->setVelocidadeY(vel.y * fatorV);
-				}
-
-				else if (vel.y > 0.f)
+				if (vel.y != 0.f)
 				{
 					float recuoY = vel.y * (1.0f - fatorV);
 					novoY -= recuoY;

@@ -5,7 +5,7 @@ namespace Entidades
 	namespace Obstaculos
 	{
 		const float Plataforma::altura = 30.0f;
-		const float Plataforma::comprimento = 200.0f;
+		const float Plataforma::comprimento = 250.0f;
 
 		Plataforma::Plataforma(bool atv, bool sol) :
 			Obstaculo(atv, sol),
@@ -32,7 +32,7 @@ namespace Entidades
 		void Plataforma::executar()
 		{
 			aplicarGravidade();
-			velocidade.y -= gravidade;
+			resistirGravidade();
 
 			if (flutuacao > 0.f)
 			{

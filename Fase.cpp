@@ -1,17 +1,16 @@
 #include "Fase.h"
-#include "Constantes_Tamanho.h"
 #include <cstddef>
 
 namespace Fases
 {
 	Fase::Fase() :
-		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(6), terminou(0)
+		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(7), terminou(0)
 	{
 		plataformas.clear();
 		criarCenario();
 	}
 		Fase::Fase(Jogador* jogador, Jogador* jogador2) :
-		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(6), terminou(0)
+		lista_ents(), Ente(), GC(), pJog1(jogador), pJog2(jogador2), maxCaveiras(5), maxPlataformas(7), terminou(0)
 	{
 		plataformas.clear();
 		criarCenario();
@@ -90,16 +89,39 @@ namespace Fases
 
 	void Fase::criarCaveiras()
 	{
-
 		const int MIN_CAVEIRAS = 3;
+		const int QTD_POS = 5;
 		int NUM_CAVEIRAS = MIN_CAVEIRAS + rand() % (maxCaveiras - MIN_CAVEIRAS + 1);
-		const float POS_X[5] = {490, 700, 1060 , 860, 580};
+		float posX[QTD_POS] = { 400.f, 640.f, 880.f, 1120.f, 1360.f };
+
+		vector<Plataforma*> platsLivres = plataformas;
+
+		// Embaralha a ordem do vetor para variar as posições sorteadas no chão
+		for (int i = QTD_POS - 1; i > 0; i--)
+		{
+			int j = rand() % (i + 1);
+			float temp = posX[i];
+			posX[i] = posX[j];
+			posX[j] = temp;
+		}
 	
 		for ( int i = 0; i < NUM_CAVEIRAS; i++)
-		{
-			
+		{	
 			Caveira* pCaveira = new Caveira();
-			pCaveira->setPosicao(POS_X[i], Constantes::PISO - 80);
+			sf::Vector2f tamCaveira = pCaveira->getCorpo().getSize();
+
+			if (!platsLivres.empty() && rand() % 2 == 0)
+			{
+				int indice = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[indice];
+				platsLivres.erase(platsLivres.begin() + indice);
+
+				pCaveira->setPosicao(pPlat->getX() - (tamCaveira.x / 2.f), pPlat->getY() - tamCaveira.y); //Garante que a caveira spawne na esquerda da plataforma
+				pCaveira->setDistPatrulha(pPlat->getComprimento()); //Caveiras que spawnam em plataforma percorrem ela por inteiro.
+			}
+			else
+				pCaveira->setPosicao(posX[i], PISO - tamCaveira.y);
+
 			GC.incluirInimigo(pCaveira);
 			lista_ents.incluir(pCaveira);
 		}
@@ -107,17 +129,80 @@ namespace Fases
 
 	void Fase::criarPlataformas()
 	{
-		const int MIN_PLATAFORMAS = 3;
-		int NUM_PLATAFORMAS = MIN_PLATAFORMAS + rand() % (maxPlataformas - MIN_PLATAFORMAS + 1);
-		const float POS_X[6] = {400, 700, 1000, 550, 850, 700};
-		const float POS_Y[6] = {450, 450, 450, 350, 350, 250};
-		for (int i = 0; i < NUM_PLATAFORMAS; i++)
+		const float ALTURA_DEGRAU = 220.f;
+		const int MIN_NIVEL1 = 3;
+		const int MAX_NIVEL1 = 4;
+		const int MAX_NIVEL2 = 3;
+		const int MAX_NIVEL3 = 2;
+
+		// Nível 1: garante 3 plataformas
+		float posNivel1[MAX_NIVEL1] = { 154.f, 608.f, 1062.f, 1516.f };
+		const float Y_NIVEL1 = PISO - ALTURA_DEGRAU;
+
+		for (int i = MAX_NIVEL1 - 1; i > 0; i--)
+		{
+			//embaralha a ordem do vetor, garantindo que caso apenas 3 plataformas sejam criadas, a plataforma que não será criada seja aleatória.
+			int j = rand() % (i + 1);
+			float temp = posNivel1[i];
+			posNivel1[i] = posNivel1[j];
+			posNivel1[j] = temp;
+		}
+
+		int qtdNivel1 = MIN_NIVEL1 + (rand() % 2);
+		for (int i = 0; i < qtdNivel1 && static_cast<int>(plataformas.size()) < maxPlataformas; i++)
 		{
 			Plataforma* pPlat = new Plataforma();
-			pPlat->setPosicao(POS_X[i], POS_Y[i]);
+			pPlat->setPosicao(posNivel1[i], Y_NIVEL1);
 			lista_ents.incluir(pPlat);
 			GC.incluirObstaculo(pPlat);
 			plataformas.push_back(pPlat);
+		}
+
+		// Nível 2 (meio): sorteia de 0 a 3 plataformas; se nascer alguma, a primeira é sempre a do meio
+		float posNivel2[MAX_NIVEL2] = { 835.f, 381.f, 1289.f };
+		const float Y_NIVEL2 = PISO - (ALTURA_DEGRAU * 2.f);
+		bool nivel2Criado = false;
+
+		if (rand() % 2)
+		{
+			//mesma coisa do nivel 1, aleatoriedade entre qual plataforma (entre a da esquerda e da direita) não sera criada caso apenas 2 sejam
+			float temp = posNivel2[1];
+			posNivel2[1] = posNivel2[2];
+			posNivel2[2] = temp;
+		}
+
+		int qtdNivel2 = rand() % 4;
+
+		if (qtdNivel2)
+			nivel2Criado = true;
+
+		for (int i = 0; i < qtdNivel2 && static_cast<int>(plataformas.size()) < maxPlataformas; i++)
+		{
+			Plataforma* pPlat = new Plataforma();
+			pPlat->setPosicao(posNivel2[i], Y_NIVEL2);
+			lista_ents.incluir(pPlat);
+			GC.incluirObstaculo(pPlat);
+			plataformas.push_back(pPlat);
+		}
+
+		// Nível 3 (topo): chance de nascer até 2 plataformas (somente se houver alguma no nível 2)
+		if (nivel2Criado)
+		{
+			const float POS_X_NIVEL3[MAX_NIVEL3] = { 608.f, 1062.f };
+			const float Y_NIVEL3 = PISO - (ALTURA_DEGRAU * 3.f);
+
+			for (int i = 0; i < MAX_NIVEL3 && static_cast<int>(plataformas.size()) < maxPlataformas; i++)
+			{
+
+				if (rand() % 2)
+				{
+					Plataforma* pPlat = new Plataforma();
+					pPlat->setPosicao(POS_X_NIVEL3[i], Y_NIVEL3);
+					lista_ents.incluir(pPlat);
+					GC.incluirObstaculo(pPlat);
+					plataformas.push_back(pPlat);
+				}
+			}
 		}
 	}
 
@@ -127,8 +212,8 @@ namespace Fases
 		configurarFundo(10);
 		
 
-		chao.setSize(sf::Vector2f(Constantes::LARGURA_J,Constantes::ALTURA_J - Constantes::PISO));
-		chao.setPosition(0, Constantes::PISO);
+		chao.setSize(sf::Vector2f(LARGURA_J,ALTURA_J - PISO));
+		chao.setPosition(0, PISO);
 		chao.setFillColor(sf::Color::White);
 
 		if (pGG)
@@ -147,7 +232,7 @@ namespace Fases
 		const float MARGEM_PORTA = 20;
 
 		porta.setSize(sf::Vector2f(LARGURA_PORTA, ALTURA_PORTA));
-		porta.setPosition(Constantes::LARGURA_J - MARGEM_PORTA - LARGURA_PORTA,Constantes::PISO - ALTURA_PORTA);
+		porta.setPosition(LARGURA_J - MARGEM_PORTA - LARGURA_PORTA, PISO - ALTURA_PORTA);
 		porta.setFillColor(sf::Color::White);
 
 		if (pGG)
@@ -171,8 +256,8 @@ namespace Fases
 				sf::Vector2u tamTex = pTexFundo->getSize();
 				if (tamTex.x > 0 && tamTex.y > 0)
 				{
-					float escalaX = Constantes::LARGURA_J / static_cast<float>(tamTex.x);
-					float escalaY = Constantes::PISO / static_cast<float>(tamTex.y);
+					float escalaX = LARGURA_J / static_cast<float>(tamTex.x);
+					float escalaY = PISO / static_cast<float>(tamTex.y);
 					fundo.setScale(escalaX, escalaY);
 				}
 				fundo.setPosition(0.f, 0.f);

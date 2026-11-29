@@ -16,6 +16,7 @@ namespace Entidades
             bool atacando;
             int cooldownAtaque;
             int tempoKnockback;
+            int tempoInvulneravel;
             const int maxVidas;
             sf::RectangleShape areaAtaque;
             sf::Keyboard::Key teclaEsq;
@@ -42,6 +43,7 @@ namespace Entidades
             void atacar();
             void aplicarKnockback(float vx, float vy);
             const bool emKnockback() const;
+            const bool emInvulnerabilidade() const;
 
             void operator+=(int valor);
         };

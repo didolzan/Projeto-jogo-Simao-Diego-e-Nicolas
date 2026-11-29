@@ -200,10 +200,10 @@ namespace Gerenciadores
                         else
                             pJog->setPosicao(pJog->getX(), pJog->getY() + sobreposicaoY);
                     }
-                    if (!pJog->emKnockback())
+                    if (!pJog->emInvulnerabilidade())
                     {
                         float dirX = (dist_x < 0.f) ? -1.f : 1.f;
-                        pJog->aplicarKnockback(dirX * 9.f, -7.f);
+                        pJog->aplicarKnockback(dirX * 12.f, -10.f);
 
                         pInim->danificar(pJog);
                     }
@@ -344,8 +344,8 @@ namespace Gerenciadores
                 //Colisão com laterais
                 if (pJog->getX() < 0.f)
                     pJog->setPosicao(0.f, pJog->getY());
-                else if (pJog->getX() + tamJog.x > Constantes::LARGURA_J)
-                    pJog->setPosicao(Constantes::LARGURA_J - tamJog.x, pJog->getY());
+                else if (pJog->getX() + tamJog.x > LARGURA_J)
+                    pJog->setPosicao(LARGURA_J - tamJog.x, pJog->getY());
             }
         }
     }
@@ -376,8 +376,8 @@ namespace Gerenciadores
                 //Colisão com laterais
                 if (pInim->getX() < 0.f)
                     pInim->setPosicao(0.f, pInim->getY());
-                else if (pInim->getX() + tamInim.x > Constantes::LARGURA_J)
-                    pInim->setPosicao(Constantes::LARGURA_J - tamInim.x, pInim->getY());
+                else if (pInim->getX() + tamInim.x > LARGURA_J)
+                    pInim->setPosicao(LARGURA_J - tamInim.x, pInim->getY());
             }
         }
 

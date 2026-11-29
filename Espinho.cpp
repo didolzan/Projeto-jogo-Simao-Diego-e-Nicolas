@@ -13,7 +13,7 @@ namespace Entidades
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 			{
-				float escala = 0.9f;
+				float escala = 1.4f;
 				sprite.setScale(escala, escala);
 				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 			}
@@ -52,7 +52,7 @@ namespace Entidades
 		{
 			if (pJ)
 			{
-				if (!pJ->emKnockback())
+				if (!pJ->emInvulnerabilidade())
 				{
 					sf::Vector2f tamJog = pJ->getCorpo().getSize();
 					sf::Vector2f tamEsp = corpo.getSize();
@@ -63,8 +63,7 @@ namespace Entidades
 
 					pJ->aplicarKnockback(dirX * 9.f * multKnockback, -7.f * multKnockback);
 
-					if (danoso)
-						pJ->operator-=(danosidade);
+					danificar(pJ, danosidade);
 
 					if (pJ->getNumVidas() <= 0)
 						cout << "Jogador morreu!" << endl;

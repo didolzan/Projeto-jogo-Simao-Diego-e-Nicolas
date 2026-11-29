@@ -4,7 +4,7 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		const float Lobo::raioDeteccao = 300.0f;
+		const float Lobo::raioDeteccao = 400.0f;
 
 		Lobo::Lobo( bool atv, int vida,  int mal, int val) :
 			Inimigo(atv, vida, mal, val),
@@ -49,11 +49,14 @@ namespace Entidades
 		{
 			if (p)
 			{
-				int dano = nivelMaldade;
-				if (emInvestida)
-					dano += 1;
+				if (!p->emInvulnerabilidade())
+				{
+					int dano = nivelMaldade;
+					if (emInvestida)
+						dano += 1;
 
-				p->operator-=(dano);
+					p->operator-=(dano);
+				}
 			}
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Lobo::danificar()" << endl;

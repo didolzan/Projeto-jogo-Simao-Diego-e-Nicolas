@@ -25,6 +25,7 @@ namespace Entidades
 
         virtual void salvarDataBuffer();
         void aplicarGravidade();
+        void resistirGravidade();
 
     public:
         Entidade(bool atv = false);

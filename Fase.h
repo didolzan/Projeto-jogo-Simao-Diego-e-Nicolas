@@ -11,7 +11,9 @@
 #include "Espinho.h"
 #include "Mago.h"
 #include "Magia.h"
+#include "Constantes_Tamanho.h"
 
+using namespace Constantes;
 using namespace std;
 using namespace Gerenciadores;
 using namespace Entidades::Personagens;

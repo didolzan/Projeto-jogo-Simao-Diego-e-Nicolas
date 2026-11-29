@@ -6,17 +6,17 @@ namespace Fases
 	Masmorra::Masmorra() :
 		Fase(),
 		maxMagos(5),
-		maxEspinhos(5)
+		maxEspinhos(6)
 	{
 		configurarFundo(11);
-		criarInimigos();
 		criarObstaculos();
+		criarInimigos();
 	}
 
 	Masmorra::Masmorra(Jogador* jogador, Jogador* jogador2) :
 		Fase(jogador, jogador2),
 		maxMagos(5),
-		maxEspinhos(5)
+		maxEspinhos(6)
 	{
 		configurarFundo(11);
 		criarObstaculos();
@@ -42,13 +42,36 @@ namespace Fases
 	void Masmorra::criarMagos()
 	{
 		const int MIN_MAGOS = 3;
+		const int QTD_POS = 5;
 		const int NUM_MAGOS = MIN_MAGOS + rand() % (maxMagos - MIN_MAGOS + 1);
-		const float POS_X[5] = { 520.f, 760.f, 980.f, 640.f, 1120.f };
+		float posX[QTD_POS] = { 450.f, 725.f, 1000.f, 1275.f, 1550.f };
+
+		vector<Plataforma*> platsLivres = plataformas;
+
+		// Embaralha a ordem do vetor para variar as posições sorteadas no chão
+		for (int i = QTD_POS - 1; i > 0; i--)
+		{
+			int j = rand() % (i + 1);
+			float temp = posX[i];
+			posX[i] = posX[j];
+			posX[j] = temp;
+		}
 
 		for (int i = 0; i < NUM_MAGOS; i++)
 		{
 			Mago* pMago = new Mago();
-			pMago->setPosicao(POS_X[i], Constantes::PISO - 100);
+			sf::Vector2f tamMago = pMago->getCorpo().getSize();
+			if (!platsLivres.empty() && rand() % 2 == 0)
+			{
+				int indice = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[indice];
+				platsLivres.erase(platsLivres.begin() + indice);
+
+				pMago->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamMago.x) / 2.f), pPlat->getY() - tamMago.y); // Mago nasce no meio da plataforma
+			}
+			else
+				pMago->setPosicao(posX[i], PISO - 100);
+
 			pMago->setJogador1(pJog1);
 			pMago->setJogador2(pJog2);
 			pMago->setFase(this);
@@ -60,27 +83,46 @@ namespace Fases
 
 	void Masmorra::criarEspinhos()
 	{
-		const int MIN_ESPINHOS = 3;
+		const int MIN_ESPINHOS = 4;
+		const int QTD_POS = 5;
 		const int NUM_ESPINHOS = MIN_ESPINHOS + rand() % (maxEspinhos - MIN_ESPINHOS + 1);
-		const float POS_X[5] = { 380.f, 560.f, 750.f, 940.f, 1120.f };
+		float posX[QTD_POS] = { 350.f, 625.f, 900.f, 1175.f, 1450.f };
 
 		vector<Plataforma*> platsLivres = plataformas;
 
-		for (int i = 0; i < NUM_ESPINHOS; i++)
+		// Embaralha a ordem do vetor para variar as posições sorteadas no chão
+		for (int i = QTD_POS - 1; i > 0; i--)
+		{
+			int j = rand() % (i + 1);
+			float temp = posX[i];
+			posX[i] = posX[j];
+			posX[j] = temp;
+		}
+
+		//Garante 1 espinho sempre ao lado da porta
+		Espinho * pEspPorta = new Espinho();
+		sf::Vector2f tamEspPorta = pEspPorta->getCorpo().getSize();
+		pEspPorta->setPosicao(porta.getPosition().x - tamEspPorta.x, PISO - tamEspPorta.y);
+		lista_ents.incluir(pEspPorta);
+		GC.incluirObstaculo(pEspPorta);
+
+		for (int i = 0; i < NUM_ESPINHOS - 1; i++) // -1 por causa do espinho ao lado da porta
 		{
 			Espinho* pEsp = new Espinho();
 			sf::Vector2f tamEsp = pEsp->getCorpo().getSize();
+
 			if (!platsLivres.empty() && rand() % 2 == 0)
 			{
-				int idx = rand() % platsLivres.size();
-				Plataforma* pPlat = platsLivres[idx];
-				platsLivres.erase(platsLivres.begin() + idx);
+				int indice = rand() % platsLivres.size();
+				Plataforma* pPlat = platsLivres[indice];
+				platsLivres.erase(platsLivres.begin() + indice);
 
 				pEsp->setPlataforma(pPlat);
 				pEsp->setPosicao(pPlat->getX() + ((pPlat->getComprimento() - tamEsp.x) / 2.f), pPlat->getY() - tamEsp.y); //Deixa no meio da plataforma
 			}
 			else
-				pEsp->setPosicao(POS_X[i], Constantes::PISO - tamEsp.y);
+				pEsp->setPosicao(posX[i], PISO - tamEsp.y);
+
 			lista_ents.incluir(pEsp);
 			GC.incluirObstaculo(pEsp);
 		}

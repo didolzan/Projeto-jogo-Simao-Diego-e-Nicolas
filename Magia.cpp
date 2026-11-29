@@ -11,7 +11,7 @@ namespace Entidades
 		const sf::Texture* pTex = sprite.getTexture();
 		if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 		{
-			float escala = 0.3f;
+			float escala = 0.45f;
 			sprite.setScale(escala, escala);
 			corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 		}
@@ -28,7 +28,7 @@ namespace Entidades
 	void Magia::executar()
 	{
 		aplicarGravidade();
-		velocidade.y -= gravidade;
+		resistirGravidade();
 
 		x += velocidade.x;
 		y += velocidade.y;
@@ -53,7 +53,7 @@ namespace Entidades
 	{
 		if (pJ)
 		{
-			if (!pJ->emKnockback())
+			if (!pJ->emInvulnerabilidade())
 			{
 				sf::Vector2f tamJog = pJ->getCorpo().getSize();
 				sf::Vector2f tamMag = corpo.getSize();
@@ -77,7 +77,7 @@ namespace Entidades
 
 	void Magia::setDano(int d)
 	{
-		dano = (d > 0) ? d : 1;
+		dano = d;
 	}
 
 	const int Magia::getDano() const

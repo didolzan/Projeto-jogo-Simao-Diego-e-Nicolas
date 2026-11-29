@@ -14,6 +14,7 @@ namespace Entidades
 			atacando(false),
             cooldownAtaque(25),
 			tempoKnockback(0),
+            tempoInvulneravel(0),
             maxVidas(vida),
             teclaEsq(sf::Keyboard::A),
             teclaDir(sf::Keyboard::D),
@@ -21,16 +22,16 @@ namespace Entidades
             teclaAtacar(sf::Keyboard::Space)
         {
             carregarTextura(1);
-            velocidadesMaximas = sf::Vector2f(5.5f, 15.f);
+            velocidadesMaximas = sf::Vector2f(6.f, 15.f);
 
             const sf::Texture* pTex = sprite.getTexture();
             if (pTex) 
             {
-                float escala = 2.0f; 
+                float escala = 3.0f; 
                 sprite.setScale(escala, escala);
                 corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
             }
-            areaAtaque.setSize(sf::Vector2f(90.f, corpo.getSize().y));
+            areaAtaque.setSize(sf::Vector2f(100.f, corpo.getSize().y));
         }
 
         Jogador::~Jogador() 
@@ -108,7 +109,7 @@ namespace Entidades
                 velocidade.x = velocidadesMaximas.x;
             if (sf::Keyboard::isKeyPressed(teclaPular) && noChao) 
             {
-                velocidade.y = -18.f;
+                velocidade.y = -22.f;
                 noChao = false;
             }
             
@@ -147,6 +148,18 @@ namespace Entidades
 
         void Jogador::executar() 
         {
+            if (tempoInvulneravel > 0)
+            {
+                tempoInvulneravel--;
+                sf::Color cor = sprite.getColor();
+                cor.a = (tempoInvulneravel % 6 < 3) ? 100 : 255;
+                sprite.setColor(cor);
+            }
+            else
+            {
+                sprite.setColor(sf::Color::White);
+            }
+
             mover();
             atacar();
             aplicarGravidade();
@@ -179,11 +192,17 @@ namespace Entidades
             velocidade.y = vy;
             noChao = false;
             tempoKnockback = 18;
+            tempoInvulneravel = 45;
         }
 
         const bool Jogador::emKnockback() const
         {
             return (tempoKnockback > 0);
+        }
+
+        const bool Jogador::emInvulnerabilidade() const
+        {
+            return (tempoInvulneravel > 0);
         }
 
         void Jogador::operator+=(int valor) 

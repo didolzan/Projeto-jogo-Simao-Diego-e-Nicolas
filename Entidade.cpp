@@ -35,6 +35,10 @@ namespace Entidades
             velocidade.y = velocidadesMaximas.y;
         }
     }
+    void Entidade::resistirGravidade()
+    {
+        velocidade.y -= gravidade;
+    }
 
     const float Entidade::getX() const 
     {

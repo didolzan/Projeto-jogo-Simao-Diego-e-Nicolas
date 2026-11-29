@@ -16,7 +16,9 @@ namespace Entidades
             const sf::Texture* pTex = sprite.getTexture();
             if (pTex)
             {
-                corpo.setSize(sf::Vector2f(pTex->getSize().x, pTex->getSize().y));
+                float escala = 1.5f;
+                sprite.setScale(escala, escala);
+                corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
             }
             velocidadesMaximas = sf::Vector2f(2.f, 15.f);
             velocidade.x = velocidadesMaximas.x;
@@ -49,7 +51,12 @@ namespace Entidades
         void Caveira::danificar(Jogador* p)
         {
             if (p)
-			p->operator-=(nivelMaldade);
+            {
+                if (!p->emInvulnerabilidade())
+                    p->operator-=(nivelMaldade);
+            }
+            else
+                cout << "Ponteiro nulo para jogador em Caveira danificar." << endl;
         }
 
         void Caveira::mover()
