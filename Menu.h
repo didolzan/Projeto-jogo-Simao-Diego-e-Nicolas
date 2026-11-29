@@ -11,7 +11,6 @@ class Menu : public Ente
 private:
 	std::vector<sf::Text> opcoes;
 	std::vector<sf::Text> textos;
-	sf::Font fonte;
 	Jogo* pJog;
 	const float ESPACAMENTO;
 	const int TAMANHO_OPCAO;

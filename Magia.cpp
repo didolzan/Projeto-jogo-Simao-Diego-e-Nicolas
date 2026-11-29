@@ -5,7 +5,7 @@ namespace Entidades
 	Magia::Magia(bool atv) :
 		Entidade(atv),
 		dano(1),
-		velocidadeBase(3.5f)
+		velocidadeBase(((rand() % 11) + 20) / 10.f)
 	{
 		carregarTextura(9);
 		const sf::Texture* pTex = sprite.getTexture();
@@ -64,9 +64,6 @@ namespace Entidades
 				else 
 					pJ->aplicarKnockback(9.f, -7.f);
 				pJ->operator-=(dano);
-
-				if (pJ->getNumVidas() <= 0)
-					cout << "Jogador morreu!" << endl;
 			}
 		}
 		else

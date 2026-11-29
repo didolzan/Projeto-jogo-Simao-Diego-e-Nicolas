@@ -24,7 +24,7 @@ namespace Entidades
             sf::Keyboard::Key teclaPular;
             sf::Keyboard::Key teclaAtacar;
         public:
-            Jogador(bool atv = true, int vida = 10);
+            Jogador(bool atv = true, int vida = 20);
             ~Jogador();
 
             void setPoder(int pod);

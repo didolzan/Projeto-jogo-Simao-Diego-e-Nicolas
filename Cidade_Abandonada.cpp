@@ -91,7 +91,7 @@ namespace Fases
 		const int MIN_LOBOS = 3;
 		const int QTD_POS = 5;
 		const int NUM_LOBOS = MIN_LOBOS + rand() % (maxLobos - MIN_LOBOS + 1);
-		float posX[QTD_POS] = { 450.f, 725.f, 1000.f, 1275.f, 1550.f };
+		float posX[QTD_POS] = { 650.f, 875.f, 1100.f, 1325.f, 1550.f };
 
 		vector<Plataforma*> platsLivres = plataformas;
 

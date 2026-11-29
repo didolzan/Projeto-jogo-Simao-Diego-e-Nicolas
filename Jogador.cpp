@@ -10,7 +10,7 @@ namespace Entidades
         Jogador::Jogador(bool atv, int vida) :
             Personagem(atv, vida),
             pontos(0),
-            poder(10),
+            poder(1),
 			atacando(false),
             cooldownAtaque(25),
 			tempoKnockback(0),
@@ -27,7 +27,7 @@ namespace Entidades
             const sf::Texture* pTex = sprite.getTexture();
             if (pTex) 
             {
-                float escala = 3.0f; 
+                float escala = 2.5f; 
                 sprite.setScale(escala, escala);
                 corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
             }
@@ -113,21 +113,7 @@ namespace Entidades
                 noChao = false;
             }
             
-            // Espelha o sprite horizontalmente conforme a direção do movimento
-            sf::Vector2f escalaAtual = sprite.getScale();
-            float absEscalaX = abs(escalaAtual.x);
-            float larguraLocal = sprite.getLocalBounds().width;
-
-            if (velocidade.x > 0.f) 
-            {
-                sprite.setOrigin(0.f, 0.f);
-                sprite.setScale(absEscalaX, escalaAtual.y);
-            }
-            else if (velocidade.x < 0.f) 
-            {
-                sprite.setOrigin(larguraLocal, 0.f);
-                sprite.setScale(-absEscalaX, escalaAtual.y);
-            }
+            atualizarDirecaoSprite();
         }
 
         void Jogador::atacar() 
@@ -192,7 +178,7 @@ namespace Entidades
             velocidade.y = vy;
             noChao = false;
             tempoKnockback = 18;
-            tempoInvulneravel = 45;
+            tempoInvulneravel = 60;
         }
 
         const bool Jogador::emKnockback() const

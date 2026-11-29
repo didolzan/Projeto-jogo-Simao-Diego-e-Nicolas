@@ -5,7 +5,7 @@ namespace Entidades
 	namespace Obstaculos
 	{
 		const float Plataforma::altura = 30.0f;
-		const float Plataforma::comprimento = 250.0f;
+		const float Plataforma::comprimento = 280.0f;
 
 		Plataforma::Plataforma(bool atv, bool sol, float flut, float dist) :
 			Obstaculo(atv, sol),

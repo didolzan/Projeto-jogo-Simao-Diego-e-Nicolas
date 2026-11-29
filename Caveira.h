@@ -15,7 +15,7 @@ namespace Entidades
             float distPercorrida;
 
         public:
-            Caveira(bool atv = true, int vida = 1, int mal = 1, int val = 1);
+            Caveira(bool atv = true, int vida = 1, int mal = 0, int val = 0);
             ~Caveira();
 
             void executar();

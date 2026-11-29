@@ -161,9 +161,9 @@ namespace Gerenciadores
                     pInim->operator-=(pJog->getPoder());
 
                     if (pJog->getAreaAtaque().getPosition().x >= pJog->getX())
-                        pInim->setPosicao(pInim->getX() + 20.f, pInim->getY());
+                        pInim->setPosicao(pInim->getX() + 50.f, pInim->getY());
                     else
-                        pInim->setPosicao(pInim->getX() - 20.f, pInim->getY());
+                        pInim->setPosicao(pInim->getX() - 50.f, pInim->getY());
 
                     if (pInim->getNumVidas() <= 0)
                     {
@@ -202,10 +202,10 @@ namespace Gerenciadores
                     }
                     if (!pJog->emInvulnerabilidade())
                     {
+                        pInim->danificar(pJog);
+
                         float dirX = (dist_x < 0.f) ? -1.f : 1.f;
                         pJog->aplicarKnockback(dirX * 12.f, -10.f);
-
-                        pInim->danificar(pJog);
                     }
                     if (pJog->getNumVidas() <= 0)
                         cout << "Jogador morreu!" << endl;

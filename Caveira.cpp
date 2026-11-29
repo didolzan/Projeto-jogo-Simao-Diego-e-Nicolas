@@ -8,7 +8,7 @@ namespace Entidades
     namespace Personagens
     {
         Caveira::Caveira(bool atv, int vida, int mal, int val) :
-            Inimigo(atv, vida, mal, val),
+            Inimigo(atv, vida, (mal > 0 ? mal : (rand() % 2) + 1), val),
             distPatrulha(((rand() % 250) + 150) / 1.f),
             distPercorrida(0.f)
         {
@@ -20,7 +20,7 @@ namespace Entidades
                 sprite.setScale(escala, escala);
                 corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
             }
-            velocidadesMaximas = sf::Vector2f(2.f, 15.f);
+            velocidadesMaximas = sf::Vector2f(2.f * fatorVelocidade(1), 15.f);
             velocidade.x = velocidadesMaximas.x;
         }
 
@@ -72,20 +72,7 @@ namespace Entidades
                 distPercorrida = 0.f;
             }
 
-            sf::Vector2f escalaAtual = sprite.getScale();
-            float absEscalaX = abs(escalaAtual.x);
-            float larguraLocal = sprite.getLocalBounds().width;
-
-            if (velocidade.x > 0.f)
-            {
-                sprite.setOrigin(0.f, 0.f);
-                sprite.setScale(absEscalaX, escalaAtual.y);
-            }
-            else if (velocidade.x < 0.f)
-            {
-                sprite.setOrigin(larguraLocal, 0.f);
-                sprite.setScale(-absEscalaX, escalaAtual.y);
-            }
+            atualizarDirecaoSprite();
         }
 
         void Caveira::inverterDirecao()

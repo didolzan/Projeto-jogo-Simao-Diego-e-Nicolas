@@ -15,6 +15,7 @@ namespace Gerenciadores
     private:
         sf::RenderWindow* janela;
         map<int, sf::Texture*> mapaTexturas;
+        sf::Font fonte;
 
     public:
         Gerenciador_Grafico();
@@ -29,5 +30,6 @@ namespace Gerenciadores
 
         
         sf::RenderWindow* getJanela();
+        sf::Font* getFonte();
     };
 }

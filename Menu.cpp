@@ -7,7 +7,6 @@
 Menu::Menu(Jogo* pJogo, int est) :
 	opcoes(),
 	textos(),
-	fonte(),
 	pJog(pJogo),
 	opcaoSelec(0),
 	soltouTecla(false),
@@ -18,13 +17,7 @@ Menu::Menu(Jogo* pJogo, int est) :
 {
 	const float ALTURA_BASE = 200;
 	const int NUM_OPCOES = 5;
-	const char* CAMINHO_FONTE = "C:/Windows/Fonts/arial.ttf";
 	const char* TEXTO[NUM_OPCOES] = { "Fase 1 - Cidade Abandonada", "Fase 2 - Masmorra", "Jogadores: 1", "Continuar", "Sair" };
-
-	if (!fonte.loadFromFile(CAMINHO_FONTE))
-	{
-		cout << "ERRO: endereço de fonte incorreto em Menu::Menu()" << endl;
-	}
 
 	if (estado == 0)
 	{
@@ -41,9 +34,15 @@ Menu::~Menu()
 
 sf::Text Menu::montarTexto(const sf::String& conteudo, unsigned int tamanho, float altura)
 {
-	sf::Text texto(conteudo, fonte, tamanho);
-	sf::FloatRect bordas = texto.getLocalBounds();
-	texto.setPosition((Constantes::LARGURA_J - bordas.width) / 2, altura);
+	sf::Text texto;
+	if (pGG && pGG->getFonte())
+	{
+		texto.setFont(*(pGG->getFonte()));
+		texto.setString(conteudo);
+		texto.setCharacterSize(tamanho);
+		sf::FloatRect bordas = texto.getLocalBounds();
+		texto.setPosition((Constantes::LARGURA_J - bordas.width) / 2, altura);
+	}
 	return texto;
 }
 

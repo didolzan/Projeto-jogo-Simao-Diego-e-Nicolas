@@ -27,7 +27,7 @@ namespace Entidades
 			Jogador* pJog2;
 			Fase* pFase;
 		public:
-			Mago(bool atv = true, int vida = 2, int mal = 1, int val = 5, float dist = 0);
+			Mago(bool atv = true, int vida = 0, int mal = 0, int val = 0, float dist = 0);
 			~Mago();
 
 			void executar();
@@ -38,6 +38,8 @@ namespace Entidades
 
 			float calcularDistancia(Jogador* pJ);
 			Jogador* getJogadorMaisProximo();
+
+			void olharParaAlvo();
 
 			void setForca(short int f);
 			void setFase(Fase* pF);

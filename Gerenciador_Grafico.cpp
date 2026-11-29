@@ -6,10 +6,14 @@ namespace Gerenciadores
 {
     Gerenciador_Grafico::Gerenciador_Grafico() :
         janela(new sf::RenderWindow(sf::VideoMode(Constantes::LARGURA_J,Constantes::ALTURA_J), "Reinos e Espadas")),
-        mapaTexturas()
+        mapaTexturas(),
+        fonte()
     {
         if (janela) 
             janela->setFramerateLimit(60);
+
+        if (!fonte.loadFromFile("C:/Windows/Fonts/arial.ttf"))
+            cerr << "Erro ao carregar fonte em Gerenciador_Grafico!" << endl;
     }
 
     Gerenciador_Grafico::~Gerenciador_Grafico() 
@@ -53,9 +57,9 @@ namespace Gerenciadores
     {
         if (janela)
             janela->draw(elemento);
+
         else
             cerr << "Erro: ponteiro para janela nulo em desenharElemento()" << endl;
-        
     }
 
     sf::Texture* Gerenciador_Grafico::carregarTextura(int caminho) 
@@ -118,6 +122,11 @@ namespace Gerenciadores
     sf::RenderWindow* Gerenciador_Grafico::getJanela() 
     {
         return janela;
+    }
+
+    sf::Font* Gerenciador_Grafico::getFonte()
+    {
+        return &fonte;
     }
 }
 

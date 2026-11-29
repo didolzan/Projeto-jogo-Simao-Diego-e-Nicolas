@@ -10,6 +10,7 @@ namespace Entidades
         protected:
             int numVidas;
             bool noChao;
+            sf::Text textoVida;
             void salvarDataBuffer();
 
         public:
@@ -19,6 +20,10 @@ namespace Entidades
             virtual void executar() = 0;
             virtual void salvar() = 0;
             virtual void mover() = 0;
+            virtual void desenhar();
+
+            void atualizarDirecaoSprite();
+            void virarSprite(float dirX);
 
             void setNoChao(bool grounded);
             const bool getNoChao() const;

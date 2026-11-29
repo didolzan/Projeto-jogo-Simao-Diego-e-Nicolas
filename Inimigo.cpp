@@ -6,9 +6,9 @@ namespace Entidades
     namespace Personagens 
     {
         Inimigo::Inimigo(bool atv, int vida, int mal, int val) :
-            Personagem(vida, atv),
+            Personagem(atv, vida),
             nivelMaldade(mal),
-            valor(val)
+            valor(val > 0 ? val : mal)
         {
         }
 
@@ -20,6 +20,16 @@ namespace Entidades
         {
             Personagem::salvarDataBuffer();
             buffer << nivelMaldade << ' ' << valor << ' ';
+        }
+
+        const float Inimigo::fatorVelocidade(int maldadeBase) const
+        {
+            const float BONUS_POR_NIVEL = 0.25f;   // +25% de velocidade por nível acima da base
+
+            float fator = 1.f + BONUS_POR_NIVEL * (nivelMaldade - maldadeBase);
+            if (fator < 1.f)
+                fator = 1.f;   // nunca fica mais lento que a base
+            return fator;
         }
 
         void Inimigo::perseguir(Jogador* pJ) 

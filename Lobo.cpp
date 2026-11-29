@@ -4,18 +4,21 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		const float Lobo::raioDeteccao = 400.0f;
+		const float Lobo::raioDeteccao = 500.0f;
 
 		Lobo::Lobo( bool atv, int vida,  int mal, int val, float tam) :
-			Inimigo(atv, vida, mal, val),
+			Inimigo(atv, vida, (mal > 0 ? mal : (rand() % 2) + 3), val),
 			tamanho( tam > 0.f ? tam : ((rand() % 15) + 15) / 10.f),
 			cooldownInvestida(0),
 			emInvestida(false),
 			pJog1(NULL),
 			pJog2(NULL)
 		{
+			if (vida <= 0)
+				setVida(nivelMaldade > 1 ? nivelMaldade - 1 : 1);
+
 			carregarTextura(7);
-			velocidadesMaximas = sf::Vector2f(2.f, 15.f);
+			velocidadesMaximas = sf::Vector2f(2.f * fatorVelocidade(3), 15.f);
 
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex)
@@ -51,7 +54,7 @@ namespace Entidades
 			{
 				if (!p->emInvulnerabilidade())
 				{
-					int dano = nivelMaldade;
+					int dano = nivelMaldade - 1;
 					if (emInvestida)
 						dano += 1;
 
@@ -98,6 +101,8 @@ namespace Entidades
 						velocidade.x = 12.f;
 					else
 						velocidade.x = -12.f;
+
+					atualizarDirecaoSprite();
 				}
 			}
 		}
@@ -110,20 +115,7 @@ namespace Entidades
 			if (pAlvo && calcularDistancia(pAlvo) <= raioDeteccao)
 				perseguir(pAlvo);
 
-			sf::Vector2f escalaAtual = sprite.getScale();
-			float absEscalaX = abs(escalaAtual.x);
-			float larguraLocal = sprite.getLocalBounds().width;
-
-			if (velocidade.x < 0.f)
-			{
-				sprite.setOrigin(0.f, 0.f);
-				sprite.setScale(absEscalaX, escalaAtual.y);
-			}
-			else if (velocidade.x > 0.f)
-			{
-				sprite.setOrigin(larguraLocal, 0.f);
-				sprite.setScale(-absEscalaX, escalaAtual.y);
-			}
+			atualizarDirecaoSprite();
 		}
 
 		float Lobo::calcularDistancia(Jogador* pJ)

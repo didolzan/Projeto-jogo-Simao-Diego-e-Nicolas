@@ -5,18 +5,21 @@ namespace Entidades
 {
 	namespace Personagens
 	{
-		const float Mago::raioDeteccao = 600.0f;
+		const float Mago::raioDeteccao = 800.0f;
 		Mago::Mago(bool atv, int vida, int mal, int val, float dist) :
-			Inimigo(atv, vida, mal, val),
-			forca(2),
+			Inimigo(atv, vida, (mal > 0 ? mal : (rand() % 3) + 5), val),
+			forca(nivelMaldade > 4 ? nivelMaldade - 3 : 1),
 			cooldownMagia(150),
 			distanciaIdeal( dist > 0.f ? dist :((rand() % 200) + 200) / 1.f),
 			pJog1(NULL),
 			pJog2(NULL),
 			pFase(NULL)
 		{
+			if (vida <= 0)
+				setVida(nivelMaldade > 4 ? nivelMaldade - 3 : 1);
+
 			carregarTextura(8);
-			velocidadesMaximas = sf::Vector2f(0.7f, 15.f);
+			velocidadesMaximas = sf::Vector2f(0.7f * fatorVelocidade(5), 15.f);
 
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex)
@@ -38,6 +41,7 @@ namespace Entidades
 		{
 			aplicarGravidade();
 			mover();
+			olharParaAlvo();
 			lancarMagia();
 
 			noChao = false;
@@ -51,10 +55,11 @@ namespace Entidades
 
 		void Mago::danificar(Jogador* p)
 		{
+			const int DANO_CONTATO = 1;
 			if (p)
 			{
 				if (!p->emInvulnerabilidade())
-					p->operator-=(nivelMaldade);
+					p->operator-=(DANO_CONTATO);
 			}
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Mago::danificar()" << endl;
@@ -93,21 +98,6 @@ namespace Entidades
 						velocidade.x = -velocidadesMaximas.x;
 					else
 						velocidade.x = velocidadesMaximas.x;
-				}
-
-				sf::Vector2f escalaAtual = sprite.getScale();
-				float absEscalaX = abs(escalaAtual.x);
-				float larguraLocal = sprite.getLocalBounds().width;
-
-				if (pAlvo->getX() >= x)
-				{
-					sprite.setOrigin(0.f, 0.f);
-					sprite.setScale(absEscalaX, escalaAtual.y);
-				}
-				else
-				{
-					sprite.setOrigin(larguraLocal, 0.f);
-					sprite.setScale(-absEscalaX, escalaAtual.y);
 				}
 			}
 		}
@@ -193,6 +183,18 @@ namespace Entidades
 			}
 
 			return pAlvo;
+		}
+
+		void Mago::olharParaAlvo()
+		{
+			Jogador* pAlvo = getJogadorMaisProximo();
+			if (!pAlvo)
+				return;   // sem jogador vivo, mantém a direção atual
+
+			float centroMagoX = x + corpo.getSize().x / 2.f;
+			float centroAlvoX = pAlvo->getX() + pAlvo->getCorpo().getSize().x / 2.f;
+
+			virarSprite(centroAlvoX - centroMagoX);
 		}
 
 		void Mago::setForca(short int f)

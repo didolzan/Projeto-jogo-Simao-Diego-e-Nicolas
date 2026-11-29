@@ -20,7 +20,7 @@ namespace Entidades
 			Jogador* pJog2;
 
 		public:
-			Lobo(bool atv = true, int vida = 1, int mal = 1, int val = 3, float tam = 0);
+			Lobo(bool atv = true, int vida = 0, int mal = 0, int val = 0, float tam = 0);
 			~Lobo();
 			void executar();
 			void danificar(Jogador* p);

@@ -16,7 +16,7 @@ namespace Entidades
             void salvarDataBuffer();
 
         public:
-            Inimigo(bool atv = false, int vida = 1, int mal = 1, int val = 1);
+            Inimigo(bool atv = false, int vida = 1, int mal = 1, int val = 0);
             virtual ~Inimigo();
             virtual void executar() = 0;
             virtual void danificar(Jogador* p) = 0;
@@ -24,6 +24,7 @@ namespace Entidades
             virtual void mover() = 0;
 
             void perseguir(Jogador* pJ);
+            const float fatorVelocidade(int maldadeBase) const;
 
             void setMaldade(int mal);
 			const int getMaldade() const;

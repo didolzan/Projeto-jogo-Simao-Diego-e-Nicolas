@@ -13,7 +13,7 @@ namespace Entidades
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
 			{
-				float escala = 1.4f;
+				float escala = 1.f;
 				sprite.setScale(escala, escala);
 				corpo.setSize(sf::Vector2f(pTex->getSize().x * escala, pTex->getSize().y * escala));
 			}
@@ -61,9 +61,8 @@ namespace Entidades
 					float dirX = (dist_x < 0.f) ? -1.f : 1.f;
 					float multKnockback = danoso ? 1.5f : 1.f;
 
-					pJ->aplicarKnockback(dirX * 9.f * multKnockback, -7.f * multKnockback);
-
 					danificar(pJ, danosidade);
+					pJ->aplicarKnockback(dirX * 9.f * multKnockback, -7.f * multKnockback);
 
 					if (pJ->getNumVidas() <= 0)
 						cout << "Jogador morreu!" << endl;

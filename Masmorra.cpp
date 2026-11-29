@@ -89,7 +89,7 @@ namespace Fases
 		const int MIN_ESPINHOS = 4;
 		const int QTD_POS = 5;
 		const int NUM_ESPINHOS = MIN_ESPINHOS + rand() % (maxEspinhos - MIN_ESPINHOS + 1);
-		float posX[QTD_POS] = { 350.f, 625.f, 900.f, 1175.f, 1450.f };
+		float posX[QTD_POS] = { 350.f, 625.f, 900.f, 1175.f, 1350.f };
 
 		vector<Plataforma*> platsLivres = plataformas;
 
