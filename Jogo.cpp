@@ -4,6 +4,7 @@
 #include <time.h>
 
 static const char* ARQUIVO_JOGO = "Saves/Jogo.txt"; //salva qual fase e quantos players
+static const char* ARQUIVO_NOMES = "Saves/Nomes.txt"; //salva nomes dos usuários
 
 Jogo::Jogo() :
 	GG(),
@@ -23,6 +24,17 @@ Jogo::Jogo() :
 	nome1("Jogador1"),
 	nome2("Jogador2")
 {
+	ifstream arquivoNomes(ARQUIVO_NOMES);
+	if (arquivoNomes.is_open())
+	{
+		string n1, n2;
+		arquivoNomes >> n1 >> n2;
+		if (!n1.empty())
+			nome1 = n1;
+		if (!n2.empty())
+			nome2 = n2;
+	}
+
 	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
@@ -236,9 +248,10 @@ void Jogo::mudarEstado(int novo_estado)
 		fase_concluida = estado_jogo;
 		if(fase_concluida == 2) // so guarda pontos ao terminar a fase 2
 		{
-			pMenuRanking->adicionarRanking(nome1, pJog1->getPontos());
 			if (numJogadores == 2 && pJog2)
-				pMenuRanking->adicionarRanking(nome2, pJog2->getPontos());
+				pMenuRanking->adicionarRanking(nome1 + " & " + nome2, pJog1->getPontos() + pJog2->getPontos());
+			else
+				pMenuRanking->adicionarRanking(nome1, pJog1->getPontos());
 		}
 		apagarSave(); //apaga save quando ganha
 		delete fase_atual;
@@ -300,6 +313,8 @@ void Jogo::setNome(int jogador, const string& nome)
 		nome1 = nome;
 	else if (jogador == 2)
 		nome2 = nome;
+	ofstream arquivo(ARQUIVO_NOMES, ios::trunc);
+	arquivo << nome1 << ' ' << nome2 << endl;
 }
 
 const string& Jogo::getNome(int jogador) const
