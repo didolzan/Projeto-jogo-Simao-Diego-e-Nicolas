@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#include <stdexcept>
 #include "Gerenciador_Grafico.h"
 #include "Gerenciador_Colisoes.h"
 #include "Ente.h"

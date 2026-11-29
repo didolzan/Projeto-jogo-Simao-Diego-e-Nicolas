@@ -103,9 +103,9 @@ namespace Fases
 				case 1: // Plataforma  
 				{
 					bool danoso, solido;
-					float flutuacao, distPercorrida;
-					ss >> x >> y >> ativo >> velX >> velY >> danoso >> solido >> flutuacao >> distPercorrida;
-					Plataforma* pPlat = new Plataforma(ativo, solido, flutuacao, distPercorrida);
+					float flutuacao, faseOscilacao, freqAngular;
+					ss >> x >> y >> ativo >> velX >> velY >> danoso >> solido >> flutuacao >> faseOscilacao >> freqAngular;;
+					Plataforma* pPlat = new Plataforma(ativo, solido, flutuacao, faseOscilacao, freqAngular);
 					pPlat->setDanoso(danoso);
 					pPlat->setPosicao(x, y);
 					pPlat->setVelocidadeX(velX);
@@ -309,7 +309,7 @@ namespace Fases
 
 	void Fase::criarPlataformas()
 	{
-		const float ALTURA_DEGRAU = 220.f;
+		const float ALTURA_DEGRAU = 200.f;
 		const int MIN_NIVEL1 = 3;
 		const int MAX_NIVEL1 = 4;
 		const int MAX_NIVEL2 = 3;
