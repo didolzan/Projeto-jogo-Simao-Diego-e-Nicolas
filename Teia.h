@@ -18,7 +18,7 @@ namespace Entidades
 			Plataforma* pPlataforma;
 
 		public:
-			Teia(bool atv = true, bool sol = false);
+			Teia(bool atv = true, bool sol = false, float fh = 0, float fv = 0);
 			~Teia();
 			void executar();
 			void salvar();

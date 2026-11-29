@@ -45,7 +45,7 @@ namespace Entidades
 	void Magia::salvar()
 	{
 		salvarDataBuffer();
-		ofstream arquivo("Magia.txt", ios::app);
+		ofstream arquivo("Saves/Magia.txt", ios::app);
 		arquivo << buffer.str() << std::endl;
 	}
 

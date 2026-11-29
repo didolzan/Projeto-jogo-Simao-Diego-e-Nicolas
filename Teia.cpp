@@ -6,10 +6,10 @@ namespace Entidades
 	{
 		const float Teia::lado = 60.0f;
 
-		Teia::Teia(bool atv, bool sol) :
+		Teia::Teia(bool atv, bool sol, float fh, float fv) :
 			Obstaculo(atv, sol),
-			fatorHorizontal(((rand() % 40) + 40) / 100.f),
-			fatorVertical(((rand() % 40) + 40) / 100.f),
+			fatorHorizontal( fh > 0.f ? fh : ((rand() % 40) + 40) / 100.f), //aceita valores salvos 
+			fatorVertical( fv > 0.f ? fv : ((rand() % 40) + 40) / 100.f), // aceita valores salvos
 			jogadorNaTeia(NULL),
 			pPlataforma(NULL)
 		{
@@ -53,11 +53,12 @@ namespace Entidades
 		void Teia::salvarDataBuffer()
 		{
 			Obstaculo::salvarDataBuffer();
+			buffer << fatorHorizontal << ' ' << fatorVertical << ' ';
 		}
 		void Teia::salvar()
 		{
 			salvarDataBuffer();  
-			ofstream arquivo("Teia.txt", ios::app); 
+			ofstream arquivo("Saves/Teia.txt", ios::app); 
 			arquivo << buffer.str() << endl;
 		}
 

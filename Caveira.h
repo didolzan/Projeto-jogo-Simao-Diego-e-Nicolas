@@ -24,7 +24,7 @@ namespace Entidades
             void mover();
 
             void inverterDirecao();
-            void setDistPatrulha(float dist);
+            void setDistPatrulha(float dist, float perc = 0.f);
             const float getDistPatrulha() const;
         };
     }

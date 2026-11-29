@@ -29,6 +29,11 @@ namespace Entidades
 				cout << "ponteiro nulo em Obstaculo::danificar()" << endl;
 		}
 
+		void Obstaculo::setDanoso(bool d)
+		{
+			danoso = d;
+		}
+
 		const bool Obstaculo::getDanoso() const
 		{
 			return danoso;

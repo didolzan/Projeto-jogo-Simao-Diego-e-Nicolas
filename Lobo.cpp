@@ -6,9 +6,9 @@ namespace Entidades
 	{
 		const float Lobo::raioDeteccao = 400.0f;
 
-		Lobo::Lobo( bool atv, int vida,  int mal, int val) :
+		Lobo::Lobo( bool atv, int vida,  int mal, int val, float tam) :
 			Inimigo(atv, vida, mal, val),
-			tamanho(((rand() % 15) + 15) / 10.f),
+			tamanho( tam > 0.f ? tam : ((rand() % 15) + 15) / 10.f),
 			cooldownInvestida(0),
 			emInvestida(false),
 			pJog1(NULL),
@@ -61,7 +61,7 @@ namespace Entidades
 			else
 				cerr << "Erro: ponteiro para Jogador nulo em Lobo::danificar()" << endl;
 		}
-		void Lobo::salvarDataBufer()
+		void Lobo::salvarDataBuffer()
 		{
 			Inimigo::salvarDataBuffer();
 			buffer << tamanho << ' ' << cooldownInvestida << ' ' << emInvestida << ' ';
@@ -69,7 +69,7 @@ namespace Entidades
 		void Lobo::salvar()
 		{
 			salvarDataBuffer();
-			ofstream arquivo("Lobo.txt", ios::app);
+			ofstream arquivo("Saves/Lobo.txt", ios::app);
 			arquivo << buffer.str() << std::endl;
 		}
 

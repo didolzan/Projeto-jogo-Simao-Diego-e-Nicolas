@@ -38,7 +38,7 @@ namespace Entidades
         {
         }
 
-        void Jogador::salvarDataBufer()
+        void Jogador::salvarDataBuffer()
         {
             Personagem::salvarDataBuffer();
             buffer << pontos << ' ' << poder << ' ' << cooldownAtaque << ' ' << tempoKnockback << ' ';
@@ -181,8 +181,8 @@ namespace Entidades
 
         void Jogador::salvar() 
         {
-            salvarDataBufer();
-            ofstream arquivo("Jogador.txt", ios::app);
+            salvarDataBuffer();
+            ofstream arquivo("Saves/Jogador.txt", ios::app);
             arquivo << buffer.str() << endl;
         }
 

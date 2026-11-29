@@ -19,6 +19,7 @@ namespace Listas
         void remover(Entidade* pE);
         void percorrerExecutar();
 		void percorrerDesenhar();
+        void percorrerSalvar();
         void limpar();
     };
 }

@@ -44,7 +44,7 @@ namespace Entidades
         void Caveira::salvar()
         {
             salvarDataBuffer();
-            ofstream arquivo("Caveira.txt", ios::app);
+            ofstream arquivo("Saves/Caveira.txt", ios::app);
             arquivo << buffer.str() << endl;
         }
 
@@ -93,10 +93,10 @@ namespace Entidades
             velocidade.x = -velocidade.x;
         }
 
-        void Caveira::setDistPatrulha(float dist)
+        void Caveira::setDistPatrulha(float dist, float perc)
         {
             distPatrulha = dist;
-            distPercorrida = 0.f;
+            distPercorrida = perc;
         }
 
         const float Caveira::getDistPatrulha() const

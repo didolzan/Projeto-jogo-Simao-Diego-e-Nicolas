@@ -6,11 +6,11 @@ namespace Entidades
 	namespace Personagens
 	{
 		const float Mago::raioDeteccao = 600.0f;
-		Mago::Mago(bool atv, int vida, int mal, int val) :
+		Mago::Mago(bool atv, int vida, int mal, int val, float dist) :
 			Inimigo(atv, vida, mal, val),
 			forca(2),
 			cooldownMagia(150),
-			distanciaIdeal(((rand() % 200) + 200) / 1.f),
+			distanciaIdeal( dist > 0.f ? dist :((rand() % 200) + 200) / 1.f),
 			pJog1(NULL),
 			pJog2(NULL),
 			pFase(NULL)
@@ -67,7 +67,7 @@ namespace Entidades
 		void Mago::salvar()
 		{
 			salvarDataBuffer();
-			ofstream arquivo("Mago.txt", ios::app);
+			ofstream arquivo("Saves/Mago.txt", ios::app);
 			arquivo << buffer.str() << std::endl;
 		}
 

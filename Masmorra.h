@@ -17,7 +17,7 @@ namespace Fases
 		const int getMaxMagos() const;
 		const int getMaxEspinhos() const;
 		Masmorra();
-		Masmorra(Jogador* jogador1, Jogador* jogador2);
+		Masmorra(Jogador* jogador1, Jogador* jogador2, bool novo = true);
 		~Masmorra();
 	};
 }

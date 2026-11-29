@@ -3,6 +3,8 @@
 
 namespace Fases
 {
+	static const char* arquivosSave[8] = { "Saves/Jogador.txt", "Saves/Plataforma.txt", "Saves/Teia.txt", "Saves/Espinho.txt", "Saves/Caveira.txt", "Saves/Lobo.txt", "Saves/Mago.txt", "Saves/Magia.txt" };
+
 	Fase::Fase() :
 		lista_ents(), Ente(), GC(), pJog1(NULL), pJog2(NULL), maxCaveiras(5), maxPlataformas(7), terminou(0)
 	{
@@ -45,6 +47,184 @@ namespace Fases
 		{
 			lista_ents.incluir(pMag);
 			GC.incluirProjetil(pMag);
+		}
+	}
+	void Fase::salvar()
+	{
+		for (int i = 0; i < 8; i++)
+			ofstream arquivo(arquivosSave[i], ios::trunc); //limpa
+
+		lista_ents.percorrerSalvar();
+	}
+	void Fase::carregar()
+	{
+		vector<Teia*> teias; // necessário para criar estes obstáculos em cima das plataformas
+		vector<Espinho*> espinhos; // necessário para criar estes obstáculos em cima das plataformas
+		int numJog = 0;
+
+		for (int i = 0; i < 8; i++)
+		{
+			ifstream arquivo(arquivosSave[i]);
+
+			if (!arquivo.is_open()) continue;
+
+			string linha;
+
+			while (getline(arquivo, linha))
+			{
+				if (linha.empty()) continue;
+
+				istringstream ss(linha);
+
+				float x, y, velX, velY;
+				bool ativo;
+
+				switch (i)
+				{
+				case 0: // Jogador
+				{
+					int num_vidas, pontos, poder, cooldownAtaque, tempoKnockback;
+					ss >> x >> y >> ativo >> velX >> velY >> num_vidas >> pontos >> poder >> cooldownAtaque >> tempoKnockback;
+					Jogador* pAlvo = (numJog == 0) ? pJog1 : pJog2; // a 1a linha e do jogador 1, a 2a do jogador 2
+					numJog++;
+					if (pAlvo)
+					{
+						pAlvo->setPosicao(x, y);
+						pAlvo->setAtivo(ativo);
+						pAlvo->setVelocidadeX(velX);
+						pAlvo->setVelocidadeY(velY);
+						pAlvo->setVida(num_vidas);
+						pAlvo->setPoder(poder);
+						pAlvo->zerarPontos();
+						pAlvo->operator+=(pontos);
+					}
+					break;
+				}
+				case 1: // Plataforma  
+				{
+					bool danoso, solido;
+					float flutuacao, distPercorrida;
+					ss >> x >> y >> ativo >> velX >> velY >> danoso >> solido >> flutuacao >> distPercorrida;
+					Plataforma* pPlat = new Plataforma(ativo, solido, flutuacao, distPercorrida);
+					pPlat->setDanoso(danoso);
+					pPlat->setPosicao(x, y);
+					pPlat->setVelocidadeX(velX);
+					pPlat->setVelocidadeY(velY);
+					lista_ents.incluir(pPlat);
+					GC.incluirObstaculo(pPlat);
+					plataformas.push_back(pPlat);
+					break;
+				}
+				case 2: // Teia
+				{
+					bool danoso, solido;
+					float fatorHorizontal, fatorVertical;
+					ss >> x >> y >> ativo >> velX >> velY >> danoso >> solido >> fatorHorizontal >> fatorVertical;
+					Teia* pTeia = new Teia(ativo, solido, fatorHorizontal, fatorVertical);
+					pTeia->setDanoso(danoso);
+					pTeia->setPosicao(x, y);
+					pTeia->setVelocidadeX(velX);
+					pTeia->setVelocidadeY(velY);
+					lista_ents.incluir(pTeia);
+					GC.incluirObstaculo(pTeia);
+					teias.push_back(pTeia);
+					break;
+				}
+				case 3: // Espinho
+				{
+					bool danoso, solido;
+					int danosidade;
+					ss >> x >> y >> ativo >> velX >> velY >> danoso >> solido >> danosidade;
+					Espinho* pEsp = new Espinho(ativo, solido, danosidade);
+					pEsp->setDanoso(danoso);
+					pEsp->setPosicao(x, y);
+					pEsp->setVelocidadeX(velX);
+					pEsp->setVelocidadeY(velY);
+					lista_ents.incluir(pEsp);
+					GC.incluirObstaculo(pEsp);
+					espinhos.push_back(pEsp);
+					break;
+				}
+				case 4: // Caveira
+				{
+					int num_vidas, maldade, valor;
+					float distPatrulha, distPercorrida;
+					ss >> x >> y >> ativo >> velX >> velY >> num_vidas >> maldade >> valor >> distPatrulha >> distPercorrida;
+					Caveira* pCaveira = new Caveira(ativo, num_vidas, maldade, valor);
+					pCaveira->setPosicao(x, y);
+					pCaveira->setDistPatrulha(distPatrulha, distPercorrida);
+					pCaveira->setVelocidadeX(velX);
+					pCaveira->setVelocidadeY(velY);
+					lista_ents.incluir(pCaveira);
+					GC.incluirInimigo(pCaveira);
+					break;
+				}
+				case 5: // Lobo
+				{
+					int num_vidas, maldade, valor, cooldownInvestida;
+					float tamanho;
+					bool emInvestida;
+					ss >> x >> y >> ativo >> velX >> velY >> num_vidas >> maldade >> valor >> tamanho >> cooldownInvestida >> emInvestida;
+					Lobo* pLobo = new Lobo(ativo, num_vidas, maldade, valor, tamanho);
+					pLobo->setPosicao(x, y);
+					pLobo->setVelocidadeX(velX);
+					pLobo->setVelocidadeY(velY);
+					pLobo->setJogador1(pJog1);
+					pLobo->setJogador2(pJog2);
+					lista_ents.incluir(pLobo);
+					GC.incluirInimigo(pLobo);
+					break;
+				}
+				case 6: // Mago
+				{
+					int num_vidas, maldade, valor, cooldownMagia;
+					short int forca;
+					float distanciaIdeal;
+					ss >> x >> y >> ativo >> velX >> velY >> num_vidas >> maldade >> valor >> forca >> cooldownMagia >> distanciaIdeal;
+					Mago* pMago = new Mago(ativo, num_vidas, maldade, valor, distanciaIdeal);
+					pMago->setPosicao(x, y);
+					pMago->setVelocidadeX(velX);
+					pMago->setVelocidadeY(velY);
+					pMago->setForca(forca);
+					pMago->setJogador1(pJog1);
+					pMago->setJogador2(pJog2);
+					pMago->setFase(this);
+					lista_ents.incluir(pMago);
+					GC.incluirInimigo(pMago);
+					break;
+				}
+				case 7: // Magia
+				{
+					int dano;
+					ss >> x >> y >> ativo >> velX >> velY >> dano;
+					Magia* pMagia = new Magia(ativo);
+					pMagia->setPosicao(x, y);
+					pMagia->setVelocidadeX(velX);
+					pMagia->setVelocidadeY(velY);
+					pMagia->setDano(dano);
+					incluirProjetil(pMagia);
+					break;
+				}
+				}
+			}
+		}
+
+		// teias e espinhos nas plataformas novamente
+		for (int p = 0; p < (int)plataformas.size(); p++)
+		{
+			Plataforma* pPlat = plataformas[p];
+			for (int t = 0; t < (int)teias.size(); t++)
+			{
+				float base = teias[t]->getY() + teias[t]->getLado();
+				if (fabs(base - pPlat->getY()) < 1.f && teias[t]->getX() + teias[t]->getLado() > pPlat->getX() && teias[t]->getX() < pPlat->getX() + pPlat->getComprimento())
+					teias[t]->setPlataforma(pPlat);
+			}
+			for (int e = 0; e < (int)espinhos.size(); e++)
+			{
+				float base = espinhos[e]->getY() + espinhos[e]->getCorpo().getSize().y;
+				if (fabs(base - pPlat->getY()) < 1.f && espinhos[e]->getX() + espinhos[e]->getCorpo().getSize().x > pPlat->getX() && espinhos[e]->getX() < pPlat->getX() + pPlat->getComprimento())
+					espinhos[e]->setPlataforma(pPlat);
+			}
 		}
 	}
 

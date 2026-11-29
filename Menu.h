@@ -18,6 +18,7 @@ private:
 	int opcaoSelec;
 	int estado;
 	bool soltouTecla;
+	bool temSave;
 	void atualizarTextoJogadores();
 	void movCima();
 	void movBaixo();
@@ -29,5 +30,7 @@ public:
 	Menu(Jogo* pJogo = NULL, int est = 0);
 	~Menu();
 	void configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2);
+	void configurarPausa();
+	void atualizarSave();
 	void executar();
 };

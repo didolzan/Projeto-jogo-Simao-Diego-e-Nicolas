@@ -13,12 +13,13 @@ Menu::Menu(Jogo* pJogo, int est) :
 	soltouTecla(false),
 	estado(est),
 	ESPACAMENTO(100),
-	TAMANHO_OPCAO(50)
+	TAMANHO_OPCAO(50),
+	temSave(false)
 {
 	const float ALTURA_BASE = 200;
-	const int NUM_OPCOES = 4;
+	const int NUM_OPCOES = 5;
 	const char* CAMINHO_FONTE = "C:/Windows/Fonts/arial.ttf";
-	const char* TEXTO[NUM_OPCOES] = { "Fase 1 - Cidade Abandonada", "Fase 2 - Masmorra", "Jogadores: 1", "Sair" };
+	const char* TEXTO[NUM_OPCOES] = { "Fase 1 - Cidade Abandonada", "Fase 2 - Masmorra", "Jogadores: 1", "Continuar", "Sair" };
 
 	if (!fonte.loadFromFile(CAMINHO_FONTE))
 	{
@@ -82,6 +83,31 @@ void Menu::configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2)
 		opcoes.push_back(montarTexto(sf::String("Jogar Fase 2"), TAMANHO_OPCAO, ALTURA_OPCOES + opcoes.size() * ESPACAMENTO));
 }
 
+void Menu::configurarPausa()
+{
+	const float ALTURA_TITULO = 160;
+	const float ALTURA_OPCOES = 340;
+	const char* TEXTO[3] = { "Continuar", "Salvar", "Sair" };
+
+	textos.clear();
+	opcoes.clear();
+	opcaoSelec = 0;
+	soltouTecla = false; // so aceita uma tecla depois de soltar as que estavam apertadas
+
+	sf::Text txtTitulo = montarTexto("Jogo Pausado", 60, ALTURA_TITULO);
+	txtTitulo.setFillColor(sf::Color::Yellow);
+	textos.push_back(txtTitulo);
+
+	for (int i = 0; i < 3; i++)
+		opcoes.push_back(montarTexto(sf::String(TEXTO[i]), TAMANHO_OPCAO, ALTURA_OPCOES + i * ESPACAMENTO));
+}
+
+void Menu::atualizarSave()
+{
+	temSave = (pJog != NULL && pJog->existeSave());
+	if (estado == 0 && pJog != NULL && opcoes.size() > 2)
+		atualizarTextoJogadores(); // só pra atualizar o numero de jogares se carregou um save diferente do que estava antes
+}
 
 void Menu::atualizarTextoJogadores()
 {
@@ -110,6 +136,24 @@ void Menu::movBaixo()
 
 void Menu::selecionar()
 {
+	if (estado == 6)
+	{
+		if (opcaoSelec == 0)
+			pJog->carregarJogo();
+		else if (opcaoSelec == 1)
+		{
+			if (pJog->salvarJogo(true) && textos.size() < 2)
+			{
+				sf::Text txtSalvo = montarTexto("Jogo salvo!", 36, 240);
+				txtSalvo.setFillColor(sf::Color::Green);
+				textos.push_back(txtSalvo);
+			}
+		}
+		else
+			pJog->mudarEstado(0);
+		return; // obrigatorio para que o menu de pausa não tente usar os comandos dos outros menus
+	}
+
 	if (estado == 4)
 	{
 		if (opcaoSelec == 0)
@@ -137,8 +181,11 @@ void Menu::selecionar()
 	}
 	else if (opcaoSelec == 3)
 	{
-		pJog->mudarEstado(3);
+		if (temSave)
+			pJog->carregarJogo();
 	}
+	else if (opcaoSelec == 4)
+		pJog->mudarEstado(3);
 
 }
 
@@ -174,6 +221,8 @@ void Menu::executar()
 	{
 		if (i == opcaoSelec)
 			opcoes[i].setFillColor(sf::Color::Red);
+		else if (estado == 0 && i == 3 && !temSave)
+			opcoes[i].setFillColor(sf::Color(120, 120, 120));
 		else
 			opcoes[i].setFillColor(sf::Color::White);
 

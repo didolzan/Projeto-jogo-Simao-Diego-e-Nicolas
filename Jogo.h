@@ -21,18 +21,25 @@ private:
 	int numJogadores;
 	Menu* pMenu;
 	Menu* pMenuFim;
+	Menu* pMenuPausa;
 	int fase_concluida;
+	int id_f;
+	bool salvou;
 	void zerarPontos();
 	void restaurarVidas();
 	bool jogadoresMortos();
+	void apagarSave();
 public:
 	Jogo();
 	~Jogo();
 	void executar();
-	void criarFase(int id_fase);
+	void criarFase(int id_fase, bool carregar = false);
 	void mudarEstado(int novo_estado);
 	void proxFase();
 	void setNumJogadores(int num);
 	const int getNumJogadores() const;
+	bool salvarJogo(bool salvou);
+	bool carregarJogo();
+	bool existeSave();
 
 };

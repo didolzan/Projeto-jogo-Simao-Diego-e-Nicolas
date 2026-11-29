@@ -44,7 +44,7 @@ namespace Entidades
 		void Espinho::salvar()
 		{
 			salvarDataBuffer();
-			ofstream arquivo("Espinho.txt", ios::app);
+			ofstream arquivo("Saves/Espinho.txt", ios::app);
 			arquivo << buffer.str() << endl;
 		}
 

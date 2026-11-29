@@ -27,7 +27,7 @@ namespace Entidades
 			Jogador* pJog2;
 			Fase* pFase;
 		public:
-			Mago(bool atv = true, int vida = 2, int mal = 1, int val = 5);
+			Mago(bool atv = true, int vida = 2, int mal = 1, int val = 5, float dist = 0);
 			~Mago();
 
 			void executar();

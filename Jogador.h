@@ -9,7 +9,7 @@ namespace Entidades
         class Jogador : public Personagem 
         {
         protected:
-            void salvarDataBufer();
+            void salvarDataBuffer();
         private:
             int pontos;
             int poder;

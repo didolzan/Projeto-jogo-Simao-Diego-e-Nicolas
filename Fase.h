@@ -56,5 +56,7 @@ namespace Fases
 		const int getMaxPlataformas() const;
 		const bool getTerminou() const;
 		void incluirProjetil(Magia* pMag);
+		void salvar();
+		void carregar();
 	};
 }

@@ -14,7 +14,7 @@ namespace Fases
 		void criarTeias();
 	public:
 		Cidade_Abandonada();
-		Cidade_Abandonada(Jogador* jogador, Jogador* jogador2 = NULL);
+		Cidade_Abandonada(Jogador* jogador, Jogador* jogador2 = NULL, bool novo = true);
 		~Cidade_Abandonada();
 		const int getMaxTeias() const;
 		const int getMaxLobos() const;

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-
+static const char* ARQUIVO_JOGO = "Saves/Jogo.txt"; //salva qual fase e quantos players
 
 Jogo::Jogo() :
 	GG(),
@@ -14,13 +14,18 @@ Jogo::Jogo() :
 	numJogadores(1),
 	pMenu(NULL),
 	pMenuFim(NULL),
-	fase_concluida(0)
+	pMenuPausa(NULL),
+	fase_concluida(0),
+	id_f(0),
+	salvou(false)
 {
 	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
 	pJog1 = new Jogador();
 	pMenu = new Menu(this, 0);
 	pMenuFim = new Menu(this, 4);
+	pMenuPausa = new Menu(this, 6);
+	pMenu->atualizarSave();
 }
 
 Jogo::~Jogo()
@@ -40,6 +45,11 @@ Jogo::~Jogo()
 	{
 		delete pMenuFim;
 		pMenuFim = NULL;
+	}
+	if (pMenuPausa)
+	{
+		delete pMenuPausa;
+		pMenuPausa = NULL;
 	}
 	if (pJog1)
 	{
@@ -71,6 +81,7 @@ void Jogo::restaurarVidas()
 		pJog2->restaurarVidas();
 
 }
+
 bool Jogo::jogadoresMortos()
 {
 	if (pJog1->getNumVidas() > 0)
@@ -90,20 +101,30 @@ void Jogo::executar()
 		while (GG.getJanela()->pollEvent(evento))
 		{
 			if (evento.type == sf::Event::Closed)
+			{
+				if (estado_jogo == 1 || estado_jogo == 2) // se fechar durante o jogo, também salva
+					salvarJogo(false);
+
 				GG.getJanela()->close();
+			}
 			else if (evento.type == sf::Event::KeyPressed && evento.key.code == sf::Keyboard::Escape)
 			{
-				if (estado_jogo)
+				if (estado_jogo == 1 || estado_jogo == 2)
+					mudarEstado(6);
+				else if (estado_jogo == 6)
+					carregarJogo();
+				else if (estado_jogo)
 					mudarEstado(0);
-
 			}
-
 		}
+
 		GG.limparJanela();
 		if (estado_jogo == 0)
 			pMenu->executar();
 		else if (estado_jogo == 4 || estado_jogo == 5)
 			pMenuFim->executar();
+		else if (estado_jogo == 6)
+			pMenuPausa->executar();
 		else if (fase_atual)
 		{
 			fase_atual->executar();
@@ -116,16 +137,9 @@ void Jogo::executar()
 		
 		GG.mostrarFrame();
 	}
-	if (numJogadores == 2 && pJog2) 
-	{
-		cout << "O jogador 1 obteve " << pJog1->getPontos() << " pontos." << endl;
-		cout << "O jogador 2 obteve " << pJog2->getPontos() << " pontos." << endl;
-	}
-	else
-		cout << "O jogador obteve " << pJog1->getPontos() << " pontos." << endl;
 }
 
-void Jogo::criarFase(int id_fase)
+void Jogo::criarFase(int id_fase, bool carregar)
 {
 	if (fase_atual)
 	{
@@ -153,28 +167,39 @@ void Jogo::criarFase(int id_fase)
 
 	if (id_fase == 1)
 
-		fase_atual = new Cidade_Abandonada(pJog1, pJog2); 
+		fase_atual = new Cidade_Abandonada(pJog1, pJog2, !carregar); 
 
 	else if (id_fase == 2)
 	 
-		fase_atual = new Masmorra(pJog1, pJog2); 
+		fase_atual = new Masmorra(pJog1, pJog2, !carregar);
 	
 	else 
 		cout << "Erro: id de fase" << id_fase << "nao existe em Jogo::criarFase" << endl;
+
+	if (fase_atual)
+	{
+		id_f = id_fase;
+		if (carregar)
+			fase_atual->carregar();
+	}
 
 }
 
 void Jogo::mudarEstado(int novo_estado)
 {
-	if ((novo_estado == 4 || novo_estado == 5) && estado_jogo != 1 && estado_jogo != 2) // só da pra acabar a fase ou perder quando está em uma
+	if ((novo_estado == 4 || novo_estado == 5 || novo_estado == 6) && estado_jogo != 1 && estado_jogo != 2)
 		return;
 
 	if (novo_estado == 0)
 	{
+		if (estado_jogo == 6 && !salvou)
+			apagarSave();
+
 		delete fase_atual;
 		fase_atual = NULL;
 		zerarPontos();
 		restaurarVidas();
+		pMenu->atualizarSave();
 	}
 	else if (novo_estado == 1)
 		criarFase(1);
@@ -185,6 +210,7 @@ void Jogo::mudarEstado(int novo_estado)
 	else if (novo_estado == 4)
 	{
 		fase_concluida = estado_jogo;
+		apagarSave(); //apaga save quando ganha
 		delete fase_atual;
 		fase_atual = NULL;
 		restaurarVidas(); 
@@ -197,6 +223,7 @@ void Jogo::mudarEstado(int novo_estado)
 	else if (novo_estado == 5)
 	{
 		fase_concluida = 0;
+		apagarSave(); //apaga save quando perde
 		delete fase_atual;
 		fase_atual = NULL;
 		restaurarVidas();
@@ -205,6 +232,12 @@ void Jogo::mudarEstado(int novo_estado)
 			pMenuFim->configurarFimDaFase(fase_concluida, fase_concluida < 2, pJog1->getPontos(), pJog2->getPontos());
 		else
 			pMenuFim->configurarFimDaFase(fase_concluida, 0, pJog1->getPontos(), -1);
+	}
+
+	else if (novo_estado == 6)
+	{
+		salvarJogo(false);
+		pMenuPausa->configurarPausa();
 	}
 
 	estado_jogo = novo_estado;
@@ -216,6 +249,7 @@ void Jogo::mudarEstado(int novo_estado)
 
 void Jogo::proxFase()
 {
+	salvou = false;
 	mudarEstado(fase_concluida + 1);
 }
 
@@ -228,5 +262,62 @@ void Jogo::setNumJogadores(int num)
 const int Jogo::getNumJogadores() const
 {
 	return numJogadores;
+}
+
+void Jogo::apagarSave()
+{
+	remove(ARQUIVO_JOGO);
+}
+
+bool Jogo::salvarJogo(bool salvouM)
+{
+	if (!fase_atual || (estado_jogo != 1 && estado_jogo != 2 && estado_jogo != 6))
+		return false;
+
+	ofstream arquivo(ARQUIVO_JOGO, ios::trunc);
+	if (!arquivo.is_open())
+		return false;
+
+	arquivo << id_f << ' ' << numJogadores << endl;
+	arquivo.close();
+
+	fase_atual->salvar();
+	if (salvouM)
+		salvou = true;
+	return true;
+}
+
+
+bool Jogo::carregarJogo()
+{
+	ifstream arquivo(ARQUIVO_JOGO);
+	if (!arquivo.is_open())
+		return false;
+
+	int idFase = 0;
+	int num = 0;
+
+	arquivo >> idFase >> num;
+
+	if (!arquivo || (idFase != 1 && idFase != 2))
+		return false;
+
+	if (estado_jogo == 0)
+		salvou = true; //como vem do menu, o jogador teve que salvar
+
+	setNumJogadores(num);
+	criarFase(idFase, true);
+
+	if (!fase_atual)
+		return false;
+
+	estado_jogo = idFase;
+	return true;
+}
+
+bool Jogo::existeSave()
+{
+	ifstream arquivo(ARQUIVO_JOGO);
+	return arquivo.is_open();
 }
 

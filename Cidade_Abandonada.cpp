@@ -13,14 +13,17 @@ namespace Fases
 		criarInimigos();
 	}
 
-	Cidade_Abandonada::Cidade_Abandonada(Jogador* jogador, Jogador* jogador2) :
+	Cidade_Abandonada::Cidade_Abandonada(Jogador* jogador, Jogador* jogador2, bool novo) :
 		Fase(jogador, jogador2),
 		maxLobos(5),
 		maxTeias(6)
 	{
 		configurarFundo(10);
-		criarObstaculos();
-		criarInimigos();
+		if (novo) //só cria novas se for uma fase nova e não um save
+		{
+			criarObstaculos();
+			criarInimigos();
+		}
 	}
 	Cidade_Abandonada::~Cidade_Abandonada()
 	{

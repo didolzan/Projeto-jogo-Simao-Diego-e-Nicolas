@@ -13,14 +13,17 @@ namespace Fases
 		criarInimigos();
 	}
 
-	Masmorra::Masmorra(Jogador* jogador, Jogador* jogador2) :
+	Masmorra::Masmorra(Jogador* jogador, Jogador* jogador2, bool novo) :
 		Fase(jogador, jogador2),
 		maxMagos(5),
 		maxEspinhos(6)
 	{
 		configurarFundo(11);
-		criarObstaculos();
-		criarInimigos();
+		if (novo) //só cria novas se for uma fase nova e não um save
+		{
+			criarObstaculos();
+			criarInimigos();
+		}
 	}
 
 	Masmorra::~Masmorra()

@@ -22,6 +22,7 @@ namespace Entidades
             virtual void salvar() = 0;
             virtual void obstaculizar(Jogador* pJ) = 0;
             void danificar(Jogador* p, int dano);
+            void setDanoso(bool d);
             const bool getDanoso() const;
             const bool getSolido() const;
         };
