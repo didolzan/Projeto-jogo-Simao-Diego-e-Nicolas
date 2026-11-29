@@ -84,13 +84,13 @@ void Menu::configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2)
 	if (pontos2 < 0)
 		linha1 << "Pontos: " << pontos1;
 	else
-		linha1 << "Jogador 1: " << pontos1 << " pontos";
+		linha1 << pJog->getNome(1) << ": " << pontos1 << " pontos";
 	textos.push_back(montarTexto(sf::String(linha1.str()), 36, ALTURA_PONTOS));
 
 	if (pontos2 >= 0)
 	{
 		std::ostringstream linha2;
-		linha2 << "Jogador 2: " << pontos2 << " pontos";
+		linha2 << pJog->getNome(2) << ": " << pontos2 << " pontos";
 		textos.push_back(montarTexto(sf::String(linha2.str()), 36, ALTURA_PONTOS + ESPACAMENTO_PONTOS));
 	}
 
