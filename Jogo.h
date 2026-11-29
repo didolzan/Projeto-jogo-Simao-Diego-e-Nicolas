@@ -22,9 +22,13 @@ private:
 	Menu* pMenu;
 	Menu* pMenuFim;
 	Menu* pMenuPausa;
+	Menu* pMenuNome;
+	Menu* pMenuRanking;
 	int fase_concluida;
 	int id_f;
 	bool salvou;
+	string nome1;
+	string nome2;
 	void zerarPontos();
 	void restaurarVidas();
 	bool jogadoresMortos();
@@ -37,6 +41,8 @@ public:
 	void mudarEstado(int novo_estado);
 	void proxFase();
 	void setNumJogadores(int num);
+	void setNome(int jogador, const string& nome);
+	const string& getNome(int jogador) const;
 	const int getNumJogadores() const;
 	bool salvarJogo(bool salvou);
 	bool carregarJogo();

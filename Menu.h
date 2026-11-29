@@ -16,8 +16,13 @@ private:
 	const int TAMANHO_OPCAO;
 	int opcaoSelec;
 	int estado;
+	int jogadorNome;
 	bool soltouTecla;
+	bool soltouTeclaNome;
 	bool temSave;
+	string nomeDigitado;
+	vector<string> rankNomes;
+	vector<int> rankPontos;
 	void atualizarTextoJogadores();
 	void movCima();
 	void movBaixo();
@@ -30,6 +35,10 @@ public:
 	~Menu();
 	void configurarFimDaFase(int fase, bool prox, int pontos1, int pontos2);
 	void configurarPausa();
+	void configurarNome(int jogador);
+	void lerNome();
+	void configurarRanking();
+	void adicionarRanking(const string& nome, int pontos);
 	void atualizarSave();
 	void executar();
 };

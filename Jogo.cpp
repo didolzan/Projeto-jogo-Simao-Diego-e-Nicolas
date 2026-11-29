@@ -15,9 +15,13 @@ Jogo::Jogo() :
 	pMenu(NULL),
 	pMenuFim(NULL),
 	pMenuPausa(NULL),
+	pMenuNome(NULL),
+	pMenuRanking(NULL),
 	fase_concluida(0),
 	id_f(0),
-	salvou(false)
+	salvou(false),
+	nome1("Jogador1"),
+	nome2("Jogador2")
 {
 	srand((unsigned int)time(NULL));
 	Ente::setGG(&GG);
@@ -25,6 +29,8 @@ Jogo::Jogo() :
 	pMenu = new Menu(this, 0);
 	pMenuFim = new Menu(this, 4);
 	pMenuPausa = new Menu(this, 6);
+	pMenuNome = new Menu(this, 7);
+	pMenuRanking = new Menu(this, 8);
 	pMenu->atualizarSave();
 }
 
@@ -50,6 +56,16 @@ Jogo::~Jogo()
 	{
 		delete pMenuPausa;
 		pMenuPausa = NULL;
+	}
+	if (pMenuNome)
+	{
+		delete pMenuNome;
+		pMenuNome = NULL;
+	}
+	if (pMenuRanking)
+	{
+		delete pMenuRanking;
+		pMenuRanking = NULL;
 	}
 	if (pJog1)
 	{
@@ -125,6 +141,10 @@ void Jogo::executar()
 			pMenuFim->executar();
 		else if (estado_jogo == 6)
 			pMenuPausa->executar();
+		else if (estado_jogo == 7)
+			pMenuNome->executar();
+		else if (estado_jogo == 8)
+			pMenuRanking->executar();
 		else if (fase_atual)
 		{
 			fase_atual->executar();
@@ -147,6 +167,7 @@ void Jogo::criarFase(int id_fase, bool carregar)
 		fase_atual = NULL;
 	}
 	pJog1->setPosicao(200, Constantes::PISO - 80);
+	pJog1->setNome(nome1);
 	
 	if (numJogadores == 2)
 	{
@@ -156,6 +177,7 @@ void Jogo::criarFase(int id_fase, bool carregar)
 			pJog2->setTeclas(sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Up, sf::Keyboard::RControl);
 		}
 		pJog2->setPosicao(80, Constantes::PISO - 80);
+		pJog2->setNome(nome2);
 
 	}
 
@@ -187,6 +209,8 @@ void Jogo::criarFase(int id_fase, bool carregar)
 
 void Jogo::mudarEstado(int novo_estado)
 {
+	if ((novo_estado == 7 || novo_estado == 8) && estado_jogo != 0) // nome e ranking só apartir do menu inicial
+		return;
 	if ((novo_estado == 4 || novo_estado == 5 || novo_estado == 6) && estado_jogo != 1 && estado_jogo != 2)
 		return;
 
@@ -210,6 +234,12 @@ void Jogo::mudarEstado(int novo_estado)
 	else if (novo_estado == 4)
 	{
 		fase_concluida = estado_jogo;
+		if(fase_concluida == 2) // so guarda pontos ao terminar a fase 2
+		{
+			pMenuRanking->adicionarRanking(nome1, pJog1->getPontos());
+			if (numJogadores == 2 && pJog2)
+				pMenuRanking->adicionarRanking(nome2, pJog2->getPontos());
+		}
 		apagarSave(); //apaga save quando ganha
 		delete fase_atual;
 		fase_atual = NULL;
@@ -239,6 +269,11 @@ void Jogo::mudarEstado(int novo_estado)
 		salvarJogo(false);
 		pMenuPausa->configurarPausa();
 	}
+	else if (novo_estado == 7)
+		pMenuNome->configurarNome(1);
+
+	else if (novo_estado == 8)
+		pMenuRanking->configurarRanking();
 
 	estado_jogo = novo_estado;
 		
@@ -257,6 +292,22 @@ void Jogo::setNumJogadores(int num)
 {
 	if (num == 1 || num == 2)
 		numJogadores = num;
+}
+
+void Jogo::setNome(int jogador, const string& nome)
+{
+	if (jogador == 1)
+		nome1 = nome;
+	else if (jogador == 2)
+		nome2 = nome;
+}
+
+const string& Jogo::getNome(int jogador) const
+{
+	if (jogador == 2)
+		return nome2;
+	else
+		return nome1;
 }
 
 const int Jogo::getNumJogadores() const
@@ -278,7 +329,7 @@ bool Jogo::salvarJogo(bool salvouM)
 	if (!arquivo.is_open())
 		return false;
 
-	arquivo << id_f << ' ' << numJogadores << endl;
+	arquivo << id_f << ' ' << numJogadores << ' ' << nome1 << ' ' << nome2 << endl;
 	arquivo.close();
 
 	fase_atual->salvar();
@@ -299,8 +350,14 @@ bool Jogo::carregarJogo()
 
 	arquivo >> idFase >> num;
 
-	if (!arquivo || (idFase != 1 && idFase != 2))
+	if (idFase != 1 && idFase != 2)
 		return false;
+	string n1, n2;
+	arquivo >> n1 >> n2; // saves antigos nao tem nomes 
+	if (!n1.empty())
+		nome1 = n1;
+	if (!n2.empty())
+		nome2 = n2;
 
 	if (estado_jogo == 0)
 		salvou = true; //como vem do menu, o jogador teve que salvar

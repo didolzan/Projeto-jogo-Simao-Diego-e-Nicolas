@@ -8,15 +8,23 @@ namespace Entidades
             Entidade(atv),
             numVidas(vida),
             noChao(false), 
-            textoVida()
+            textoVida(),
+            nome(""),
+            textoNome()
         {
             if (pGG && pGG->getFonte())
             {
-                textoVida.setFont(*(pGG->getFonte()));
+                textoVida.setFont(*(pGG->getFonte())); // vida
                 textoVida.setCharacterSize(18);
                 textoVida.setFillColor(sf::Color::White);
                 textoVida.setOutlineColor(sf::Color::Black);
                 textoVida.setOutlineThickness(1.5f);
+
+                textoNome.setFont(*(pGG->getFonte())); // nome
+                textoNome.setCharacterSize(16);
+                textoNome.setFillColor(sf::Color::Yellow);
+                textoNome.setOutlineColor(sf::Color::Black);
+                textoNome.setOutlineThickness(1.5f);
             }
         }
 
@@ -41,6 +49,17 @@ namespace Entidades
 
                 textoVida.setPosition(posX, posY);
                 pGG->desenharElemento(textoVida);
+
+                if (pGG && !nome.empty()) // so chama para jogadores
+                {
+                    textoNome.setString(nome);
+                    sf::FloatRect boundsNome = textoNome.getLocalBounds();
+                    float posXNome = x + (corpo.getSize().x - boundsNome.width) / 2.f - boundsNome.left;
+                    float posYNome = posY + bounds.top - 5.f - boundsNome.height - boundsNome.top;
+
+                    textoNome.setPosition(posXNome, posYNome);
+                    pGG->desenharElemento(textoNome);
+                }
             }
         }
 
@@ -65,6 +84,11 @@ namespace Entidades
                 sprite.setOrigin(larguraLocal, 0.f);
                 sprite.setScale(-absEscalaX, escalaAtual.y);
             }
+        }
+
+        void Personagem::setNome(const string& n)
+        {
+            nome = n;
         }
 
         void Personagem::salvarDataBuffer() 

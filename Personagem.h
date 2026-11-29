@@ -11,6 +11,8 @@ namespace Entidades
             int numVidas;
             bool noChao;
             sf::Text textoVida;
+            sf::Text textoNome;
+            string nome;
             void salvarDataBuffer();
 
         public:
@@ -24,7 +26,7 @@ namespace Entidades
 
             void atualizarDirecaoSprite();
             void virarSprite(float dirX);
-
+            void setNome(const string& n);
             void setNoChao(bool grounded);
             const bool getNoChao() const;
             void operator-=(int dano);
