@@ -12,7 +12,7 @@ Menu::Menu(Jogo* pJogo, int est) :
 	opcaoSelec(0),
 	soltouTecla(false),
 	estado(est),
-	ESPACAMENTO(100),
+	ESPACAMENTO(120),
 	TAMANHO_OPCAO(50),
 	temSave(false),
 	nomeDigitado(""),
@@ -20,12 +20,16 @@ Menu::Menu(Jogo* pJogo, int est) :
 	rankNomes(),
 	rankPontos()
 {
-	const float ALTURA_BASE = 120;
+	const float ALTURA_BASE = 200;
 	const int NUM_OPCOES = 7;
 	const char* TEXTO[NUM_OPCOES] = { "Fase 1 - Cidade Abandonada", "Fase 2 - Masmorra", "Jogadores: 1", "Nome", "Continuar", "Ranking", "Sair" };
 
 	if (estado == 0)
 	{
+		sf::Text txtTitulo = montarTexto("Reinos e Espadas", 60, 40); // titulo, não é uma opcao
+		txtTitulo.setFillColor(sf::Color::Yellow);
+		textos.push_back(txtTitulo);
+
 		for (int i = 0; i < NUM_OPCOES; i++)
 			opcoes.push_back(montarTexto(sf::String(TEXTO[i]), TAMANHO_OPCAO, ALTURA_BASE + i * ESPACAMENTO));
 		atualizarTextoJogadores();
