@@ -186,7 +186,7 @@ void Jogo::criarFase(int id_fase, bool carregar)
 		if (!pJog2)
 		{
 			pJog2 = new Jogador();
-			pJog2->setTeclas(sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Up, sf::Keyboard::RControl);
+			pJog2->setTeclas(sf::Keyboard::Left, sf::Keyboard::Right, sf::Keyboard::Up, sf::Keyboard::Period);
 		}
 		pJog2->setPosicao(80, Constantes::PISO - 80);
 		pJog2->setNome(nome2);

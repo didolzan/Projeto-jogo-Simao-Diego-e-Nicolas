@@ -10,13 +10,15 @@ namespace Entidades
 		Plataforma::Plataforma(bool atv, bool sol, float flut, float fase, float freq) :
 			Obstaculo(atv, sol),
 			flutuacao( flut > 0.f ? flut : ((rand() % 20) + 25) / 1.f),
-			freqAngular(freq > 0.f ? freq : ((rand() % 25) + 30) / 1000.f), //Gerencia a frequencia de oscilacao da plataforma (quanto maior esse numero, menor o periodo)
+			freqAngular(freq > 0.f ? freq : ((rand() % 25) + 20) / 1000.f), //Gerencia a frequencia de oscilacao da plataforma (quanto maior esse numero, menor o periodo)
 			faseOscilacao(fase >= 0.f ? fase : ((rand() % 158) + 157) / 100.f) //Aleatoriza a fase em que a oscilacao começa, estando entre o intervalo pi/2 e pi
 		{
+			if (danoso)
+				freqAngular *= 1.5f;
+
 			carregarTextura(3);
 			corpo.setSize(sf::Vector2f(comprimento, altura));
 			velocidade.y = 0.f;
-
 			
 			const sf::Texture* pTex = sprite.getTexture();
 			if (pTex && pTex->getSize().x > 0 && pTex->getSize().y > 0)
