@@ -1,0 +1,1 @@
+O jogo está compilando no VISUAL STUDIO 2019, com SFML versão 2.6.2, no Windows 11.
