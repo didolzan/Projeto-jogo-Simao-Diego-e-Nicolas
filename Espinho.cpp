@@ -34,6 +34,8 @@ namespace Entidades
 				y = pPlataforma->getY() - corpo.getSize().y;
 			sprite.setPosition(x, y);
 			corpo.setPosition(x, y);
+			aplicarGravidade();
+			resistirGravidade();
 		}
 		void Espinho::salvarDataBuffer()
 		{
