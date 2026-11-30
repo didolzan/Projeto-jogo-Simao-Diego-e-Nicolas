@@ -30,7 +30,7 @@ namespace Entidades
             void setNoChao(bool grounded);
             const bool getNoChao() const;
             void operator-=(int dano);
-			void setVida(int vida);
+			void setNumVidas(int vida);
             const int getNumVidas() const;
         };
     }

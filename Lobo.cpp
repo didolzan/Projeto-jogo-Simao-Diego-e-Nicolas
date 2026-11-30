@@ -15,7 +15,7 @@ namespace Entidades
 			pJog2(NULL)
 		{
 			if (vida <= 0)
-				setVida(nivelMaldade > 1 ? nivelMaldade - 1 : 1);
+				setNumVidas(nivelMaldade > 1 ? nivelMaldade - 1 : 1);
 
 			carregarTextura(7);
 			velocidadesMaximas = sf::Vector2f(2.f * fatorVelocidade(3), 15.f);

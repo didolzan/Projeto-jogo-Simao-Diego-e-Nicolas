@@ -8,9 +8,10 @@ namespace Entidades
 {
 	class Magia : public Entidade
 	{
-	protected:
+	private:
 		int dano;
 		const float velocidadeBase;
+	protected:
 		void salvarDataBuffer();
 	public:
 		Magia(bool atv = true);

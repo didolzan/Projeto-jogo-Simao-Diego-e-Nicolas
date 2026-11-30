@@ -7,14 +7,15 @@ namespace Entidades
 		const float Plataforma::altura = 30.0f;
 		const float Plataforma::comprimento = 280.0f;
 
-		Plataforma::Plataforma(bool atv, bool sol, float flut, float dist) :
+		Plataforma::Plataforma(bool atv, bool sol, float flut, float fase, float freq) :
 			Obstaculo(atv, sol),
 			flutuacao( flut > 0.f ? flut : ((rand() % 20) + 25) / 1.f),
-			distPercorrida(dist)
+			freqAngular(freq > 0.f ? freq : ((rand() % 25) + 30) / 1000.f), //Gerencia a frequencia de oscilacao da plataforma (quanto maior esse numero, menor o periodo)
+			faseOscilacao(fase >= 0.f ? fase : ((rand() % 158) + 157) / 100.f) //Aleatoriza a fase em que a oscilacao começa, estando entre o intervalo pi/2 e pi
 		{
 			carregarTextura(3);
 			corpo.setSize(sf::Vector2f(comprimento, altura));
-			velocidade.y = 0.5f;
+			velocidade.y = 0.f;
 
 			
 			const sf::Texture* pTex = sprite.getTexture();
@@ -36,14 +37,11 @@ namespace Entidades
 
 			if (flutuacao > 0.f)
 			{
-				y += velocidade.y;
-				distPercorrida += abs(velocidade.y);
+				faseOscilacao += freqAngular;
 
-				if (distPercorrida >= flutuacao)
-				{
-					velocidade.y = -velocidade.y;
-					distPercorrida = 0.f;
-				}
+				// Derivada da posicao y(t) = y0 + A*sin(w*t) -> vy(t) = A*w*cos(w*t)
+				velocidade.y = flutuacao * freqAngular * cos(faseOscilacao);
+				y += velocidade.y;
 			}
 
 			sprite.setPosition(x, y);
@@ -52,7 +50,7 @@ namespace Entidades
 		void Plataforma::salvarDataBuffer()
 		{
 			Obstaculo::salvarDataBuffer(); 
-			buffer << flutuacao << ' ' << distPercorrida << ' ';
+			buffer << flutuacao << ' ' << faseOscilacao << ' ' << freqAngular << ' ';
 		}
 		void Plataforma::salvar()
 		{
@@ -79,10 +77,7 @@ namespace Entidades
 				cout << "pJ nulo em obstaculizar de Plataforma de id: " << getId() << endl;
 			}
 		}
-		const float Plataforma::getFlutuacao()
-		{
-			return flutuacao;
-		}
+
 		const float Plataforma::getComprimento()
 		{
 			return comprimento;

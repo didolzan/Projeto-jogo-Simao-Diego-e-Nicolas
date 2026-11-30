@@ -5,10 +5,13 @@ using namespace std;
 namespace Listas
 {
     template <class TL>
-    class Lista {
+    class Lista 
+    {
     public:
+
         template <class TE>
-        class Elemento {
+        class Elemento 
+        {
         private:
             Elemento<TE>* pProx;
             TE* pinfo;

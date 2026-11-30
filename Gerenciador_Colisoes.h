@@ -44,8 +44,6 @@ namespace Gerenciadores
         void incluirObstaculo(Obstaculo* po);
         void incluirProjetil(Magia* pj);
         void executar();
-        void removerObstaculo(Obstaculo* po);
-        void removerProjetil(Magia* pj);
         void incluirJogador(Jogador* pJ);
         void setChao(const sf::RectangleShape* pC);
         void limparListas();

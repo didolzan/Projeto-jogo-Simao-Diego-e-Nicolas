@@ -27,7 +27,7 @@ private:
 	void movCima();
 	void movBaixo();
 	void selecionar();
-	sf::Text montarTexto(const sf::String& conteudo, unsigned int tamanho, float altura);
+	sf::Text montarTexto(const sf::String& conteudo, unsigned int tam, float alt);
 	
 
 public:

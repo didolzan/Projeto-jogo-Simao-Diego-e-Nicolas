@@ -116,7 +116,7 @@ namespace Entidades
                 numVidas = 0;
         }
 
-		void Personagem::setVida(int vida)
+		void Personagem::setNumVidas(int vida)
 		{
 			numVidas = vida;
 		}

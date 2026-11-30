@@ -431,16 +431,6 @@ namespace Gerenciadores
             LPs.insert(pj);
     }
 
-    void Gerenciador_Colisoes::removerObstaculo(Obstaculo* po)
-    {
-        LOs.remove(po);
-    }
-
-    void Gerenciador_Colisoes::removerProjetil(Magia* pj)
-    {
-        LPs.erase(pj);
-    }
-
     void Gerenciador_Colisoes::executar()
     {
         tratarColisoesInimgsLimitesFase();

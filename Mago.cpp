@@ -16,7 +16,7 @@ namespace Entidades
 			pFase(NULL)
 		{
 			if (vida <= 0)
-				setVida(nivelMaldade > 4 ? nivelMaldade - 3 : 1);
+				setNumVidas(nivelMaldade > 4 ? nivelMaldade - 3 : 1);
 
 			carregarTextura(8);
 			velocidadesMaximas = sf::Vector2f(0.7f * fatorVelocidade(5), 15.f);
@@ -102,7 +102,7 @@ namespace Entidades
 			}
 		}
 
-		Magia* Mago::lancarMagia()
+		void Mago::lancarMagia()
 		{
 			if (cooldownMagia > 0)
 				cooldownMagia--;
@@ -137,12 +137,8 @@ namespace Entidades
 
 					if (pFase)
 						pFase->incluirProjetil(pMag);
-
-					return pMag;
 				}
 			}
-
-			return NULL;
 		}
 
 		float Mago::calcularDistancia(Jogador* pJ)

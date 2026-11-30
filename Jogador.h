@@ -33,8 +33,7 @@ namespace Entidades
             void restaurarVidas();
             const int getPoder() const;
 			const int getPontos() const;
-            const bool getAtacando() const;
-            const int getMaxVidas();
+            const bool getAtacando() const; 
             const sf::RectangleShape& getAreaAtaque() const;
 
             void executar();
