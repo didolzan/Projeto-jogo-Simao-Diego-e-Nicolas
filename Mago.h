@@ -34,7 +34,7 @@ namespace Entidades
 			void danificar(Jogador* p);
 			void mover();
 			void salvar();
-			Magia* lancarMagia();
+			void lancarMagia();
 
 			float calcularDistancia(Jogador* pJ);
 			Jogador* getJogadorMaisProximo();

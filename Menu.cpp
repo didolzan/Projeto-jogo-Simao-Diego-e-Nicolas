@@ -11,6 +11,7 @@ Menu::Menu(Jogo* pJogo, int est) :
 	pJog(pJogo),
 	opcaoSelec(0),
 	soltouTecla(false),
+	soltouTeclaNome(false),
 	estado(est),
 	ESPACAMENTO(100),
 	TAMANHO_OPCAO(50),
@@ -50,16 +51,16 @@ Menu::~Menu()
 	textos.clear();
 }
 
-sf::Text Menu::montarTexto(const sf::String& conteudo, unsigned int tamanho, float altura)
+sf::Text Menu::montarTexto(const sf::String& conteudo, unsigned int tam, float alt)
 {
 	sf::Text texto;
 	if (pGG && pGG->getFonte())
 	{
 		texto.setFont(*(pGG->getFonte()));
 		texto.setString(conteudo);
-		texto.setCharacterSize(tamanho);
+		texto.setCharacterSize(tam);
 		sf::FloatRect bordas = texto.getLocalBounds();
-		texto.setPosition((Constantes::LARGURA_J - bordas.width) / 2, altura);
+		texto.setPosition((Constantes::LARGURA_J - bordas.width) / 2, alt);
 	}
 	return texto;
 }

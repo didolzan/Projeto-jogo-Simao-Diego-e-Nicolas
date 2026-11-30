@@ -93,7 +93,7 @@ namespace Fases
 						pAlvo->setAtivo(ativo);
 						pAlvo->setVelocidadeX(velX);
 						pAlvo->setVelocidadeY(velY);
-						pAlvo->setVida(num_vidas);
+						pAlvo->setNumVidas(num_vidas);
 						pAlvo->setPoder(poder);
 						pAlvo->zerarPontos();
 						pAlvo->operator+=(pontos);

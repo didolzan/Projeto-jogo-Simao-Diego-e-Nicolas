@@ -77,10 +77,7 @@ namespace Entidades
 				cout << "pJ nulo em obstaculizar de Plataforma de id: " << getId() << endl;
 			}
 		}
-		const float Plataforma::getFlutuacao()
-		{
-			return flutuacao;
-		}
+
 		const float Plataforma::getComprimento()
 		{
 			return comprimento;

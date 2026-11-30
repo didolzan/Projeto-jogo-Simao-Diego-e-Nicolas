@@ -24,7 +24,6 @@ namespace Entidades
             void salvar();
             void obstaculizar(Jogador* pJ);
 
-            const float getFlutuacao();
             const float getComprimento();
             const float getAltura();
         };

@@ -64,17 +64,12 @@ namespace Entidades
 
         void Jogador::restaurarVidas()
         {
-            setVida(maxVidas);
+            setNumVidas(maxVidas);
         }
 
         const bool Jogador::getAtacando() const
         {
             return atacando;
-        }
-
-        const int Jogador::getMaxVidas()
-        {
-            return maxVidas;
         }
 
         const sf::RectangleShape& Jogador::getAreaAtaque() const
