@@ -13,7 +13,7 @@ namespace Entidades
 			freqAngular(freq > 0.f ? freq : ((rand() % 25) + 20) / 1000.f), //Gerencia a frequencia de oscilacao da plataforma (quanto maior esse numero, menor o periodo)
 			faseOscilacao(fase >= 0.f ? fase : ((rand() % 158) + 157) / 100.f) //Aleatoriza a fase em que a oscilacao começa, estando entre o intervalo pi/2 e pi
 		{
-			if (danoso)
+			if (danoso && freq <= 0.f)
 				freqAngular *= 1.5f;
 
 			carregarTextura(3);
