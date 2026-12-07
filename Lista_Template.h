@@ -1,3 +1,7 @@
+/*
+Classe baseada nos materiais de apoio disponibilizados pelo professor: Prof. Dr. Jean M. Simão
+*/
+
 #pragma once
 #include <iostream>
 #include <cstddef>
